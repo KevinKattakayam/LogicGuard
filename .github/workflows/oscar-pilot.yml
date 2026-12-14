@@ -1,0 +1,44 @@
+name: Oscar external revision-chain pilot
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "I have checked Actions allowance and authorize this single bounded run"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oscar-external-pilot
+  cancel-in-progress: false
+
+jobs:
+  pilot:
+    if: ${{ inputs.confirm == true }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout experiment (no persisted credentials)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Set up Python 3.11
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Prepare evidence directory
+        run: mkdir -p evidence
+      - name: Run bounded retrospective pilot
+        run: python scripts/run_pilot.py --evidence evidence
+      - name: Retain logs and observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: oscar-pilot-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 7

@@ -1,0 +1,20 @@
+# A single shared environment for all three source revisions.
+# Direct dependencies match the inspected upstream setup.py declarations.
+# Exact resolved transitive versions are recorded in evidence/pip-freeze.txt.
+Django==4.2.11
+Pillow==10.3.0
+django-extra-views>=0.13,<0.15
+django-haystack==3.2.1
+django-treebeard==4.7.1
+Babel==2.14.0
+purl>=0.7,<2
+phonenumbers==8.13.35
+django-phonenumber-field>=4.0,<7.0
+factory-boy==3.2.1
+django-tables2>=2.3,<2.4
+django-widget-tweaks>=1.4.1,<2
+sorl-thumbnail>=12.9,<12.10
+easy-thumbnails>=2.7,<2.8.6
+Whoosh==2.7.4
+pytz==2024.1
+setuptools==69.5.1
