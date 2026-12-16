@@ -1,0 +1,35 @@
+{
+  "explorations": [
+    {
+      "candidate": "reopen_rejected",
+      "expected_invariant": "REJECTED_TERMINAL",
+      "id": "shared_rejected_terminal",
+      "plan": "rejected",
+      "property_set": "unchanged frozen V2-A",
+      "reference_output_fault": "REOPEN_REJECTED_OUTPUT"
+    },
+    {
+      "history_budget": "entire finite pool",
+      "id": "full_pool_sensitivity",
+      "methods": [
+        "fixed_relevant_plans",
+        "seeded_random_without_replacement",
+        "bounded_exhaustive_sorted",
+        "contract_directed_clause_rank"
+      ],
+      "operation_budget": "sum of all pool plan lengths",
+      "pool": "same shared pool",
+      "seeds": [
+        7,
+        19,
+        43
+      ]
+    }
+  ],
+  "interpretation": "Post-hoc exploratory only. Preserve the original raw result; do not count the new fault as part of frozen detection rates.",
+  "parent_protocol_sha256": "c9c366107ed6bd1e5e371aebfbb0202d65f0847f5c08b9c75ec91c9f23989bf8",
+  "parent_result_sha256": "98dc25feea7a759bf7c939c3f75320bdef8e18bf92841f571019b73078121218",
+  "reason": "After the frozen results, audit identified an uncovered rejected-terminal property and an untested full-pool selector budget. Neither is added to the confirmatory matrix.",
+  "schema_version": 1,
+  "status": "POST_OUTCOME_EXPLORATORY"
+}

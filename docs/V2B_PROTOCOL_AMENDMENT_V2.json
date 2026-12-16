@@ -1,0 +1,9 @@
+{
+  "schema_version":2,
+  "status":"POST_OUTCOME_EVIDENCE_ENRICHMENT",
+  "parent_protocol_sha256":"21ad72d582655e17a16c8184ccf16aadca93a2ede77016ed008d9b60c19c8c57",
+  "parent_amendment_sha256":"6055a4c650359b6ef98c2898885b7c6c00d5e13bb5fb4ce26e5fc244a31de309",
+  "corrected_result_sha256":"e364c4ca0c54ed9131aa90a4d20479ce439ecf8db35551440a2d6d707d2dec85",
+  "reason":"The result bound the typed InventoryContract values but did not bind the separate authored prose defining its business meaning or the source identities of the experimental implementations. Add those hashes to a separately labelled evidence-enriched rerun. Do not alter the frozen protocol or earlier results.",
+  "interpretation":"This improves artifact provenance, not semantic independence or detection performance."
+}

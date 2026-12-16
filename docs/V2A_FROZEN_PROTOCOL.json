@@ -1,0 +1,151 @@
+{
+  "authority": "UNSIGNED_EXPERIMENTAL_ONLY",
+  "comparability": "Same typed histories and mutation population for fixed/random/exhaustive/directed selectors; directed may use public mutated-clause identity, baselines do not use hidden candidate fault internals. Counts separate candidate execution from reference simulation.",
+  "configurations": [
+    {
+      "fixture": "examples/approved_contract.json",
+      "id": "dev_base",
+      "partition": "development"
+    },
+    {
+      "approved": "PRESERVE_APPROVAL",
+      "id": "dev_small_cap",
+      "new_cap_minor": 500000,
+      "new_limit_minor": 500000,
+      "old_cap_minor": 500000,
+      "old_limit_minor": 1000000,
+      "partition": "development",
+      "pending": "ACTIVE_POLICY"
+    },
+    {
+      "approved": "PRESERVE_APPROVAL",
+      "id": "heldout_numeric",
+      "new_cap_minor": 1500000,
+      "new_limit_minor": 400000,
+      "old_cap_minor": 1800000,
+      "old_limit_minor": 900000,
+      "partition": "same_author_held_out",
+      "pending": "ACTIVE_POLICY"
+    }
+  ],
+  "controlled_worlds": [
+    {
+      "candidate": "correct",
+      "expected": "BOUNDED_AGREEMENT",
+      "id": "A_correct",
+      "observation_fault": null,
+      "reference_fault": null
+    },
+    {
+      "candidate": "stale_pending",
+      "expected": "APPLICATION_DISCREPANCY",
+      "id": "B_application",
+      "observation_fault": null,
+      "reference_fault": null
+    },
+    {
+      "candidate": "correct",
+      "expected": "REFERENCE_DISAGREEMENT",
+      "id": "C_reference",
+      "observation_fault": null,
+      "reference_fault": "STALE_APPROVAL_OUTPUT"
+    },
+    {
+      "candidate": "retry_reset",
+      "expected": "SHARED_SEMANTIC_VIOLATION",
+      "id": "D_shared",
+      "observation_fault": null,
+      "reference_fault": "DUPLICATE_RETRY_OUTPUT"
+    },
+    {
+      "candidate": "correct",
+      "expected": "OBSERVATION_CONFLICT",
+      "id": "E_observation",
+      "observation_fault": "DROP_FINAL_LEDGER",
+      "reference_fault": null
+    },
+    {
+      "candidate": "correct",
+      "expected": "SPECIFICATION_COVERAGE_GAP",
+      "id": "F_ineffective",
+      "observation_fault": null,
+      "reference_fault": null
+    },
+    {
+      "candidate": "correct",
+      "expected": "UNRESOLVED",
+      "id": "G_unsupported",
+      "observation_fault": null,
+      "reference_fault": null
+    }
+  ],
+  "domain": "approved two-policy synthetic refund TransitionContract v1; sequential atomic observations; at most 20 operations per history",
+  "freeze_status": "pre-implementation",
+  "invalid_relation_control": "APPROVAL_COMMUTES_WITH_ACTIVATION is inapplicable for ACTIVE_POLICY when limits change",
+  "limits": "Synthetic same-author contracts and mutants; no external oracle review; no V1 release authority; no network or live model calls.",
+  "metamorphic_relations": [
+    "ACCOUNT_RENAME",
+    "UNRELATED_ACCOUNT_STATE",
+    "PAID_RETRY_FINANCIAL_STABILITY"
+  ],
+  "metrics": [
+    "world_classification",
+    "property_violations",
+    "metamorphic_outcomes",
+    "differential_disagreements",
+    "mutations_distinguished",
+    "mutations_equivalent_within_complete_bound",
+    "mutations_not_distinguished_within_budget",
+    "unresolved",
+    "histories",
+    "candidate_operations",
+    "reference_operations",
+    "planning_seconds",
+    "execution_seconds",
+    "peak_rss_bytes"
+  ],
+  "phase": "V2-A",
+  "properties": [
+    "ACTIVE_APPROVAL_BOUND",
+    "NO_RETRY_FINANCIAL_CHANGE",
+    "PAID_LEDGER_CONSISTENCY",
+    "HISTORICAL_SETTLEMENT_PRESERVED",
+    "ACCOUNT_OWNERSHIP",
+    "ACTIVE_ACCOUNT_CAP"
+  ],
+  "rubric": "Only a separately justified property or independent raw-state observation can attribute a differential disagreement; otherwise UNRESOLVED. Surviving mutants are never globally equivalent. A missing required observation is UNRESOLVED, not agreement.",
+  "schema_version": 1,
+  "selection": {
+    "history_budgets": [
+      1,
+      3,
+      8
+    ],
+    "methods": [
+      "fixed_relevant_plans",
+      "seeded_random_without_replacement",
+      "bounded_exhaustive_sorted",
+      "contract_directed_clause_rank"
+    ],
+    "operation_budgets": [
+      12,
+      40
+    ],
+    "reference_search_limit": 1000,
+    "replay_attempts": 2,
+    "seeds": [
+      7,
+      19,
+      43
+    ],
+    "shared_pool": "existing CTDWS plans plus all supported interior cuts, deduplicated by operations and activation index"
+  },
+  "specification_mutations": [
+    "PENDING_POLICY_SUBSTITUTION",
+    "APPROVED_RECHECK_SUBSTITUTION",
+    "NEW_APPROVAL_LIMIT_PLUS_ONE",
+    "NEW_ACCOUNT_CAP_PLUS_ONE",
+    "REQUIRED_INVARIANT_OMISSION",
+    "UNSUPPORTED_OWNERSHIP_CLAUSE"
+  ]
+}

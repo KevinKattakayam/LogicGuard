@@ -1,0 +1,156 @@
+[
+  {
+    "publication_path": "docs/AI_GUIDED_OBLIGATION_DISCOVERY.md",
+    "original_source": "private recovery checkout/docs/AI_GUIDED_OBLIGATION_DISCOVERY.md",
+    "original_sha256": "77bea20ffa371cebddda8fa3dcc30c75e899bc69b38951fc30f9855d9bfe67aa",
+    "publication_sha256": "7693b91cbf5294091c2782fc2f7057a7d280c338309ad64f6e2f350159bfbe1e",
+    "change": "owner-specific absolute path replaced; publication copy"
+  },
+  {
+    "publication_path": "docs/OARCDA_BROWSER_VALIDATION.md",
+    "original_source": "private recovery checkout/docs/OARCDA_BROWSER_VALIDATION.md",
+    "original_sha256": "497713b12c61c87d16e49aa2da248bffd13b4eb0cbce2cfaa376546287ce24c7",
+    "publication_sha256": "227f25ae473ac83b2d9c3aad9722980387a5154f7bd9f260ef35cdaeae539ab5",
+    "change": "owner-specific absolute path replaced; publication copy"
+  },
+  {
+    "publication_path": "docs/OARCDA_MATCHED_COMPARISON.md",
+    "original_source": "private recovery checkout/docs/OARCDA_MATCHED_COMPARISON.md",
+    "original_sha256": "b558e9755fea85f0bb7740b2db54887ceb7eb4fb37db4e8432f8e00073d78cf9",
+    "publication_sha256": "5232257df94858c9fa3a53fbee35d647979ee7aed23c2e74a79bd3008c2407da",
+    "change": "owner-specific absolute path replaced; publication copy"
+  },
+  {
+    "publication_path": "docs/PHASE10D_COMPARATIVE_EVALUATION.md",
+    "original_source": "private recovery checkout/docs/PHASE10D_COMPARATIVE_EVALUATION.md",
+    "original_sha256": "114f88040d30f60ae78fb46a3c6989364d0a17c863f9553ff83b963f74de0b0d",
+    "publication_sha256": "050aedbc291fe7e58911d606a920b445c9cadbc350167d0c91f767d3ed70d47b",
+    "change": "owner-specific absolute path replaced; publication copy"
+  },
+  {
+    "publication_path": "docs/PHASE11B_LIVE_AMENDMENT_V1.md",
+    "original_source": "private recovery checkout/docs/PHASE11B_LIVE_AMENDMENT_V1.md",
+    "original_sha256": "aea396d5872dade103916cbc69edcabd10c11214aadb84d7098ca76b385ef39a",
+    "publication_sha256": "83c26d2661b986b335f76fd545d5b8ff4ad8d9ea409b79eae43d65741b69e5a2",
+    "change": "owner-specific absolute path replaced; publication copy"
+  },
+  {
+    "publication_path": "docs/PHASE11B_LIVE_AMENDMENT_V2.md",
+    "original_source": "private recovery checkout/docs/PHASE11B_LIVE_AMENDMENT_V2.md",
+    "original_sha256": "4adbaba4deda9d8997eea848089e3d4f1942f62d6b0d6b0d586b3863d197075f",
+    "publication_sha256": "da31a8a961e24778f5a165e67b916b66b690650287478b1b3c25347143546ce7",
+    "change": "owner-specific absolute path replaced; publication copy"
+  },
+  {
+    "publication_path": "docs/PHASE11B_LIVE_AMENDMENT_V3.md",
+    "original_source": "private recovery checkout/docs/PHASE11B_LIVE_AMENDMENT_V3.md",
+    "original_sha256": "d0018023eaf730731af2018debaa3e9eb6d4a5c1647fbd0fb1a62005705869f6",
+    "publication_sha256": "62c24a7c4da19ad6afd233686431f3c42dd2aa534fdd6509c9fe10aa30bfe67c",
+    "change": "owner-specific absolute path replaced; publication copy"
+  },
+  {
+    "publication_path": "docs/PHASE11C_ALIGNMENT_RESEARCH.md",
+    "original_source": "private recovery checkout/docs/PHASE11C_ALIGNMENT_RESEARCH.md",
+    "original_sha256": "b9b892f8209676ee862d3c462ea38fcee71f70ff6f89c6b1f8bde3b4adb5c076",
+    "publication_sha256": "db3c704b3adf5bf1d2033cf84d140db6c5a333d38dc302ca5032b36ecac447bb",
+    "change": "owner-specific absolute path replaced; publication copy"
+  },
+  {
+    "publication_path": "docs/PHASE12_RESEARCH_REPORT.md",
+    "original_source": "private recovery checkout/docs/PHASE12_RESEARCH_REPORT.md",
+    "original_sha256": "bf6f0ef4df82bc61acc9c3a18d0d4366da007f59e9d4ca35647d9e791b5c124d",
+    "publication_sha256": "eb88fc9949e52b9d519242815fd2dfbac8267df01dd68182e55d8cd143085062",
+    "change": "owner-specific absolute path replaced; publication copy"
+  },
+  {
+    "publication_path": "docs/PHASE13_RESEARCH_RESULTS.md",
+    "original_source": "private recovery checkout/docs/PHASE13_RESEARCH_RESULTS.md",
+    "original_sha256": "3359e58208e64d7f263728f04bc06e1afc2b70b477ad92de872ae3ecad95cda5",
+    "publication_sha256": "71421e1b48c1ac5f29db301e6abd375c8071087de61defa70370bc4ceb11cfc7",
+    "change": "owner-specific absolute path replaced; publication copy"
+  },
+  {
+    "publication_path": "docs/PHASE14_RESEARCH_RESULTS.md",
+    "original_source": "private recovery checkout/docs/PHASE14_RESEARCH_RESULTS.md",
+    "original_sha256": "d6a5351eaf2866a34fd149d9a1429d242475db9040a9f77b8eb996f410f3207d",
+    "publication_sha256": "a9df1cbc2f91947d561ccf37b095d971c0d03569089dee6370a53720eef844c7",
+    "change": "owner-specific absolute path replaced; publication copy"
+  },
+  {
+    "publication_path": "docs/PHASE15_PLATFORM.md",
+    "original_source": "private recovery checkout/docs/PHASE15_PLATFORM.md",
+    "original_sha256": "51ff7fa22a3adc3f3a6c40047cce04efd85dcc8995eaaeba5d43bfd7aa741736",
+    "publication_sha256": "03a411306d5d534672e908f057632870f397742db93da10aa437bc923bf5632a",
+    "change": "owner-specific absolute path replaced; publication copy"
+  },
+  {
+    "publication_path": "docs/PHASE16_HOST_VALIDATION.md",
+    "original_source": "private recovery checkout/docs/PHASE16_HOST_VALIDATION.md",
+    "original_sha256": "edb16a1e7b2832d5015a4a5e06ce2e09e1be6f89c0fc98a0cb16173923a46da1",
+    "publication_sha256": "704f4968fc768f4df4e62d3737b90bb2723f8c1b41e8190a9cca456d4b9e2469",
+    "change": "owner-specific absolute path replaced; publication copy"
+  },
+  {
+    "publication_path": "docs/PHASE16_RELEASE_READINESS.md",
+    "original_source": "private recovery checkout/docs/PHASE16_RELEASE_READINESS.md",
+    "original_sha256": "6e1f2acc0e8bd1807d023c2acabda3479cf4631b60bde4f4c717f5e96cc4f014",
+    "publication_sha256": "edb642bbdbb0e1f3cb2807ddb716cdacbe98a72d9c2defc3f2f359d8d1165d13",
+    "change": "owner-specific absolute path replaced; publication copy"
+  },
+  {
+    "publication_path": "docs/V2A_RESEARCH_RESULTS.md",
+    "original_source": "private recovery checkout/docs/V2A_RESEARCH_RESULTS.md",
+    "original_sha256": "8986b4fc1b3739f0f8f0769a773db6268edbf5558301b3ed8c7a07a7f4f77867",
+    "publication_sha256": "ff73840d3f5016bfa18d2a6252b33f5e7f452c373896b469097fdcefff51d27d",
+    "change": "owner-specific absolute path replaced; publication copy"
+  },
+  {
+    "publication_path": "docs/V2B_CROSS_DOMAIN_RESULTS.md",
+    "original_source": "private recovery checkout/docs/V2B_CROSS_DOMAIN_RESULTS.md",
+    "original_sha256": "aa1d7a0913bf0d5fe2dbf9985bf8aa0f0df9e33261a64c5d28638273e19df36e",
+    "publication_sha256": "e0b27f5855566a71f96e0806bd340cb1599b15f95c292257ef9376dedd49108d",
+    "change": "owner-specific absolute path replaced; publication copy"
+  },
+  {
+    "publication_path": "docs/V2C_RESEARCH_RESULTS.md",
+    "original_source": "private recovery checkout/docs/V2C_RESEARCH_RESULTS.md",
+    "original_sha256": "8db4f3e258f69be99776a56c38a2948fc6aad22a5044aebff69107a9c8b8c59f",
+    "publication_sha256": "97efa33aa1edf694d8d5a8bdedcada91eaea0a512a0b5abeeb9407ba43974a00",
+    "change": "owner-specific absolute path replaced; publication copy"
+  },
+  {
+    "publication_path": "docs/V2D_RESEARCH_RESULTS.md",
+    "original_source": "private recovery checkout/docs/V2D_RESEARCH_RESULTS.md",
+    "original_sha256": "ec5559d439184593f9fdae1c8b415292a9df194bb85b1df028a4613bff8c87e0",
+    "publication_sha256": "2ac5f07ebf3c45a39796bcfa5608d0cce5ae7ed2c4789e453558d5406aaee29a",
+    "change": "owner-specific absolute path replaced; publication copy"
+  },
+  {
+    "publication_path": "docs/V3_REVIEW_WORKSPACE.md",
+    "original_source": "private recovery checkout/docs/V3_REVIEW_WORKSPACE.md",
+    "original_sha256": "b42c5a1e64ad529d0839c86ff36db809bef606da0ec9a73bc8398eaf3bb89ef4",
+    "publication_sha256": "4c59b8cc2821f7ca366abc1ba3091689737bb74795e3778682c32cc9b2fd4a71",
+    "change": "owner-specific absolute path replaced; publication copy"
+  },
+  {
+    "publication_path": "docs/VALIDATION_LOG.md",
+    "original_source": "private recovery checkout/docs/VALIDATION_LOG.md",
+    "original_sha256": "27a6a859b3fc1ea83ae70eca4b1c59927266ecc2fac1138d1653ee3c2044d0f9",
+    "publication_sha256": "0883ff60c9119c3aa0422819e26672b0ce0cf947305b7479cee77b28222e1461",
+    "change": "owner-specific absolute path replaced; publication copy"
+  },
+  {
+    "publication_path": "external/v2e1r/E1_R1_EVIDENCE_INDEX.json",
+    "original_source": "private recovery checkout/external/v2e1r/E1_R1_EVIDENCE_INDEX.json",
+    "original_sha256": "c011f2921d4ccf04417564e0d8576d533b9b37793ebaf777f4e3756543fa96ba",
+    "publication_sha256": "c00c04854c9243cae59b4fa5202f54830e015c2735f6949415b785bb42ab4fb8",
+    "change": "private evidence_root replaced; no public raw evidence"
+  },
+  {
+    "publication_path": "docs/V2E1_EXTERNAL_FEASIBILITY.md",
+    "original_source": "private recovery checkout/docs/V2E1_EXTERNAL_FEASIBILITY.md",
+    "original_sha256": "410a200cca02d1310958c45e59185b51daa47c47f9d685717a415fe209832dd7",
+    "publication_sha256": "f7ef10801ef9d1491516bd072b4a77a577cb96e8868f290c909046c30c665b41",
+    "change": "Owner-specific home directory replaced with a generic description. Historical findings and original evidence remain unchanged."
+  }
+]

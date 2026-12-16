@@ -1,0 +1,255 @@
+{
+  "authored_register_agreement_count": 9,
+  "candidate_executed": false,
+  "control_count": 9,
+  "controls": {
+    "budget": {
+      "agrees_with_authored_register": true,
+      "baselines": {
+        "fixed_relevant": [
+          "q"
+        ],
+        "greedy_new_pairs": [
+          "q"
+        ],
+        "original_order": [
+          "q"
+        ]
+      },
+      "case_classification": "INTERPRETATION_DEPENDENT",
+      "minimum_question_ids": null,
+      "status": "BUDGET_EXHAUSTED",
+      "subsets_examined": 1,
+      "tied_minimum_set_count": null,
+      "unresolved_pair_count": 0
+    },
+    "irrelevant": {
+      "agrees_with_authored_register": true,
+      "baselines": {
+        "fixed_relevant": [
+          "signal"
+        ],
+        "greedy_new_pairs": [
+          "signal"
+        ],
+        "original_order": [
+          "noise",
+          "signal"
+        ]
+      },
+      "case_classification": "INTERPRETATION_DEPENDENT",
+      "minimum_question_ids": [
+        "signal"
+      ],
+      "status": "OPTIMAL_WITHIN_CATALOGUE",
+      "subsets_examined": 3,
+      "tied_minimum_set_count": 1,
+      "unresolved_pair_count": 0
+    },
+    "missing_observation": {
+      "agrees_with_authored_register": true,
+      "baselines": {
+        "fixed_relevant": null,
+        "greedy_new_pairs": null,
+        "original_order": null
+      },
+      "case_classification": "INSUFFICIENT_INFORMATION",
+      "minimum_question_ids": null,
+      "status": "INCOMPLETE_OBSERVATIONS",
+      "subsets_examined": 0,
+      "tied_minimum_set_count": null,
+      "unresolved_pair_count": 0
+    },
+    "one_question": {
+      "agrees_with_authored_register": true,
+      "baselines": {
+        "fixed_relevant": [
+          "q"
+        ],
+        "greedy_new_pairs": [
+          "q"
+        ],
+        "original_order": [
+          "q"
+        ]
+      },
+      "case_classification": "INTERPRETATION_DEPENDENT",
+      "minimum_question_ids": [
+        "q"
+      ],
+      "status": "OPTIMAL_WITHIN_CATALOGUE",
+      "subsets_examined": 2,
+      "tied_minimum_set_count": 1,
+      "unresolved_pair_count": 0
+    },
+    "stable": {
+      "agrees_with_authored_register": true,
+      "baselines": {
+        "fixed_relevant": [],
+        "greedy_new_pairs": [],
+        "original_order": []
+      },
+      "case_classification": "STABLE",
+      "minimum_question_ids": [],
+      "status": "OPTIMAL_WITHIN_CATALOGUE",
+      "subsets_examined": 1,
+      "tied_minimum_set_count": 1,
+      "unresolved_pair_count": 0
+    },
+    "tied_minima": {
+      "agrees_with_authored_register": true,
+      "baselines": {
+        "fixed_relevant": [
+          "q1"
+        ],
+        "greedy_new_pairs": [
+          "q1"
+        ],
+        "original_order": [
+          "q2"
+        ]
+      },
+      "case_classification": "INTERPRETATION_DEPENDENT",
+      "minimum_question_ids": [
+        "q1"
+      ],
+      "status": "OPTIMAL_WITHIN_CATALOGUE",
+      "subsets_examined": 3,
+      "tied_minimum_set_count": 2,
+      "unresolved_pair_count": 0
+    },
+    "two_questions": {
+      "agrees_with_authored_register": true,
+      "baselines": {
+        "fixed_relevant": [
+          "left",
+          "right"
+        ],
+        "greedy_new_pairs": [
+          "left",
+          "right"
+        ],
+        "original_order": [
+          "left",
+          "right"
+        ]
+      },
+      "case_classification": "INTERPRETATION_DEPENDENT",
+      "minimum_question_ids": [
+        "left",
+        "right"
+      ],
+      "status": "OPTIMAL_WITHIN_CATALOGUE",
+      "subsets_examined": 4,
+      "tied_minimum_set_count": 1,
+      "unresolved_pair_count": 0
+    },
+    "unanswerable": {
+      "agrees_with_authored_register": true,
+      "baselines": {
+        "fixed_relevant": [],
+        "greedy_new_pairs": [],
+        "original_order": []
+      },
+      "case_classification": "INTERPRETATION_DEPENDENT",
+      "minimum_question_ids": [],
+      "status": "UNRESOLVED_DISTINCTION",
+      "subsets_examined": 1,
+      "tied_minimum_set_count": 1,
+      "unresolved_pair_count": 1
+    },
+    "unsupported": {
+      "agrees_with_authored_register": true,
+      "baselines": {
+        "fixed_relevant": null,
+        "greedy_new_pairs": null,
+        "original_order": null
+      },
+      "case_classification": "UNSUPPORTED",
+      "minimum_question_ids": null,
+      "status": "INCOMPLETE_OBSERVATIONS",
+      "subsets_examined": 0,
+      "tied_minimum_set_count": null,
+      "unresolved_pair_count": 0
+    }
+  },
+  "elapsed_milliseconds": 8.134968,
+  "implementation_sha256": "db42d09f51e577452ec24a8807c9dcbfd472a9f779361c7608be32967d7850d6",
+  "limitations": [
+    "All cases and expected classifications are author-created.",
+    "The refund cases have two supported transition clauses; subscription has one experimental clause.",
+    "Question-set optimality is finite-catalogue optimality, not semantic correctness or general novelty.",
+    "No candidate, external target, signed evidence, approval or release gate is involved."
+  ],
+  "peak_traced_python_bytes": 57063,
+  "protocol_amendment_sha256": "4fac9b5ce4480055457a1d6db24b5edbb2bc93787b3e98eb90eba4e64638fa8f",
+  "protocol_sha256": "ebedc67a7bc02998c745bd73c2a1f971261f807e3e2edbdb56e8f24f7020c1fe",
+  "reference_business_operations": 34,
+  "reference_history_executions": 10,
+  "refund": {
+    "case_classifications": [
+      "INTERPRETATION_DEPENDENT",
+      "INTERPRETATION_DEPENDENT"
+    ],
+    "catalogue_identity": "ecf3ba116d667fdd46a421370c68d07d3b8ca2e7e0d80d44991e1359bb7b421b",
+    "planning": {
+      "baselines": {
+        "fixed_relevant": [
+          "approved",
+          "pending"
+        ],
+        "greedy_new_pairs": [
+          "approved",
+          "pending"
+        ],
+        "original_order": [
+          "pending",
+          "approved"
+        ]
+      },
+      "minimum_question_ids": [
+        "approved",
+        "pending"
+      ],
+      "relevant_pair_count": 6,
+      "status": "OPTIMAL_WITHIN_CATALOGUE",
+      "subset_budget": 255,
+      "subsets_examined": 4,
+      "tied_minimum_set_count": 1,
+      "unresolved_pairs": []
+    }
+  },
+  "release_authority": false,
+  "repeat_agreement": true,
+  "schema_version": 1,
+  "signed_evidence": false,
+  "study_id": "logicguard-mcap-author-synthetic-v1",
+  "subscription": {
+    "case_classifications": [
+      "INTERPRETATION_DEPENDENT"
+    ],
+    "catalogue_identity": "b0d9d209100a082db1b00c648fbff9418546982217ad816b41a011b0f0d1193a",
+    "planning": {
+      "baselines": {
+        "fixed_relevant": [
+          "existing"
+        ],
+        "greedy_new_pairs": [
+          "existing"
+        ],
+        "original_order": [
+          "existing"
+        ]
+      },
+      "minimum_question_ids": [
+        "existing"
+      ],
+      "relevant_pair_count": 1,
+      "status": "OPTIMAL_WITHIN_CATALOGUE",
+      "subset_budget": 255,
+      "subsets_examined": 2,
+      "tied_minimum_set_count": 1,
+      "unresolved_pairs": []
+    }
+  }
+}

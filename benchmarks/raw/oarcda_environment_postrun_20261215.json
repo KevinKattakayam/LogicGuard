@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "POST_RUN_ENVIRONMENT_RECORD_NOT_EXECUTION_ATTESTATION",
+  "corrected_protocol_sha256": "7f963202cc402af19963e4378fa3ae1c540294673e7e9376ac378d68534c05e8",
+  "correction_amendment_sha256": "a06a0bab40470acc5be55d7c5c8ec372d2f49eb40d669238502e1fbca51cdd88",
+  "matched_runner_sha256_after_corrected_run": "358cdb5c671a7807d8ba1bb8ca22c68efdd757ae4ef19f12522cc540b1db1d45",
+  "observed_versions": {
+    "python": "3.12.3",
+    "hypothesis": "6.173.3",
+    "pytest": "9.2.0",
+    "pydantic": "2.14.4",
+    "fastapi": "0.168.0",
+    "node": "22.23.2"
+  },
+  "resource_admission": {
+    "initial_available_memory": "about 4.2 GiB, above the 4 GiB gate before the bounded synthetic run",
+    "later_rejected_available_kib": [3806772, 3234240, 3432484, 3369268],
+    "later_swap_used_percent": 27,
+    "later_disk_available_kib": "approximately 26.6 million",
+    "consequence": "No later full backend suite or browser workload was started."
+  },
+  "limitations": [
+    "The environment record was assembled after execution from command outputs and installed-package queries.",
+    "It is not a cryptographic or independent runtime attestation."
+  ]
+}

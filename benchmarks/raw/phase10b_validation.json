@@ -1,0 +1,52 @@
+{
+  "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+  "environment": {
+    "maxrss_kib": 250372,
+    "platform": "Linux-6.8.0-64-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "limitations": "synthetic author-created histories; shared reference-model semantics",
+  "observed": {
+    "atomic_original": {
+      "independent": "VALID_EXPLANATION_FOUND",
+      "independent_seconds": 0.0003026289996341802,
+      "primary": "VALID_EXPLANATION_FOUND",
+      "primary_seconds": 0.00046124099753797054,
+      "states": 3
+    },
+    "correct": {
+      "independent": "VALID_EXPLANATION_FOUND",
+      "primary": "VALID_EXPLANATION_FOUND",
+      "replay_reproduced": null,
+      "responses": [
+        "AGGREGATE_CAP",
+        "PAID"
+      ]
+    },
+    "late_auxiliary": {
+      "independent": "VALID_EXPLANATION_FOUND",
+      "independent_seconds": 0.00023269500161404721,
+      "primary": "VALID_EXPLANATION_FOUND",
+      "primary_seconds": 0.00043566099702729844,
+      "states": 3
+    },
+    "late_falsely_atomic": {
+      "independent": "NO_VALID_EXPLANATION_WITHIN_COMPLETE_DECLARED_SEARCH",
+      "independent_seconds": 0.0003003409983648453,
+      "primary": "NO_VALID_EXPLANATION_WITHIN_COMPLETE_DECLARED_SEARCH",
+      "primary_seconds": 0.00024773199766059406,
+      "states": 3
+    },
+    "split_check_write_fault": {
+      "independent": "NO_VALID_EXPLANATION_WITHIN_COMPLETE_DECLARED_SEARCH",
+      "primary": "NO_VALID_EXPLANATION_WITHIN_COMPLETE_DECLARED_SEARCH",
+      "replay_reproduced": true,
+      "responses": [
+        "PAID",
+        "PAID"
+      ]
+    }
+  },
+  "phase": "10B checker correctness",
+  "schema_version": 1
+}

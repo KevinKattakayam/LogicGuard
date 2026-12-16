@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "kind": "AUTHOR_CONTROLLED_ABSTRACT_MCAP_STUDY",
+  "authority": "EXPERIMENTAL_ADVISORY_ONLY",
+  "research_question": "For fixed finite outcome vectors and declared question partitions, when does exact subset selection use fewer questions than fixed schedules?",
+  "observation_rule": "All methods receive the same complete finite outcome vectors and question answers. Null means missing and cannot establish equivalence.",
+  "stopping_rule": "Stop when all distinguishable outcome-different interpretation pairs are separated. Preserve unanswerable pairs. Exact searches at most max_subsets subsets in ascending cardinality and lexical question identity order.",
+  "limits": {"worlds": 8, "cases": 8, "questions": 8, "default_max_subsets": 255},
+  "methods": ["original_order", "fixed_relevant", "greedy_new_pairs", "exact_minimum"],
+  "acceptance": "Every case has the preregistered status and exact-set cardinality below; retain every baseline tie and unresolved result. These authored abstract cases do not validate business semantics or establish broad superiority.",
+  "cases": [
+    {"id":"stable", "worlds":[{"id":"a","outcomes":{"x":"ALLOW"}},{"id":"b","outcomes":{"x":"ALLOW"}}], "questions":[{"id":"irrelevant","answers":{"a":"yes","b":"no"}}], "expected_status":"OPTIMAL_WITHIN_CATALOGUE", "expected_exact_count":0},
+    {"id":"irrelevant_first", "worlds":[{"id":"a","outcomes":{"x":"ALLOW"}},{"id":"b","outcomes":{"x":"DENY"}}], "questions":[{"id":"irrelevant","answers":{"a":"same","b":"same"}},{"id":"relevant","answers":{"a":"yes","b":"no"}}], "expected_status":"OPTIMAL_WITHIN_CATALOGUE", "expected_exact_count":1},
+    {"id":"tied_questions", "worlds":[{"id":"a","outcomes":{"x":"ALLOW"}},{"id":"b","outcomes":{"x":"DENY"}}], "questions":[{"id":"left","answers":{"a":"yes","b":"no"}},{"id":"right","answers":{"a":"one","b":"two"}}], "expected_status":"OPTIMAL_WITHIN_CATALOGUE", "expected_exact_count":1},
+    {"id":"two_required", "worlds":[{"id":"a","outcomes":{"x":"A"}},{"id":"b","outcomes":{"x":"B"}},{"id":"c","outcomes":{"x":"C"}},{"id":"d","outcomes":{"x":"D"}}], "questions":[{"id":"first","answers":{"a":"0","b":"0","c":"1","d":"1"}},{"id":"second","answers":{"a":"0","b":"1","c":"0","d":"1"}}], "expected_status":"OPTIMAL_WITHIN_CATALOGUE", "expected_exact_count":2},
+    {"id":"unequal_outcomes", "worlds":[{"id":"a","outcomes":{"x":"A"}},{"id":"b","outcomes":{"x":"A"}},{"id":"c","outcomes":{"x":"B"}},{"id":"d","outcomes":{"x":"C"}}], "questions":[{"id":"first","answers":{"a":"0","b":"0","c":"1","d":"1"}},{"id":"second","answers":{"a":"0","b":"0","c":"0","d":"1"}}], "expected_status":"OPTIMAL_WITHIN_CATALOGUE", "expected_exact_count":2},
+    {"id":"missing_observation", "worlds":[{"id":"a","outcomes":{"x":null}},{"id":"b","outcomes":{"x":"DENY"}}], "questions":[{"id":"relevant","answers":{"a":"yes","b":"no"}}], "expected_status":"INCOMPLETE_OBSERVATIONS", "expected_exact_count":null},
+    {"id":"unanswerable", "worlds":[{"id":"a","outcomes":{"x":"ALLOW"}},{"id":"b","outcomes":{"x":"DENY"}}], "questions":[{"id":"irrelevant","answers":{"a":"same","b":"same"}}], "expected_status":"UNRESOLVED_DISTINCTION", "expected_exact_count":0},
+    {"id":"budget_exhausted", "worlds":[{"id":"a","outcomes":{"x":"ALLOW"}},{"id":"b","outcomes":{"x":"DENY"}}], "questions":[{"id":"relevant","answers":{"a":"yes","b":"no"}}], "max_subsets":1, "expected_status":"BUDGET_EXHAUSTED", "expected_exact_count":null}
+  ]
+}

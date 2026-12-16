@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "POST_FIRST_RESULT_CORRECTION_BEFORE_RERUN",
+  "parent_protocol_sha256": "7f963202cc402af19963e4378fa3ae1c540294673e7e9376ac378d68534c05e8",
+  "first_primary_sha256": "757c92321cd3cca642cb17f03451f4010afbb2fe4f63c62a35b19a5068a36ab8",
+  "first_comparison_sha256": "8aa778a13d4bf196e89d7031a1b29c80ca9dbf46c82eabad6375c1d000ca79e3",
+  "errors": [
+    "The first completed oracle-audited ablation compared row['findings'], a tuple in the fresh in-memory runner, to a list literal ['CHANGE_COVERAGE_GAP']. Four authored change-coverage-gap rows were incorrectly classified NO_DEFECT instead of UNRESOLVED.",
+    "The first Hypothesis stateful schedule used the seed decorator on an outer function rather than the generated Hypothesis test. Repeating a seed yielded different schedules, invalidating its repeatability claim."
+  ],
+  "corrections": [
+    "Normalize the finding container to a list for the coverage-gap comparison.",
+    "Apply the seed to the generated state-machine test itself and require an exact repeated-seed regression test."
+  ],
+  "preservation": "Keep the first primary and comparison outputs. Rerun to a new output directory. No source contract, synthetic fault, target implementation or expected case label changes.",
+  "interpretation": "The corrected ablation leaves unexercised change coverage unresolved, and the corrected pool schedule is reproducible for the declared seeds. The first result must not be used as the corrected audited-method or Hypothesis summary."
+}

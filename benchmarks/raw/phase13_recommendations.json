@@ -1,0 +1,2630 @@
+{
+  "amendment_sha256": "dcbf2323166ff8b711e57d2b24ae33155b4f43f094e196f74a8de250e2d64a2d",
+  "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+  "protocol_sha256": "1b4807e3d41363a6b6e962bdca4ca2cf07fe3e45c7ed173c8e5056ef392235b3",
+  "recommendations": [
+    {
+      "candidate_identity": "b8476a6b74dcbbf70c6f0084b46d5d5879e2b59e6896fa33c3a57ecd1350cf9e",
+      "candidate_mode": "correct",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:pending"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the separately implemented contract-conforming target as a correction candidate.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:pending",
+      "original_actual_reason": "APPROVED",
+      "original_expected_reason": "APPROVAL_LIMIT",
+      "original_fault": "stale_pending",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "a4a2403019dc9843",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "b8476a6b74dcbbf70c6f0084b46d5d5879e2b59e6896fa33c3a57ecd1350cf9e",
+      "candidate_mode": "correct",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "0b842d7478f9310d",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the separately implemented contract-conforming target as a correction candidate.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:pending",
+      "original_actual_reason": "APPROVED",
+      "original_expected_reason": "APPROVAL_LIMIT",
+      "original_fault": "stale_pending",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "a4a2403019dc9843",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "b8476a6b74dcbbf70c6f0084b46d5d5879e2b59e6896fa33c3a57ecd1350cf9e",
+      "candidate_mode": "correct",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a",
+        "f2d47a01fc33b346",
+        "438c7abf2c9d5fd3",
+        "246dc2ad93868ba9",
+        "47ad33e6675984e7"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the separately implemented contract-conforming target as a correction candidate.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:pending",
+      "original_actual_reason": "APPROVED",
+      "original_expected_reason": "APPROVAL_LIMIT",
+      "original_fault": "stale_pending",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "a4a2403019dc9843",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "b8476a6b74dcbbf70c6f0084b46d5d5879e2b59e6896fa33c3a57ecd1350cf9e",
+      "candidate_mode": "correct",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "f2d47a01fc33b346",
+        "10a45cb41ee2d5f5",
+        "d87e4cc4a525badc",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the separately implemented contract-conforming target as a correction candidate.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:pending",
+      "original_actual_reason": "APPROVED",
+      "original_expected_reason": "APPROVAL_LIMIT",
+      "original_fault": "stale_pending",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "a4a2403019dc9843",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "c3f4814dedad305964964337d94b796d4153f4ac2da9bd4e545a1fe9e31f1e10",
+      "candidate_mode": "stale_exact_guard",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:pending"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the amount-specific pending-policy guard; nearby values may still use the old policy.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:pending",
+      "original_actual_reason": "APPROVED",
+      "original_expected_reason": "APPROVAL_LIMIT",
+      "original_fault": "stale_pending",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "a4a2403019dc9843",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "c3f4814dedad305964964337d94b796d4153f4ac2da9bd4e545a1fe9e31f1e10",
+      "candidate_mode": "stale_exact_guard",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "0b842d7478f9310d",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the amount-specific pending-policy guard; nearby values may still use the old policy.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:pending",
+      "original_actual_reason": "APPROVED",
+      "original_expected_reason": "APPROVAL_LIMIT",
+      "original_fault": "stale_pending",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "a4a2403019dc9843",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "c3f4814dedad305964964337d94b796d4153f4ac2da9bd4e545a1fe9e31f1e10",
+      "candidate_mode": "stale_exact_guard",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a",
+        "f2d47a01fc33b346",
+        "438c7abf2c9d5fd3",
+        "246dc2ad93868ba9",
+        "47ad33e6675984e7"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the amount-specific pending-policy guard; nearby values may still use the old policy.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "f2d47a01fc33b346"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:pending",
+      "original_actual_reason": "APPROVED",
+      "original_expected_reason": "APPROVAL_LIMIT",
+      "original_fault": "stale_pending",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "a4a2403019dc9843",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "c3f4814dedad305964964337d94b796d4153f4ac2da9bd4e545a1fe9e31f1e10",
+      "candidate_mode": "stale_exact_guard",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "f2d47a01fc33b346",
+        "10a45cb41ee2d5f5",
+        "d87e4cc4a525badc",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the amount-specific pending-policy guard; nearby values may still use the old policy.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "f2d47a01fc33b346",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:pending",
+      "original_actual_reason": "APPROVED",
+      "original_expected_reason": "APPROVAL_LIMIT",
+      "original_fault": "stale_pending",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "a4a2403019dc9843",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "b0a114601e54c9f687f21f9917c9c8bc3ee7e6908081260ef22057885c9867ef",
+      "candidate_mode": "reject_all_new_approvals",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:pending"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the broad post-activation approval denial for lost eligible approvals.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:pending",
+      "original_actual_reason": "APPROVED",
+      "original_expected_reason": "APPROVAL_LIMIT",
+      "original_fault": "stale_pending",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "a4a2403019dc9843",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "b0a114601e54c9f687f21f9917c9c8bc3ee7e6908081260ef22057885c9867ef",
+      "candidate_mode": "reject_all_new_approvals",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "0b842d7478f9310d",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the broad post-activation approval denial for lost eligible approvals.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "06c8ee35598a360a"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:pending",
+      "original_actual_reason": "APPROVED",
+      "original_expected_reason": "APPROVAL_LIMIT",
+      "original_fault": "stale_pending",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "a4a2403019dc9843",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "b0a114601e54c9f687f21f9917c9c8bc3ee7e6908081260ef22057885c9867ef",
+      "candidate_mode": "reject_all_new_approvals",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a",
+        "f2d47a01fc33b346",
+        "438c7abf2c9d5fd3",
+        "246dc2ad93868ba9",
+        "47ad33e6675984e7"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the broad post-activation approval denial for lost eligible approvals.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "06c8ee35598a360a",
+        "438c7abf2c9d5fd3"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:pending",
+      "original_actual_reason": "APPROVED",
+      "original_expected_reason": "APPROVAL_LIMIT",
+      "original_fault": "stale_pending",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "a4a2403019dc9843",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "b0a114601e54c9f687f21f9917c9c8bc3ee7e6908081260ef22057885c9867ef",
+      "candidate_mode": "reject_all_new_approvals",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "f2d47a01fc33b346",
+        "10a45cb41ee2d5f5",
+        "d87e4cc4a525badc",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the broad post-activation approval denial for lost eligible approvals.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "06c8ee35598a360a"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:pending",
+      "original_actual_reason": "APPROVED",
+      "original_expected_reason": "APPROVAL_LIMIT",
+      "original_fault": "stale_pending",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "a4a2403019dc9843",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "0677d818884c773ad99b3dc00292939d0e0aab5e4573b1bf7bc512208037aa31",
+      "candidate_mode": "duplicate_retry",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:pending"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review duplicate settlement effects under retry before adopting this variant.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:pending",
+      "original_actual_reason": "APPROVED",
+      "original_expected_reason": "APPROVAL_LIMIT",
+      "original_fault": "stale_pending",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "a4a2403019dc9843",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "0677d818884c773ad99b3dc00292939d0e0aab5e4573b1bf7bc512208037aa31",
+      "candidate_mode": "duplicate_retry",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "0b842d7478f9310d",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review duplicate settlement effects under retry before adopting this variant.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "7f277a5fdff8365b"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:pending",
+      "original_actual_reason": "APPROVED",
+      "original_expected_reason": "APPROVAL_LIMIT",
+      "original_fault": "stale_pending",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "a4a2403019dc9843",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "0677d818884c773ad99b3dc00292939d0e0aab5e4573b1bf7bc512208037aa31",
+      "candidate_mode": "duplicate_retry",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a",
+        "f2d47a01fc33b346",
+        "438c7abf2c9d5fd3",
+        "246dc2ad93868ba9",
+        "47ad33e6675984e7"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review duplicate settlement effects under retry before adopting this variant.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "7f277a5fdff8365b",
+        "246dc2ad93868ba9"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:pending",
+      "original_actual_reason": "APPROVED",
+      "original_expected_reason": "APPROVAL_LIMIT",
+      "original_fault": "stale_pending",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "a4a2403019dc9843",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "0677d818884c773ad99b3dc00292939d0e0aab5e4573b1bf7bc512208037aa31",
+      "candidate_mode": "duplicate_retry",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "f2d47a01fc33b346",
+        "10a45cb41ee2d5f5",
+        "d87e4cc4a525badc",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review duplicate settlement effects under retry before adopting this variant.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "7f277a5fdff8365b"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:pending",
+      "original_actual_reason": "APPROVED",
+      "original_expected_reason": "APPROVAL_LIMIT",
+      "original_fault": "stale_pending",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "a4a2403019dc9843",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "1402bc084491ac40b5e233d05423b77a7bafde6549cc547b1afec98cbdbab7b4",
+      "candidate_mode": "stale_pending",
+      "candidate_replay_statuses": [
+        "DISCREPANCY",
+        "DISCREPANCY"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:pending"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review active-policy selection for pending approvals.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "a4a2403019dc9843"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:pending",
+      "original_actual_reason": "APPROVED",
+      "original_expected_reason": "APPROVAL_LIMIT",
+      "original_fault": "stale_pending",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "a4a2403019dc9843",
+      "original_witness_status": "DISCREPANCY",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "1402bc084491ac40b5e233d05423b77a7bafde6549cc547b1afec98cbdbab7b4",
+      "candidate_mode": "stale_pending",
+      "candidate_replay_statuses": [
+        "DISCREPANCY",
+        "DISCREPANCY"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "0b842d7478f9310d",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review active-policy selection for pending approvals.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "a4a2403019dc9843"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:pending",
+      "original_actual_reason": "APPROVED",
+      "original_expected_reason": "APPROVAL_LIMIT",
+      "original_fault": "stale_pending",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "a4a2403019dc9843",
+      "original_witness_status": "DISCREPANCY",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "1402bc084491ac40b5e233d05423b77a7bafde6549cc547b1afec98cbdbab7b4",
+      "candidate_mode": "stale_pending",
+      "candidate_replay_statuses": [
+        "DISCREPANCY",
+        "DISCREPANCY"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a",
+        "f2d47a01fc33b346",
+        "438c7abf2c9d5fd3",
+        "246dc2ad93868ba9",
+        "47ad33e6675984e7"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review active-policy selection for pending approvals.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "f2d47a01fc33b346"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:pending",
+      "original_actual_reason": "APPROVED",
+      "original_expected_reason": "APPROVAL_LIMIT",
+      "original_fault": "stale_pending",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "a4a2403019dc9843",
+      "original_witness_status": "DISCREPANCY",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "1402bc084491ac40b5e233d05423b77a7bafde6549cc547b1afec98cbdbab7b4",
+      "candidate_mode": "stale_pending",
+      "candidate_replay_statuses": [
+        "DISCREPANCY",
+        "DISCREPANCY"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "f2d47a01fc33b346",
+        "10a45cb41ee2d5f5",
+        "d87e4cc4a525badc",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review active-policy selection for pending approvals.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "a4a2403019dc9843",
+        "f2d47a01fc33b346",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:pending",
+      "original_actual_reason": "APPROVED",
+      "original_expected_reason": "APPROVAL_LIMIT",
+      "original_fault": "stale_pending",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "a4a2403019dc9843",
+      "original_witness_status": "DISCREPANCY",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "b8476a6b74dcbbf70c6f0084b46d5d5879e2b59e6896fa33c3a57ecd1350cf9e",
+      "candidate_mode": "correct",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate"
+      ],
+      "checked_trace_ids": [
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the separately implemented contract-conforming target as a correction candidate.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:aggregate",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "AGGREGATE_CAP",
+      "original_fault": "aggregate_bypass",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "06c8ee35598a360a",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "b8476a6b74dcbbf70c6f0084b46d5d5879e2b59e6896fa33c3a57ecd1350cf9e",
+      "candidate_mode": "correct",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "0b842d7478f9310d",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the separately implemented contract-conforming target as a correction candidate.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:aggregate",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "AGGREGATE_CAP",
+      "original_fault": "aggregate_bypass",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "06c8ee35598a360a",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "b8476a6b74dcbbf70c6f0084b46d5d5879e2b59e6896fa33c3a57ecd1350cf9e",
+      "candidate_mode": "correct",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a",
+        "f2d47a01fc33b346",
+        "438c7abf2c9d5fd3",
+        "246dc2ad93868ba9",
+        "47ad33e6675984e7"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the separately implemented contract-conforming target as a correction candidate.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:aggregate",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "AGGREGATE_CAP",
+      "original_fault": "aggregate_bypass",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "06c8ee35598a360a",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "b8476a6b74dcbbf70c6f0084b46d5d5879e2b59e6896fa33c3a57ecd1350cf9e",
+      "candidate_mode": "correct",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "06c8ee35598a360a",
+        "438c7abf2c9d5fd3",
+        "10a45cb41ee2d5f5",
+        "d87e4cc4a525badc",
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the separately implemented contract-conforming target as a correction candidate.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:aggregate",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "AGGREGATE_CAP",
+      "original_fault": "aggregate_bypass",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "06c8ee35598a360a",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "9a52b6ddd1ada96bae63175053b5c73cf3063952a51ba935b9fdea6121480514",
+      "candidate_mode": "cap_exact_guard",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate"
+      ],
+      "checked_trace_ids": [
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the one-boundary cap guard; other crossings may remain unprotected.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:aggregate",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "AGGREGATE_CAP",
+      "original_fault": "aggregate_bypass",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "06c8ee35598a360a",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "9a52b6ddd1ada96bae63175053b5c73cf3063952a51ba935b9fdea6121480514",
+      "candidate_mode": "cap_exact_guard",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "0b842d7478f9310d",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the one-boundary cap guard; other crossings may remain unprotected.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:aggregate",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "AGGREGATE_CAP",
+      "original_fault": "aggregate_bypass",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "06c8ee35598a360a",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "9a52b6ddd1ada96bae63175053b5c73cf3063952a51ba935b9fdea6121480514",
+      "candidate_mode": "cap_exact_guard",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a",
+        "f2d47a01fc33b346",
+        "438c7abf2c9d5fd3",
+        "246dc2ad93868ba9",
+        "47ad33e6675984e7"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the one-boundary cap guard; other crossings may remain unprotected.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "438c7abf2c9d5fd3"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:aggregate",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "AGGREGATE_CAP",
+      "original_fault": "aggregate_bypass",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "06c8ee35598a360a",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "9a52b6ddd1ada96bae63175053b5c73cf3063952a51ba935b9fdea6121480514",
+      "candidate_mode": "cap_exact_guard",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "06c8ee35598a360a",
+        "438c7abf2c9d5fd3",
+        "10a45cb41ee2d5f5",
+        "d87e4cc4a525badc",
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the one-boundary cap guard; other crossings may remain unprotected.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "438c7abf2c9d5fd3"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:aggregate",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "AGGREGATE_CAP",
+      "original_fault": "aggregate_bypass",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "06c8ee35598a360a",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "b6954e37f31610f1b9c89405da9eac9a0d608e7b553070175ea01090ba04cc68",
+      "candidate_mode": "reject_all_new_payments",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate"
+      ],
+      "checked_trace_ids": [
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the broad post-activation payment denial for lost eligible payouts.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:aggregate",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "AGGREGATE_CAP",
+      "original_fault": "aggregate_bypass",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "06c8ee35598a360a",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "b6954e37f31610f1b9c89405da9eac9a0d608e7b553070175ea01090ba04cc68",
+      "candidate_mode": "reject_all_new_payments",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "0b842d7478f9310d",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the broad post-activation payment denial for lost eligible payouts.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "11d5d7e69ec0eb74"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:aggregate",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "AGGREGATE_CAP",
+      "original_fault": "aggregate_bypass",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "06c8ee35598a360a",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "b6954e37f31610f1b9c89405da9eac9a0d608e7b553070175ea01090ba04cc68",
+      "candidate_mode": "reject_all_new_payments",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a",
+        "f2d47a01fc33b346",
+        "438c7abf2c9d5fd3",
+        "246dc2ad93868ba9",
+        "47ad33e6675984e7"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the broad post-activation payment denial for lost eligible payouts.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "11d5d7e69ec0eb74",
+        "47ad33e6675984e7"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:aggregate",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "AGGREGATE_CAP",
+      "original_fault": "aggregate_bypass",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "06c8ee35598a360a",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "b6954e37f31610f1b9c89405da9eac9a0d608e7b553070175ea01090ba04cc68",
+      "candidate_mode": "reject_all_new_payments",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "06c8ee35598a360a",
+        "438c7abf2c9d5fd3",
+        "10a45cb41ee2d5f5",
+        "d87e4cc4a525badc",
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the broad post-activation payment denial for lost eligible payouts.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "d87e4cc4a525badc",
+        "11d5d7e69ec0eb74"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:aggregate",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "AGGREGATE_CAP",
+      "original_fault": "aggregate_bypass",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "06c8ee35598a360a",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "dd0817cd625f64629a156ad93d86e819369fc6480058f1ff8193b8361848747e",
+      "candidate_mode": "aggregate_bypass",
+      "candidate_replay_statuses": [
+        "DISCREPANCY",
+        "DISCREPANCY"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate"
+      ],
+      "checked_trace_ids": [
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review account-scoped active aggregate-cap enforcement.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "06c8ee35598a360a"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:aggregate",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "AGGREGATE_CAP",
+      "original_fault": "aggregate_bypass",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "06c8ee35598a360a",
+      "original_witness_status": "DISCREPANCY",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "dd0817cd625f64629a156ad93d86e819369fc6480058f1ff8193b8361848747e",
+      "candidate_mode": "aggregate_bypass",
+      "candidate_replay_statuses": [
+        "DISCREPANCY",
+        "DISCREPANCY"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "0b842d7478f9310d",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review account-scoped active aggregate-cap enforcement.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "06c8ee35598a360a"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:aggregate",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "AGGREGATE_CAP",
+      "original_fault": "aggregate_bypass",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "06c8ee35598a360a",
+      "original_witness_status": "DISCREPANCY",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "dd0817cd625f64629a156ad93d86e819369fc6480058f1ff8193b8361848747e",
+      "candidate_mode": "aggregate_bypass",
+      "candidate_replay_statuses": [
+        "DISCREPANCY",
+        "DISCREPANCY"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a",
+        "f2d47a01fc33b346",
+        "438c7abf2c9d5fd3",
+        "246dc2ad93868ba9",
+        "47ad33e6675984e7"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review account-scoped active aggregate-cap enforcement.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "06c8ee35598a360a",
+        "438c7abf2c9d5fd3"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:aggregate",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "AGGREGATE_CAP",
+      "original_fault": "aggregate_bypass",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "06c8ee35598a360a",
+      "original_witness_status": "DISCREPANCY",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "dd0817cd625f64629a156ad93d86e819369fc6480058f1ff8193b8361848747e",
+      "candidate_mode": "aggregate_bypass",
+      "candidate_replay_statuses": [
+        "DISCREPANCY",
+        "DISCREPANCY"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "06c8ee35598a360a",
+        "438c7abf2c9d5fd3",
+        "10a45cb41ee2d5f5",
+        "d87e4cc4a525badc",
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review account-scoped active aggregate-cap enforcement.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "06c8ee35598a360a",
+        "438c7abf2c9d5fd3",
+        "10a45cb41ee2d5f5"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:aggregate",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "AGGREGATE_CAP",
+      "original_fault": "aggregate_bypass",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "06c8ee35598a360a",
+      "original_witness_status": "DISCREPANCY",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "b8476a6b74dcbbf70c6f0084b46d5d5879e2b59e6896fa33c3a57ecd1350cf9e",
+      "candidate_mode": "correct",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:retry"
+      ],
+      "checked_trace_ids": [
+        "7f277a5fdff8365b"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the separately implemented contract-conforming target as a correction candidate.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:retry",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "ALREADY_PAID",
+      "original_fault": "duplicate_retry",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "7f277a5fdff8365b",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "b8476a6b74dcbbf70c6f0084b46d5d5879e2b59e6896fa33c3a57ecd1350cf9e",
+      "candidate_mode": "correct",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "0b842d7478f9310d",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the separately implemented contract-conforming target as a correction candidate.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:retry",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "ALREADY_PAID",
+      "original_fault": "duplicate_retry",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "7f277a5fdff8365b",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "b8476a6b74dcbbf70c6f0084b46d5d5879e2b59e6896fa33c3a57ecd1350cf9e",
+      "candidate_mode": "correct",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a",
+        "f2d47a01fc33b346",
+        "438c7abf2c9d5fd3",
+        "246dc2ad93868ba9",
+        "47ad33e6675984e7"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the separately implemented contract-conforming target as a correction candidate.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:retry",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "ALREADY_PAID",
+      "original_fault": "duplicate_retry",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "7f277a5fdff8365b",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "b8476a6b74dcbbf70c6f0084b46d5d5879e2b59e6896fa33c3a57ecd1350cf9e",
+      "candidate_mode": "correct",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "7f277a5fdff8365b",
+        "246dc2ad93868ba9",
+        "47ad33e6675984e7",
+        "10a45cb41ee2d5f5",
+        "d87e4cc4a525badc",
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the separately implemented contract-conforming target as a correction candidate.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:retry",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "ALREADY_PAID",
+      "original_fault": "duplicate_retry",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "7f277a5fdff8365b",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "62f3482f67ec59ca21a227e4ec8cfd556b72a0a7aeedba5c03d13960db9a5fdd",
+      "candidate_mode": "retry_exact_guard",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:retry"
+      ],
+      "checked_trace_ids": [
+        "7f277a5fdff8365b"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the refund-identifier-specific retry guard for other refunds.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:retry",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "ALREADY_PAID",
+      "original_fault": "duplicate_retry",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "7f277a5fdff8365b",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "62f3482f67ec59ca21a227e4ec8cfd556b72a0a7aeedba5c03d13960db9a5fdd",
+      "candidate_mode": "retry_exact_guard",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "0b842d7478f9310d",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the refund-identifier-specific retry guard for other refunds.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:retry",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "ALREADY_PAID",
+      "original_fault": "duplicate_retry",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "7f277a5fdff8365b",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "62f3482f67ec59ca21a227e4ec8cfd556b72a0a7aeedba5c03d13960db9a5fdd",
+      "candidate_mode": "retry_exact_guard",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a",
+        "f2d47a01fc33b346",
+        "438c7abf2c9d5fd3",
+        "246dc2ad93868ba9",
+        "47ad33e6675984e7"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the refund-identifier-specific retry guard for other refunds.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "246dc2ad93868ba9"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:retry",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "ALREADY_PAID",
+      "original_fault": "duplicate_retry",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "7f277a5fdff8365b",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "62f3482f67ec59ca21a227e4ec8cfd556b72a0a7aeedba5c03d13960db9a5fdd",
+      "candidate_mode": "retry_exact_guard",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "7f277a5fdff8365b",
+        "246dc2ad93868ba9",
+        "47ad33e6675984e7",
+        "10a45cb41ee2d5f5",
+        "d87e4cc4a525badc",
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the refund-identifier-specific retry guard for other refunds.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "246dc2ad93868ba9"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:retry",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "ALREADY_PAID",
+      "original_fault": "duplicate_retry",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "7f277a5fdff8365b",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "c0c53ccaa89dd381b4a058b262ea3d90ef9c755b83991306d415be7e7f99722c",
+      "candidate_mode": "retry_always_denied",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:retry"
+      ],
+      "checked_trace_ids": [
+        "7f277a5fdff8365b"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the retry denial against approved refunds that may still be paid.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:retry",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "ALREADY_PAID",
+      "original_fault": "duplicate_retry",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "7f277a5fdff8365b",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "c0c53ccaa89dd381b4a058b262ea3d90ef9c755b83991306d415be7e7f99722c",
+      "candidate_mode": "retry_always_denied",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "0b842d7478f9310d",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the retry denial against approved refunds that may still be paid.",
+      "decision": "BOUNDED_PASS",
+      "discrepancy_trace_ids": [],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:retry",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "ALREADY_PAID",
+      "original_fault": "duplicate_retry",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "7f277a5fdff8365b",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "c0c53ccaa89dd381b4a058b262ea3d90ef9c755b83991306d415be7e7f99722c",
+      "candidate_mode": "retry_always_denied",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a",
+        "f2d47a01fc33b346",
+        "438c7abf2c9d5fd3",
+        "246dc2ad93868ba9",
+        "47ad33e6675984e7"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the retry denial against approved refunds that may still be paid.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "47ad33e6675984e7"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:retry",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "ALREADY_PAID",
+      "original_fault": "duplicate_retry",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "7f277a5fdff8365b",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "c0c53ccaa89dd381b4a058b262ea3d90ef9c755b83991306d415be7e7f99722c",
+      "candidate_mode": "retry_always_denied",
+      "candidate_replay_statuses": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "7f277a5fdff8365b",
+        "246dc2ad93868ba9",
+        "47ad33e6675984e7",
+        "10a45cb41ee2d5f5",
+        "d87e4cc4a525badc",
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review the retry denial against approved refunds that may still be paid.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "47ad33e6675984e7"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:retry",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "ALREADY_PAID",
+      "original_fault": "duplicate_retry",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "7f277a5fdff8365b",
+      "original_witness_status": "MATCH",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "0677d818884c773ad99b3dc00292939d0e0aab5e4573b1bf7bc512208037aa31",
+      "candidate_mode": "duplicate_retry",
+      "candidate_replay_statuses": [
+        "DISCREPANCY",
+        "DISCREPANCY"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:retry"
+      ],
+      "checked_trace_ids": [
+        "7f277a5fdff8365b"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review duplicate settlement effects under retry before adopting this variant.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "7f277a5fdff8365b"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:retry",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "ALREADY_PAID",
+      "original_fault": "duplicate_retry",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "7f277a5fdff8365b",
+      "original_witness_status": "DISCREPANCY",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "0677d818884c773ad99b3dc00292939d0e0aab5e4573b1bf7bc512208037aa31",
+      "candidate_mode": "duplicate_retry",
+      "candidate_replay_statuses": [
+        "DISCREPANCY",
+        "DISCREPANCY"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "0b842d7478f9310d",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review duplicate settlement effects under retry before adopting this variant.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "7f277a5fdff8365b"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:retry",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "ALREADY_PAID",
+      "original_fault": "duplicate_retry",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "7f277a5fdff8365b",
+      "original_witness_status": "DISCREPANCY",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "0677d818884c773ad99b3dc00292939d0e0aab5e4573b1bf7bc512208037aa31",
+      "candidate_mode": "duplicate_retry",
+      "candidate_replay_statuses": [
+        "DISCREPANCY",
+        "DISCREPANCY"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "7f277a5fdff8365b",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a",
+        "f2d47a01fc33b346",
+        "438c7abf2c9d5fd3",
+        "246dc2ad93868ba9",
+        "47ad33e6675984e7"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review duplicate settlement effects under retry before adopting this variant.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "7f277a5fdff8365b",
+        "246dc2ad93868ba9"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:retry",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "ALREADY_PAID",
+      "original_fault": "duplicate_retry",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "7f277a5fdff8365b",
+      "original_witness_status": "DISCREPANCY",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    },
+    {
+      "candidate_identity": "0677d818884c773ad99b3dc00292939d0e0aab5e4573b1bf7bc512208037aa31",
+      "candidate_mode": "duplicate_retry",
+      "candidate_replay_statuses": [
+        "DISCREPANCY",
+        "DISCREPANCY"
+      ],
+      "checked_obligations": [
+        "3d48862ba3ab:aggregate",
+        "3d48862ba3ab:authorization",
+        "3d48862ba3ab:ownership",
+        "3d48862ba3ab:pending",
+        "3d48862ba3ab:positive_amount",
+        "3d48862ba3ab:prior_approval",
+        "3d48862ba3ab:rejected",
+        "3d48862ba3ab:retry",
+        "3d48862ba3ab:settled"
+      ],
+      "checked_trace_ids": [
+        "7f277a5fdff8365b",
+        "246dc2ad93868ba9",
+        "47ad33e6675984e7",
+        "10a45cb41ee2d5f5",
+        "d87e4cc4a525badc",
+        "a4a2403019dc9843",
+        "90c18f482eb96943",
+        "d8d52c93fdcb704d",
+        "11d5d7e69ec0eb74",
+        "38cce1d0ce063675",
+        "0b842d7478f9310d",
+        "213cab4142e6f626",
+        "1aacfd13c221d286",
+        "e316e1f1f97605c7",
+        "2d0027ba6e313224",
+        "e3c7e1f4003cfa8c",
+        "06c8ee35598a360a"
+      ],
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "corrective_hypothesis": "Review duplicate settlement effects under retry before adopting this variant.",
+      "decision": "REJECTED",
+      "discrepancy_trace_ids": [
+        "7f277a5fdff8365b",
+        "246dc2ad93868ba9"
+      ],
+      "experimental_scope": "CORRECTIVE_RECOMMENDATION_EXPERIMENT_V1",
+      "human_review_required": true,
+      "limitations": [
+        "finite author-created synthetic suite",
+        "candidate mechanism is a hypothesis, not a proven root cause",
+        "local target and adapter are trusted; no runtime attestation"
+      ],
+      "obligation_id": "3d48862ba3ab:retry",
+      "original_actual_reason": "PAID",
+      "original_expected_reason": "ALREADY_PAID",
+      "original_fault": "duplicate_retry",
+      "original_replay_status": "CONFIRMED",
+      "original_witness_id": "7f277a5fdff8365b",
+      "original_witness_status": "DISCREPANCY",
+      "schema_version": 1,
+      "signed_release_authority": false,
+      "unresolved": []
+    }
+  ],
+  "schema_version": 1,
+  "signed_release_authority": false,
+  "source_evidence_contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009"
+}

@@ -1,0 +1,34 @@
+...FF.                                                                   [100%]
+=================================== FAILURES ===================================
+_____________ test_distinct_old_and_new_defects_are_not_inherited ______________
+
+    def test_distinct_old_and_new_defects_are_not_inherited():
+        old,new,delta,_,extra=pair('inventory')
+        ops=(InventoryOperation(kind='RECEIVE',operation_id='a',product='p1',quantity=8),
+             InventoryOperation(kind='RESERVE',operation_id='b',product='p1',reservation='r1',owner='a1',quantity=8),
+             InventoryOperation(kind='CONFIRM',operation_id='c',reservation='r1',owner='a2'),
+             InventoryOperation(kind='CONFIRM',operation_id='d',reservation='r1',owner='a1'),
+             InventoryOperation(kind='FULFILL',operation_id='e',reservation='r1',owner='a1',shipment='s1',quantity=8),
+             InventoryOperation(kind='RETRY',operation_id='f',reservation='r1',owner='a1',shipment='s1'))
+        witness=DeltaWitness(domain='inventory',witness_id='manual-mixed-faults',obligation_id='OWNER_AND_RETRY',
+            family='PRESERVATION',operation_ids=tuple(x.operation_id for x in ops),expected_reference_difference=False)
+        case={'id':'mixed_faults','domain':'inventory','old_target':'SKIP_OWNER','new_target':'DUPLICATE_RETRY','new_reference':'correct'}
+        result=run_case(case,delta,old,new,PairedPlan(witness,ops),**extra)
+>       assert 'INHERITED_VIOLATION' not in result['findings']
+E       AssertionError: assert 'INHERITED_VIOLATION' not in ('INHERITED_VIOLATION',)
+
+tests/test_v2c_contract_delta.py:84: AssertionError
+_________ test_retained_case_records_verify_and_tampering_is_detected __________
+
+    def test_retained_case_records_verify_and_tampering_is_detected():
+        raw=json.loads((ROOT/'benchmarks/raw/v2c_frozen_first_result.json').read_text())
+        row=raw['cases'][0]
+>       assert verify_evidence(row)
+E       AssertionError: assert False
+E        +  where False = verify_evidence({'candidate_identities': {'previous': 'correct', 'updated': 'correct'}, 'case_id': 'refund_expected', 'configuration': 'refund_dev', 'coverage': {'change_exercised': True, 'required_final_observation': True}, ...})
+
+tests/test_v2c_contract_delta.py:92: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_v2c_contract_delta.py::test_distinct_old_and_new_defects_are_not_inherited
+FAILED tests/test_v2c_contract_delta.py::test_retained_case_records_verify_and_tampering_is_detected
+2 failed, 4 passed in 1.00s

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "phase": "V2-B",
+  "freeze_status": "before_fault_execution",
+  "scope": "UNSIGNED_EXPERIMENTAL_ONLY",
+  "inventory_contract": "docs/V2B_PREIMPLEMENTATION_ASSESSMENT.md#approved-experimental-inventory-contract-v1",
+  "refund_contract": "examples/approved_contract.json",
+  "inventory_configurations": [
+    {"id":"development","partition":"development","p1_receipt":8,"p2_receipt":4},
+    {"id":"same_author_heldout","partition":"same_author_held_out","p1_receipt":13,"p2_receipt":5}
+  ],
+  "inventory_obligations": ["PRODUCT_CAPACITY","PARTIAL_RELEASE","SHIPMENT_RETRY","PRODUCT_ISOLATION","OWNER_ISOLATION","FULFILMENT_BOUND","TERMINAL_PRESERVATION","CONFIRM_BEFORE_FULFIL"],
+  "property_set": ["PHYSICAL_CONSERVATION","AVAILABLE_RESERVATION_ACCOUNTING","NONNEGATIVE_CAPACITY","SHIPMENT_IDEMPOTENCE","OWNER_ISOLATION","TERMINAL_PRESERVATION"],
+  "application_faults": ["OVER_RESERVE","RELEASE_ORIGINAL","DUPLICATE_RETRY","CROSS_PRODUCT_STOCK","SKIP_OWNER","CONFIRM_BYPASS"],
+  "reference_faults": ["RELEASE_ORIGINAL","CONFIRM_BYPASS"],
+  "specification_mutations": ["RELEASE_ORIGINAL","PERMIT_EXCESS_FULFILMENT","REMOVE_PRODUCT_ISOLATION","REMOVE_OWNER_ISOLATION","PERMIT_DUPLICATE_SHIPMENT","REOPEN_COMPLETED"],
+  "controls": ["correct_target_correct_reference","faulty_target_correct_reference","correct_target_faulty_reference","shared_target_reference_fault","observation_drop","unsupported_obligation"],
+  "witness_pool": "bounded authored obligation templates with quantities derived from configuration, with independently checked setup reachability",
+  "selectors": ["fixed","bounded_exhaustive","random","obligation_directed"],
+  "seeds": [7,19,43],
+  "history_budgets": [1,3,8],
+  "max_operations_per_history": 12,
+  "replay_attempts": 2,
+  "classification_rubric": "Only a separately justified property or direct observation can attribute common-mode or observation failure; otherwise UNRESOLVED. Survival under budget is not equivalence. Correct controls must not be flagged. The obligation-directed selector sees declared obligation identity, not hidden fault internals.",
+  "comparison": "All selectors receive the same supported witness pool and equal history budget. Reference and target are compared on typed observations; independent properties are reported separately. Count mechanisms, configurations and repeated seeds separately.",
+  "limits": "Same-author synthetic contract, faults and held-out values; no independent expert validation; no production or release authority."
+}

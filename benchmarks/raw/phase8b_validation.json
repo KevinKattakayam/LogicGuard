@@ -1,0 +1,126 @@
+{
+  "advisories": {
+    "npm_audit_exit_code": 0,
+    "npm_reported_total": 0,
+    "pip_audit_exit_code": 0,
+    "pip_reported_total": 0,
+    "point_in_time_only": true
+  },
+  "browser": {
+    "cancelled": "CANCELLED",
+    "cancelled_ui_message": "No verdict or evidence was published.",
+    "compound_fault": "BLOCK",
+    "correct": "PASS",
+    "exit_code": 0,
+    "incomplete": "HOLD",
+    "post_logout_mutation_http": 401,
+    "screenshots": [
+      "docs/screenshots/phase8b-cancelled.png",
+      "docs/screenshots/phase8b-enhanced-block.png",
+      "docs/screenshots/phase8b-enhanced-evidence.png",
+      "docs/screenshots/phase8b-enhanced-hold.png",
+      "docs/screenshots/phase8b-enhanced-pass.png",
+      "docs/screenshots/phase8b-enhanced-tablet.png",
+      "docs/screenshots/phase8b-stale-approval.png"
+    ],
+    "script_command": "LOGICGUARD_BOOTSTRAP_TOKEN_FILE=<outside-repository-file> python3 -m scripts.e2e_phase8b",
+    "server_command": "/tmp/logicguard-phase8a-venv/bin/python -m scripts.run_web --db /tmp/logicguard-phase8b-final-browser-4.db --port 8765 --demo --demo-worker-delay 3",
+    "server_stopped_cleanly": true,
+    "signed_attestation_bytes": 648595,
+    "stale_run_http": 409,
+    "transition_fault": "BLOCK",
+    "unresolved_required_count": 2,
+    "unreviewed": "HOLD"
+  },
+  "checkout_state": "dirty working tree containing uncommitted Phase 7, 8A, 8B changes; no release commit",
+  "clean_workspace": {
+    "backend_tests_before_last_added_test": 77,
+    "browser_journey": "PASS",
+    "build": "PASS",
+    "editable_install": "PASS",
+    "frontend_tests": 5,
+    "npm_ci_no_bin_links_offline": "PASS",
+    "path": "/tmp/logicguard-phase8b-clean",
+    "python_venv": "/tmp/logicguard-phase8b-venv",
+    "signed_ci_exit_code": 0,
+    "signed_trusted_enhanced_ci": "PASS",
+    "typecheck": "PASS"
+  },
+  "docker": "daemon permission denied; no container execution",
+  "final_backend": {
+    "command": "/tmp/logicguard-phase8a-venv/bin/python -m pytest -q",
+    "exit_code": 0,
+    "http_loopback_enabled": true,
+    "passed": 78,
+    "skipped": 0
+  },
+  "final_clean_workspace": {
+    "backend_exit_code": 0,
+    "backend_passed": 78,
+    "backend_startup": "PASS",
+    "build_exit_code": 0,
+    "editable_install_exit_code": 0,
+    "frontend_exit_code": 0,
+    "frontend_passed": 5,
+    "full_chromium_exit_code": 0,
+    "npm_ci_no_bin_links_offline_exit_code": 0,
+    "path": "/tmp/logicguard-phase8b-final-clean",
+    "python_venv": "/tmp/logicguard-phase8b-final-venv",
+    "server_stopped_cleanly": true,
+    "signed_attestation_bytes": 648528,
+    "typecheck_exit_code": 0
+  },
+  "final_frontend": {
+    "build_command": "npm run build",
+    "build_exit_code": 0,
+    "exit_code": 0,
+    "passed": 5,
+    "test_command": "npm test -- --run",
+    "typecheck_command": "npm run typecheck",
+    "typecheck_exit_code": 0
+  },
+  "git_diff_check_exit_code": 0,
+  "git_head": "f45932d738f12beec1f09c913bf631fd55527538",
+  "live_llm": "no authorization; no request",
+  "oracle_review": {
+    "external_review": "pending",
+    "manual_cases": 10,
+    "reference_and_correct_candidate_matched": 10
+  },
+  "phase": "8B",
+  "publication_scan": {
+    "gitleaks_commits_scanned": 5,
+    "history_findings": 0,
+    "worktree_alert": "public signing key_id digest in preserved synthetic Phase 7 artifact",
+    "worktree_findings": 1
+  },
+  "recorded_at_utc": "2026-12-12T16:46:36.689325+00:00",
+  "remote_ci": "not run",
+  "unsigned_ci": [
+    {
+      "decision": "PASS",
+      "exit_code": 0,
+      "name": "base_correct"
+    },
+    {
+      "decision": "PASS",
+      "exit_code": 0,
+      "name": "enhanced_correct"
+    },
+    {
+      "decision": "BLOCK",
+      "exit_code": 3,
+      "name": "stale_pending"
+    },
+    {
+      "decision": "BLOCK",
+      "exit_code": 3,
+      "name": "approval_bypasses_cap"
+    },
+    {
+      "decision": "HOLD",
+      "exit_code": 2,
+      "name": "zero_interaction_budget"
+    }
+  ]
+}

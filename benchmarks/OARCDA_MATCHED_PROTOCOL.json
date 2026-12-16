@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN_BEFORE_NEW_COMPARISON_EXECUTION",
+  "scope": "UNSIGNED_SYNTHETIC_RESEARCH_ONLY",
+  "research_questions": [
+    "How do equal-information history selectors differ at matched history budgets when the same four-world evaluator judges each selected history?",
+    "Which authored semantic faults, oracle faults and observation faults can each oracle configuration distinguish on identical frozen histories?"
+  ],
+  "source_artifacts_sha256": {
+    "docs/V2C_FROZEN_PROTOCOL.json": "f80ba64f8c2021952bb299fe52ca7e059cbfd2c3f48fa831efc3e1ec0d54eaec",
+    "docs/V2C_PROTOCOL_AMENDMENT_V1.json": "64665f52baab61ae61a860f3a6f1fd15377802c2a97bbb2a7eb54a4d1c7b5570",
+    "docs/V2C_PROTOCOL_AMENDMENT_V2.json": "673ecf434bf8b04e62877cd26e1f151a69db633d94f28912497dfc09c7e10903",
+    "docs/V2C_PROTOCOL_AMENDMENT_V3.json": "55be2a2472e8163ff68b00f4bba5aff2c98c53a74f131a8a139f0f6b4e1a0817",
+    "backend/app/experimental/contract_delta/runner.py": "f2849307f179ce69e214d189b52e0479b671af9ec4ed9d08275ed852772a2cde",
+    "backend/app/experimental/contract_delta/witnesses.py": "acf44abce9688704db6a5bf651fb0c83634e157e9f0363b267729af000256ddf"
+  },
+  "configurations": ["refund_dev", "refund_heldout", "inventory_dev", "inventory_heldout"],
+  "case_ids": [
+    "refund_expected", "refund_missing", "refund_regression", "refund_inherited", "refund_resolved",
+    "refund_reference_output", "refund_shared", "refund_preserved", "refund_observation", "refund_coverage_gap",
+    "inventory_expected", "inventory_missing", "inventory_regression", "inventory_inherited", "inventory_resolved",
+    "inventory_reference", "inventory_shared", "inventory_preserved", "inventory_observation", "inventory_coverage_gap"
+  ],
+  "target_semantic_violation_case_ids": [
+    "refund_missing", "refund_regression", "refund_inherited", "refund_shared",
+    "inventory_missing", "inventory_regression", "inventory_inherited", "inventory_shared"
+  ],
+  "reference_fault_case_ids": ["refund_reference_output", "refund_shared", "inventory_reference", "inventory_shared"],
+  "observation_fault_case_ids": ["refund_observation", "inventory_observation"],
+  "experiment_a": {
+    "case_ids": ["refund_expected", "refund_missing", "refund_regression", "inventory_expected", "inventory_missing", "inventory_regression"],
+    "methods": ["fixed", "seeded_random", "bounded_exhaustive", "obligation_directed", "delta_directed", "hypothesis_stateful_pool"],
+    "seeds": [7, 19, 43],
+    "history_budgets": [1, 3, 6],
+    "hypothesis_generated_examples_per_schedule": 8,
+    "common_evaluator": "existing V2-C four-world run_case and case expected finding",
+    "information_condition": "Each selector sees the same domain-specific finite predeclared typed-history pool and public witness family, not the injected case fault. Hypothesis stateful pool samples eight candidate schedules through a rule-based state machine and uses the final schedule without inspecting target outcomes; it does not synthesize new business-operation histories. Schedule generation cost is recorded separately from target operations.",
+    "stopping_rule": "Stop on first expected case finding or history budget; count every executed history including repeats.",
+    "interpretation": "A finding on an expected-change control is recognition of authorized change, not a true-positive defect. Compare target-defect and correct-control rows separately."
+  },
+  "experiment_b": {
+    "histories": "The 20 predeclared V2-C case histories, each under both domain-specific configurations, for 40 case/configuration rows.",
+    "methods": ["reference_comparison", "independent_properties", "comparison_plus_properties", "relational_without_audit", "oracle_audited_relational"],
+    "decision_space": ["DEFECT", "NO_DEFECT", "UNRESOLVED"],
+    "truth": "Author-designated updated-target semantic fault, not independent external validation. The two observation-fault classes are target-correct but require unresolved evidence when raw/normalized observations conflict.",
+    "raw_observation_rule": "Oracle-audited method marks a raw-final/normalized-final conflict UNRESOLVED. Other ablations receive only their declared observations; their unsupported false positives remain visible.",
+    "response_ablation": "Use the existing V2-D strict repeated-COMPLETE semantic control separately; do not infer response-only value from state-only V2-C histories.",
+    "specification_mutation": "Use the separately frozen V2-C amendment V4 evaluation as a supplemental discrimination study; its mutation-assisted selector has a declared information advantage and is not pooled into experiment A.",
+    "classification": "True/false positive/negative is measured against the authored updated-target fault label. UNRESOLVED is never silently a negative or a PASS. Oracle-conflict and shared-semantic classifications are also retained separately."
+  },
+  "replay_attempts": 2,
+  "max_histories_per_case_method": 6,
+  "max_operations_per_history": 12,
+  "resource_rule": "Run sequentially after memory/disk admission; no Docker, network, external model, or target outside local synthetic refund and inventory applications.",
+  "acceptance": [
+    "All source artifact digests match before evaluation.",
+    "All 40 primary case/configuration rows and their two-attempt replay groups retain complete four-world observations.",
+    "All method decisions, costs, false positives, unresolved rows and negative findings are retained.",
+    "No experimental outcome is promoted to BASE_TRANSITION_V1 or ENHANCED_INTERACTION_V2."
+  ],
+  "limitations": [
+    "Same-author synthetic case labels and specification properties; no independent semantic approval.",
+    "The finite witness pool is not full state-space exploration.",
+    "Hypothesis pool-stateful selection is not free-form business-operation generation.",
+    "The small authored population does not support statistical-significance or production-accuracy claims."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "proposals": [
+    {
+      "schema_version": 1,
+      "proposal_id": "synthetic-account-payment-subcase",
+      "request_id": "refund-limit-change-v1",
+      "evidence": [
+        {
+          "source_id": "req-1",
+          "start": 0,
+          "end": 56,
+          "quote": "Reduce the refund approval limit from ₹10,000 to ₹5,000."
+        }
+      ],
+      "related_clauses": ["approved"],
+      "semantic_case": "CROSS_ACCOUNT_DISBURSE",
+      "operation_types": ["DISBURSE"],
+      "precondition": "APPROVED_OLD",
+      "policy_relationship": "CROSSES_ACTIVATION",
+      "account_relationship": "CROSS",
+      "refund_relationship": "SAME",
+      "amount_minor": null,
+      "expected_invariant": "ACCOUNT_OWNERSHIP",
+      "required_observations": ["OPERATION_LOCAL", "QUIESCENT_FINAL_STATE"],
+      "claim_kind": "APPROVED_INFERENCE",
+      "claimed_gap": "Check account ownership at payment after activation.",
+      "claimed_expected_reason": "PAID",
+      "assumptions": [],
+      "unsupported_requirements": []
+    }
+  ]
+}

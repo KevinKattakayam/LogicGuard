@@ -1,0 +1,21 @@
+# Phase 11B amendment V1: length-terminated response accounting
+
+This amendment records an observed compatibility failure and a diagnostic correction. It does **not** amend the frozen [Phase 11B protocol](PHASE11B_LIVE_PROTOCOL.md), whose SHA-256 remains `845c15b39a35a18df7528842f3a60dd9c3f5b42b2d2f5cce01013250c1e227c2`. It does not authorize another model request or change the provider, model, output-token limit, dataset, zero-spending condition, or 15-attempt ceiling.
+
+## Actual first attempt
+
+The owner made one authorized request on 2026-12-14. The original, unchanged, sanitized artifact is `[privately retained owner path]`, SHA-256 `62737ebda46c7240b01a74c5e696b6140f64309a83b66d72a8874b3de88efe5a`. The request received HTTP 200 and returned `gemini-4-hydrogen` in about 23.436 seconds. The 260-byte response body is complete within the 20,000-byte transport cap and decodes as a JSON envelope. Its sole choice has `finish_reason: "length"` and a message containing only `role: "assistant"`, without `content`. Reported usage is `prompt_tokens: 750`, `completion_tokens: 0`, `total_tokens: 2352`. No visible proposal text or structured proposal was returned. The provider reported no per-request price; no cost figure is inferred.
+
+The original provider read `choices[0].message.content` before saving `usage`. The absent content raised a key error, which became the generic `MALFORMED_RESPONSE`; the runner therefore recorded `usage: null`. This is a **content extraction and output-budget termination** case. It is not envelope JSON failure, proposal-schema rejection, source-grounding rejection, or HTTP response truncation. The reported token counts and `finish_reason` are consistent with the configured `max_tokens: 1600` being exhausted before visible content, but the artifact does not expose the model's internal token allocation.
+
+## Narrow correction and offline evidence
+
+`APIProvider` now retains usage immediately after decoding a response envelope. A choice whose `finish_reason` is `length` returns `OUTPUT_BUDGET_EXHAUSTED` before attempting to parse content, even if partial content is present. Other missing-content responses still return `MALFORMED_RESPONSE`; valid structured responses still follow strict JSON, schema, grounding, semantic admission and human-review checks. The smoke remains failed, and the existing `--continue-evaluation` guard must reject it. Neither the original artifact nor the approved contract was changed.
+
+The sanitized structural regression fixture is `tests/phase11b_length_no_content.json`, SHA-256 `989afbab66805b3fb58af7f9d4894a9bc1216150ab265e6296b8f454d79f0267`. The failing pre-correction JUnit evidence is `benchmarks/raw/phase11b_compatibility_before.xml`, SHA-256 `024ca8b7a0bb0e689909b51cc18aaf3b7dc69d3cad7b2b9bf7297f7f72f1352d`. The focused post-correction JUnit evidence is `benchmarks/raw/phase11b_compatibility_after.xml`, SHA-256 `2a40495be8730d1dbb9243ca68579890d42402a4d16374cdbf0ad47a5bf3a7bc` (14 tests passed). Replaying the original retained body through the corrected provider offline yielded HTTP 200, `OUTPUT_BUDGET_EXHAUSTED`, the reported usage above, and **no proposal or admission**. No generation attempt was made for this replay.
+
+## Remaining budget and next decision
+
+**One of 15** authorized generation attempts has been consumed; **14 remain**. The original smoke did not succeed, so its artifact cannot authorize the frozen continuation. A new smoke would use attempt 2, leaving at most 13 attempts for the 14 cases. Therefore the complete original 14-case live evaluation cannot fit within the existing 15-attempt authorization. Do not silently restart the count or rerun in a fresh directory.
+
+Before any further request, the owner must explicitly approve a separately versioned request-configuration and evaluation amendment. A larger output-token budget or supported lower reasoning setting is a hypothesis for obtaining visible JSON, not a demonstrated fix. The amendment must specify the exact request parameters and whether the study receives an additional attempt or uses a predeclared reduced case set. Retain the failed first attempt and report any resulting comparison as exploratory. No further request is authorized by this diagnostic amendment alone.

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "scope": "UNSIGNED_GATE_A_FEASIBILITY_ONLY",
+  "parent_commit": "f209acdc7dc11ac4129d9ecda34a059ba6bd85ee",
+  "candidates": [
+    {"id":"oscar-4260","project":"django-oscar","source":"https://docs.oscarcommerce.com/en/latest/releases/v3.2.5.html","change":"https://github.com/django-oscar/django-oscar/pull/4260","reported_behavior":"Repeated cancellation after manual paid transition could restore allocation again","relationship":"assisted retrospective development lead","status":"NOT_ADMITTED","reason":"Authentic source revisions, upstream reproduction and safe isolated runtime unavailable"},
+    {"id":"oscar-4096","project":"django-oscar","source":"https://docs.oscarcommerce.com/en/latest/releases/v3.2.2.html","change":"https://github.com/django-oscar/django-oscar/pull/4096","reported_behavior":"Product with an option could be oversold","relationship":"potential distinct inventory mechanism","status":"NOT_ADMITTED","reason":"No pinned local source or authentic reproduction"},
+    {"id":"oscar-4102","project":"django-oscar","source":"https://github.com/django-oscar/django-oscar/pull/4102","reported_behavior":"Non-discountable variant received a discount when mixed with a discountable product","relationship":"potential discount mechanism","status":"NOT_ADMITTED","reason":"No pinned local source or authentic reproduction"},
+    {"id":"oscar-4315","project":"django-oscar","source":"https://github.com/django-oscar/django-oscar/pull/4315","reported_behavior":"Allocation fallback when num_allocated is absent","relationship":"possible follow-up to #4260, not counted distinct","status":"NOT_ADMITTED","reason":"Distinctness and source-revision behavior unverified"},
+    {"id":"erpnext-57159","project":"frappe/erpnext","source":"https://github.com/frappe/erpnext/issues/57159","change":"https://github.com/frappe/erpnext/pull/57169","reported_behavior":"Delivery blocked with one batch reserved across multiple sales orders","relationship":"secondary heavyweight lead","status":"EXCLUDED_RESOURCE_SCOPE","reason":"Frappe/ERPNext stack not installed; no source/runtime admission or reproduction"}
+  ],
+  "admitted": 0,
+  "authentically_reproduced": 0,
+  "exact_buggy_revisions": [],
+  "exact_fixed_revisions": [],
+  "transfer_protocol_frozen": false
+}

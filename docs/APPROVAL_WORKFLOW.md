@@ -1,0 +1,7 @@
+# Local reviewed intent lifecycle
+
+States are DRAFT, ANALYZED, NEEDS_CLARIFICATION, CONFLICTED, READY_FOR_REVIEW, APPROVED and SUPERSEDED. The reviewer selects one grounded hypothesis for each proposed field and supplies a local reviewer ID and event ID. AI and offline analysis cannot call the approval action. Conflicts and unsupported mandatory ambiguities block selection. Approval binds source hashes, policy hashes, selected hypothesis IDs, resolved ambiguity IDs, contract hash and schema version. Changed source text or policy snapshots fail `verify_approval`; a superseded record cannot verify.
+
+`IntentWorkflow` is the typed service interface for a later dashboard: submit a ChangeRequest, analyze, list hypotheses, retrieve experiments and conflicts, select, approve, verify and export. It is in-process and has no user authentication. Reviewer identity is a recorded local assertion, not cryptographic proof of a person. The existing explicit-contract CLI remains available; new intent bundles use schema version 2 and validate the review binding on import.
+
+When ambiguity exists, IntentWorkflow requires the deterministic distinguishing analysis to be presented before the reviewer can approve. A reviewer may still explicitly resolve a bounded-equivalent or partial case; the unresolved alternatives and scope remain visible in evidence. This is a local prototype review record, not authenticated multi-user approval.

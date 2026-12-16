@@ -1,0 +1,3 @@
+# V2-B first runner attempt (preserved failure)
+
+The first attempt to execute `scripts/v2b_cross_domain_experiment.py` stopped before inventory evaluation. `refund_graph` passed multiple refund plans with the same obligation identity to `ObligationGraph`, which correctly rejected duplicate node identities. The stdout result file was empty; no original inventory outcome was produced. The correction keeps one graph node per obligation and uses the first existing validated plan as its representative witness. The frozen protocol was unchanged. Subsequent output is a separately labelled corrected first evaluation, not an overwrite of a completed result.

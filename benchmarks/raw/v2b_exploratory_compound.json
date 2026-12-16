@@ -1,0 +1,958 @@
+{
+  "amendment_sha256": "378d0ce94bfda2ec3bfd9c5a7d6beae6f8f05f83ecde20510c15f249d87a695b",
+  "elapsed_seconds": 0.02259720299844048,
+  "parent_enriched_result_sha256": "1455372c47e3a2bfdb002eef7e94389876dcaf7e83448f93900ddac8547a9b5e",
+  "peak_rss_bytes_linux": 33595392,
+  "rows": [
+    {
+      "actual": "BOUNDED_AGREEMENT",
+      "candidate": "correct",
+      "candidate_final": {
+        "accepted": true,
+        "operation_id": "compound-6",
+        "reason": "OBSERVED",
+        "reservations": [
+          {
+            "fulfilled": 4,
+            "owner": "a1",
+            "product": "p1",
+            "quantity": 8,
+            "reservation": "r1",
+            "status": "CANCELLED"
+          }
+        ],
+        "shipments": [
+          {
+            "quantity": 4,
+            "reservation": "r1",
+            "shipment": "s1"
+          }
+        ],
+        "stock": [
+          {
+            "available": 4,
+            "on_hand": 4,
+            "product": "p1",
+            "received": 8,
+            "shipped": 4
+          },
+          {
+            "available": 0,
+            "on_hand": 0,
+            "product": "p2",
+            "received": 0,
+            "shipped": 0
+          }
+        ]
+      },
+      "candidate_properties": {
+        "checked": 7,
+        "status": "SATISFIED",
+        "unresolved": [],
+        "violations": []
+      },
+      "configuration": "development",
+      "expected": "BOUNDED_AGREEMENT",
+      "operations": [
+        {
+          "kind": "RECEIVE",
+          "operation_id": "compound-0",
+          "owner": null,
+          "product": "p1",
+          "quantity": 8,
+          "reservation": null,
+          "shipment": null
+        },
+        {
+          "kind": "RESERVE",
+          "operation_id": "compound-1",
+          "owner": "a1",
+          "product": "p1",
+          "quantity": 8,
+          "reservation": "r1",
+          "shipment": null
+        },
+        {
+          "kind": "CONFIRM",
+          "operation_id": "compound-2",
+          "owner": "a1",
+          "product": null,
+          "quantity": null,
+          "reservation": "r1",
+          "shipment": null
+        },
+        {
+          "kind": "FULFILL",
+          "operation_id": "compound-3",
+          "owner": "a1",
+          "product": null,
+          "quantity": 4,
+          "reservation": "r1",
+          "shipment": "s1"
+        },
+        {
+          "kind": "RETRY",
+          "operation_id": "compound-4",
+          "owner": "a1",
+          "product": null,
+          "quantity": null,
+          "reservation": "r1",
+          "shipment": "s1"
+        },
+        {
+          "kind": "CANCEL",
+          "operation_id": "compound-5",
+          "owner": "a1",
+          "product": null,
+          "quantity": null,
+          "reservation": "r1",
+          "shipment": null
+        },
+        {
+          "kind": "OBSERVE",
+          "operation_id": "compound-6",
+          "owner": null,
+          "product": null,
+          "quantity": null,
+          "reservation": null,
+          "shipment": null
+        }
+      ],
+      "reference_final": {
+        "accepted": true,
+        "operation_id": "compound-6",
+        "reason": "OBSERVED",
+        "reservations": [
+          {
+            "fulfilled": 4,
+            "owner": "a1",
+            "product": "p1",
+            "quantity": 8,
+            "reservation": "r1",
+            "status": "CANCELLED"
+          }
+        ],
+        "shipments": [
+          {
+            "quantity": 4,
+            "reservation": "r1",
+            "shipment": "s1"
+          }
+        ],
+        "stock": [
+          {
+            "available": 4,
+            "on_hand": 4,
+            "product": "p1",
+            "received": 8,
+            "shipped": 4
+          },
+          {
+            "available": 0,
+            "on_hand": 0,
+            "product": "p2",
+            "received": 0,
+            "shipped": 0
+          }
+        ]
+      },
+      "replay_candidate_operations": 14,
+      "replay_confirmed": true,
+      "witness_id": "9823bd834e83755e"
+    },
+    {
+      "actual": "APPLICATION_DISCREPANCY",
+      "candidate": "DUPLICATE_RETRY",
+      "candidate_final": {
+        "accepted": true,
+        "operation_id": "compound-6",
+        "reason": "OBSERVED",
+        "reservations": [
+          {
+            "fulfilled": 4,
+            "owner": "a1",
+            "product": "p1",
+            "quantity": 8,
+            "reservation": "r1",
+            "status": "CANCELLED"
+          }
+        ],
+        "shipments": [
+          {
+            "quantity": 4,
+            "reservation": "r1",
+            "shipment": "s1"
+          }
+        ],
+        "stock": [
+          {
+            "available": 4,
+            "on_hand": 0,
+            "product": "p1",
+            "received": 8,
+            "shipped": 8
+          },
+          {
+            "available": 0,
+            "on_hand": 0,
+            "product": "p2",
+            "received": 0,
+            "shipped": 0
+          }
+        ]
+      },
+      "candidate_properties": {
+        "checked": 7,
+        "status": "VIOLATED",
+        "unresolved": [],
+        "violations": [
+          "AVAILABLE_RESERVATION_ACCOUNTING",
+          "PHYSICAL_CONSERVATION",
+          "SHIPMENT_IDEMPOTENCE"
+        ]
+      },
+      "configuration": "development",
+      "expected": "APPLICATION_DISCREPANCY",
+      "operations": [
+        {
+          "kind": "RECEIVE",
+          "operation_id": "compound-0",
+          "owner": null,
+          "product": "p1",
+          "quantity": 8,
+          "reservation": null,
+          "shipment": null
+        },
+        {
+          "kind": "RESERVE",
+          "operation_id": "compound-1",
+          "owner": "a1",
+          "product": "p1",
+          "quantity": 8,
+          "reservation": "r1",
+          "shipment": null
+        },
+        {
+          "kind": "CONFIRM",
+          "operation_id": "compound-2",
+          "owner": "a1",
+          "product": null,
+          "quantity": null,
+          "reservation": "r1",
+          "shipment": null
+        },
+        {
+          "kind": "FULFILL",
+          "operation_id": "compound-3",
+          "owner": "a1",
+          "product": null,
+          "quantity": 4,
+          "reservation": "r1",
+          "shipment": "s1"
+        },
+        {
+          "kind": "RETRY",
+          "operation_id": "compound-4",
+          "owner": "a1",
+          "product": null,
+          "quantity": null,
+          "reservation": "r1",
+          "shipment": "s1"
+        },
+        {
+          "kind": "CANCEL",
+          "operation_id": "compound-5",
+          "owner": "a1",
+          "product": null,
+          "quantity": null,
+          "reservation": "r1",
+          "shipment": null
+        },
+        {
+          "kind": "OBSERVE",
+          "operation_id": "compound-6",
+          "owner": null,
+          "product": null,
+          "quantity": null,
+          "reservation": null,
+          "shipment": null
+        }
+      ],
+      "reference_final": {
+        "accepted": true,
+        "operation_id": "compound-6",
+        "reason": "OBSERVED",
+        "reservations": [
+          {
+            "fulfilled": 4,
+            "owner": "a1",
+            "product": "p1",
+            "quantity": 8,
+            "reservation": "r1",
+            "status": "CANCELLED"
+          }
+        ],
+        "shipments": [
+          {
+            "quantity": 4,
+            "reservation": "r1",
+            "shipment": "s1"
+          }
+        ],
+        "stock": [
+          {
+            "available": 4,
+            "on_hand": 4,
+            "product": "p1",
+            "received": 8,
+            "shipped": 4
+          },
+          {
+            "available": 0,
+            "on_hand": 0,
+            "product": "p2",
+            "received": 0,
+            "shipped": 0
+          }
+        ]
+      },
+      "replay_candidate_operations": 14,
+      "replay_confirmed": true,
+      "witness_id": "9823bd834e83755e"
+    },
+    {
+      "actual": "APPLICATION_DISCREPANCY",
+      "candidate": "RELEASE_ORIGINAL",
+      "candidate_final": {
+        "accepted": true,
+        "operation_id": "compound-6",
+        "reason": "OBSERVED",
+        "reservations": [
+          {
+            "fulfilled": 4,
+            "owner": "a1",
+            "product": "p1",
+            "quantity": 8,
+            "reservation": "r1",
+            "status": "CANCELLED"
+          }
+        ],
+        "shipments": [
+          {
+            "quantity": 4,
+            "reservation": "r1",
+            "shipment": "s1"
+          }
+        ],
+        "stock": [
+          {
+            "available": 8,
+            "on_hand": 4,
+            "product": "p1",
+            "received": 8,
+            "shipped": 4
+          },
+          {
+            "available": 0,
+            "on_hand": 0,
+            "product": "p2",
+            "received": 0,
+            "shipped": 0
+          }
+        ]
+      },
+      "candidate_properties": {
+        "checked": 7,
+        "status": "VIOLATED",
+        "unresolved": [],
+        "violations": [
+          "AVAILABLE_RESERVATION_ACCOUNTING"
+        ]
+      },
+      "configuration": "development",
+      "expected": "APPLICATION_DISCREPANCY",
+      "operations": [
+        {
+          "kind": "RECEIVE",
+          "operation_id": "compound-0",
+          "owner": null,
+          "product": "p1",
+          "quantity": 8,
+          "reservation": null,
+          "shipment": null
+        },
+        {
+          "kind": "RESERVE",
+          "operation_id": "compound-1",
+          "owner": "a1",
+          "product": "p1",
+          "quantity": 8,
+          "reservation": "r1",
+          "shipment": null
+        },
+        {
+          "kind": "CONFIRM",
+          "operation_id": "compound-2",
+          "owner": "a1",
+          "product": null,
+          "quantity": null,
+          "reservation": "r1",
+          "shipment": null
+        },
+        {
+          "kind": "FULFILL",
+          "operation_id": "compound-3",
+          "owner": "a1",
+          "product": null,
+          "quantity": 4,
+          "reservation": "r1",
+          "shipment": "s1"
+        },
+        {
+          "kind": "RETRY",
+          "operation_id": "compound-4",
+          "owner": "a1",
+          "product": null,
+          "quantity": null,
+          "reservation": "r1",
+          "shipment": "s1"
+        },
+        {
+          "kind": "CANCEL",
+          "operation_id": "compound-5",
+          "owner": "a1",
+          "product": null,
+          "quantity": null,
+          "reservation": "r1",
+          "shipment": null
+        },
+        {
+          "kind": "OBSERVE",
+          "operation_id": "compound-6",
+          "owner": null,
+          "product": null,
+          "quantity": null,
+          "reservation": null,
+          "shipment": null
+        }
+      ],
+      "reference_final": {
+        "accepted": true,
+        "operation_id": "compound-6",
+        "reason": "OBSERVED",
+        "reservations": [
+          {
+            "fulfilled": 4,
+            "owner": "a1",
+            "product": "p1",
+            "quantity": 8,
+            "reservation": "r1",
+            "status": "CANCELLED"
+          }
+        ],
+        "shipments": [
+          {
+            "quantity": 4,
+            "reservation": "r1",
+            "shipment": "s1"
+          }
+        ],
+        "stock": [
+          {
+            "available": 4,
+            "on_hand": 4,
+            "product": "p1",
+            "received": 8,
+            "shipped": 4
+          },
+          {
+            "available": 0,
+            "on_hand": 0,
+            "product": "p2",
+            "received": 0,
+            "shipped": 0
+          }
+        ]
+      },
+      "replay_candidate_operations": 14,
+      "replay_confirmed": true,
+      "witness_id": "9823bd834e83755e"
+    },
+    {
+      "actual": "BOUNDED_AGREEMENT",
+      "candidate": "correct",
+      "candidate_final": {
+        "accepted": true,
+        "operation_id": "compound-6",
+        "reason": "OBSERVED",
+        "reservations": [
+          {
+            "fulfilled": 6,
+            "owner": "a1",
+            "product": "p1",
+            "quantity": 13,
+            "reservation": "r1",
+            "status": "CANCELLED"
+          }
+        ],
+        "shipments": [
+          {
+            "quantity": 6,
+            "reservation": "r1",
+            "shipment": "s1"
+          }
+        ],
+        "stock": [
+          {
+            "available": 7,
+            "on_hand": 7,
+            "product": "p1",
+            "received": 13,
+            "shipped": 6
+          },
+          {
+            "available": 0,
+            "on_hand": 0,
+            "product": "p2",
+            "received": 0,
+            "shipped": 0
+          }
+        ]
+      },
+      "candidate_properties": {
+        "checked": 7,
+        "status": "SATISFIED",
+        "unresolved": [],
+        "violations": []
+      },
+      "configuration": "same_author_heldout",
+      "expected": "BOUNDED_AGREEMENT",
+      "operations": [
+        {
+          "kind": "RECEIVE",
+          "operation_id": "compound-0",
+          "owner": null,
+          "product": "p1",
+          "quantity": 13,
+          "reservation": null,
+          "shipment": null
+        },
+        {
+          "kind": "RESERVE",
+          "operation_id": "compound-1",
+          "owner": "a1",
+          "product": "p1",
+          "quantity": 13,
+          "reservation": "r1",
+          "shipment": null
+        },
+        {
+          "kind": "CONFIRM",
+          "operation_id": "compound-2",
+          "owner": "a1",
+          "product": null,
+          "quantity": null,
+          "reservation": "r1",
+          "shipment": null
+        },
+        {
+          "kind": "FULFILL",
+          "operation_id": "compound-3",
+          "owner": "a1",
+          "product": null,
+          "quantity": 6,
+          "reservation": "r1",
+          "shipment": "s1"
+        },
+        {
+          "kind": "RETRY",
+          "operation_id": "compound-4",
+          "owner": "a1",
+          "product": null,
+          "quantity": null,
+          "reservation": "r1",
+          "shipment": "s1"
+        },
+        {
+          "kind": "CANCEL",
+          "operation_id": "compound-5",
+          "owner": "a1",
+          "product": null,
+          "quantity": null,
+          "reservation": "r1",
+          "shipment": null
+        },
+        {
+          "kind": "OBSERVE",
+          "operation_id": "compound-6",
+          "owner": null,
+          "product": null,
+          "quantity": null,
+          "reservation": null,
+          "shipment": null
+        }
+      ],
+      "reference_final": {
+        "accepted": true,
+        "operation_id": "compound-6",
+        "reason": "OBSERVED",
+        "reservations": [
+          {
+            "fulfilled": 6,
+            "owner": "a1",
+            "product": "p1",
+            "quantity": 13,
+            "reservation": "r1",
+            "status": "CANCELLED"
+          }
+        ],
+        "shipments": [
+          {
+            "quantity": 6,
+            "reservation": "r1",
+            "shipment": "s1"
+          }
+        ],
+        "stock": [
+          {
+            "available": 7,
+            "on_hand": 7,
+            "product": "p1",
+            "received": 13,
+            "shipped": 6
+          },
+          {
+            "available": 0,
+            "on_hand": 0,
+            "product": "p2",
+            "received": 0,
+            "shipped": 0
+          }
+        ]
+      },
+      "replay_candidate_operations": 14,
+      "replay_confirmed": true,
+      "witness_id": "6467cdd8f80f5f11"
+    },
+    {
+      "actual": "APPLICATION_DISCREPANCY",
+      "candidate": "DUPLICATE_RETRY",
+      "candidate_final": {
+        "accepted": true,
+        "operation_id": "compound-6",
+        "reason": "OBSERVED",
+        "reservations": [
+          {
+            "fulfilled": 6,
+            "owner": "a1",
+            "product": "p1",
+            "quantity": 13,
+            "reservation": "r1",
+            "status": "CANCELLED"
+          }
+        ],
+        "shipments": [
+          {
+            "quantity": 6,
+            "reservation": "r1",
+            "shipment": "s1"
+          }
+        ],
+        "stock": [
+          {
+            "available": 7,
+            "on_hand": 1,
+            "product": "p1",
+            "received": 13,
+            "shipped": 12
+          },
+          {
+            "available": 0,
+            "on_hand": 0,
+            "product": "p2",
+            "received": 0,
+            "shipped": 0
+          }
+        ]
+      },
+      "candidate_properties": {
+        "checked": 7,
+        "status": "VIOLATED",
+        "unresolved": [],
+        "violations": [
+          "AVAILABLE_RESERVATION_ACCOUNTING",
+          "PHYSICAL_CONSERVATION",
+          "SHIPMENT_IDEMPOTENCE"
+        ]
+      },
+      "configuration": "same_author_heldout",
+      "expected": "APPLICATION_DISCREPANCY",
+      "operations": [
+        {
+          "kind": "RECEIVE",
+          "operation_id": "compound-0",
+          "owner": null,
+          "product": "p1",
+          "quantity": 13,
+          "reservation": null,
+          "shipment": null
+        },
+        {
+          "kind": "RESERVE",
+          "operation_id": "compound-1",
+          "owner": "a1",
+          "product": "p1",
+          "quantity": 13,
+          "reservation": "r1",
+          "shipment": null
+        },
+        {
+          "kind": "CONFIRM",
+          "operation_id": "compound-2",
+          "owner": "a1",
+          "product": null,
+          "quantity": null,
+          "reservation": "r1",
+          "shipment": null
+        },
+        {
+          "kind": "FULFILL",
+          "operation_id": "compound-3",
+          "owner": "a1",
+          "product": null,
+          "quantity": 6,
+          "reservation": "r1",
+          "shipment": "s1"
+        },
+        {
+          "kind": "RETRY",
+          "operation_id": "compound-4",
+          "owner": "a1",
+          "product": null,
+          "quantity": null,
+          "reservation": "r1",
+          "shipment": "s1"
+        },
+        {
+          "kind": "CANCEL",
+          "operation_id": "compound-5",
+          "owner": "a1",
+          "product": null,
+          "quantity": null,
+          "reservation": "r1",
+          "shipment": null
+        },
+        {
+          "kind": "OBSERVE",
+          "operation_id": "compound-6",
+          "owner": null,
+          "product": null,
+          "quantity": null,
+          "reservation": null,
+          "shipment": null
+        }
+      ],
+      "reference_final": {
+        "accepted": true,
+        "operation_id": "compound-6",
+        "reason": "OBSERVED",
+        "reservations": [
+          {
+            "fulfilled": 6,
+            "owner": "a1",
+            "product": "p1",
+            "quantity": 13,
+            "reservation": "r1",
+            "status": "CANCELLED"
+          }
+        ],
+        "shipments": [
+          {
+            "quantity": 6,
+            "reservation": "r1",
+            "shipment": "s1"
+          }
+        ],
+        "stock": [
+          {
+            "available": 7,
+            "on_hand": 7,
+            "product": "p1",
+            "received": 13,
+            "shipped": 6
+          },
+          {
+            "available": 0,
+            "on_hand": 0,
+            "product": "p2",
+            "received": 0,
+            "shipped": 0
+          }
+        ]
+      },
+      "replay_candidate_operations": 14,
+      "replay_confirmed": true,
+      "witness_id": "6467cdd8f80f5f11"
+    },
+    {
+      "actual": "APPLICATION_DISCREPANCY",
+      "candidate": "RELEASE_ORIGINAL",
+      "candidate_final": {
+        "accepted": true,
+        "operation_id": "compound-6",
+        "reason": "OBSERVED",
+        "reservations": [
+          {
+            "fulfilled": 6,
+            "owner": "a1",
+            "product": "p1",
+            "quantity": 13,
+            "reservation": "r1",
+            "status": "CANCELLED"
+          }
+        ],
+        "shipments": [
+          {
+            "quantity": 6,
+            "reservation": "r1",
+            "shipment": "s1"
+          }
+        ],
+        "stock": [
+          {
+            "available": 13,
+            "on_hand": 7,
+            "product": "p1",
+            "received": 13,
+            "shipped": 6
+          },
+          {
+            "available": 0,
+            "on_hand": 0,
+            "product": "p2",
+            "received": 0,
+            "shipped": 0
+          }
+        ]
+      },
+      "candidate_properties": {
+        "checked": 7,
+        "status": "VIOLATED",
+        "unresolved": [],
+        "violations": [
+          "AVAILABLE_RESERVATION_ACCOUNTING"
+        ]
+      },
+      "configuration": "same_author_heldout",
+      "expected": "APPLICATION_DISCREPANCY",
+      "operations": [
+        {
+          "kind": "RECEIVE",
+          "operation_id": "compound-0",
+          "owner": null,
+          "product": "p1",
+          "quantity": 13,
+          "reservation": null,
+          "shipment": null
+        },
+        {
+          "kind": "RESERVE",
+          "operation_id": "compound-1",
+          "owner": "a1",
+          "product": "p1",
+          "quantity": 13,
+          "reservation": "r1",
+          "shipment": null
+        },
+        {
+          "kind": "CONFIRM",
+          "operation_id": "compound-2",
+          "owner": "a1",
+          "product": null,
+          "quantity": null,
+          "reservation": "r1",
+          "shipment": null
+        },
+        {
+          "kind": "FULFILL",
+          "operation_id": "compound-3",
+          "owner": "a1",
+          "product": null,
+          "quantity": 6,
+          "reservation": "r1",
+          "shipment": "s1"
+        },
+        {
+          "kind": "RETRY",
+          "operation_id": "compound-4",
+          "owner": "a1",
+          "product": null,
+          "quantity": null,
+          "reservation": "r1",
+          "shipment": "s1"
+        },
+        {
+          "kind": "CANCEL",
+          "operation_id": "compound-5",
+          "owner": "a1",
+          "product": null,
+          "quantity": null,
+          "reservation": "r1",
+          "shipment": null
+        },
+        {
+          "kind": "OBSERVE",
+          "operation_id": "compound-6",
+          "owner": null,
+          "product": null,
+          "quantity": null,
+          "reservation": null,
+          "shipment": null
+        }
+      ],
+      "reference_final": {
+        "accepted": true,
+        "operation_id": "compound-6",
+        "reason": "OBSERVED",
+        "reservations": [
+          {
+            "fulfilled": 6,
+            "owner": "a1",
+            "product": "p1",
+            "quantity": 13,
+            "reservation": "r1",
+            "status": "CANCELLED"
+          }
+        ],
+        "shipments": [
+          {
+            "quantity": 6,
+            "reservation": "r1",
+            "shipment": "s1"
+          }
+        ],
+        "stock": [
+          {
+            "available": 7,
+            "on_hand": 7,
+            "product": "p1",
+            "received": 13,
+            "shipped": 6
+          },
+          {
+            "available": 0,
+            "on_hand": 0,
+            "product": "p2",
+            "received": 0,
+            "shipped": 0
+          }
+        ]
+      },
+      "replay_candidate_operations": 14,
+      "replay_confirmed": true,
+      "witness_id": "6467cdd8f80f5f11"
+    }
+  ],
+  "schema_version": 1,
+  "status": "POST_OUTCOME_EXPLORATORY"
+}

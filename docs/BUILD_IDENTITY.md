@@ -1,0 +1,5 @@
+# Candidate build identity
+
+`build_manifest(candidate)` hashes a fixed allowlist of refund implementation, reference, verification, contract, planner, worker and project dependency files. It binds the server-selected candidate/fault variant, adapter, reference and engine versions, Python version, Git commit when available and dirty status of those inputs. Canonical sorted JSON produces `content_hash`. A descriptive candidate name is not the measured identity.
+
+The manifest is measured before worker launch and checked inside the worker before and after verification, then checked again by the orchestration process. An input change fails the run rather than producing PASS. The run record and signed envelope retain the manifest. An uncommitted source change changes the file hashes. This is a local source/configuration measurement, not remote build attestation; it does not cover the OS, interpreter binary, all installed transitive dependencies or malicious same-user code. The execution image identity is pending restricted-container mode.

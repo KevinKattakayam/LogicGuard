@@ -1,0 +1,139 @@
+{
+  "case_count": 9,
+  "cases": [
+    {
+      "amounts_minor": [
+        429999,
+        430000,
+        430001,
+        999999,
+        1000000,
+        1000001
+      ],
+      "class": "boundary",
+      "elapsed_ms": 1.557,
+      "expected_fresh_changed": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "fresh_changed": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "id": "B1",
+      "passed": true,
+      "reference_world_executions": 24
+    },
+    {
+      "amounts_minor": [
+        429999,
+        430000,
+        430001,
+        999999,
+        1000000,
+        1000001
+      ],
+      "class": "boundary",
+      "elapsed_ms": 1.25,
+      "expected_fresh_changed": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "fresh_changed": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "id": "B2",
+      "passed": true,
+      "reference_world_executions": 24
+    },
+    {
+      "amounts_minor": [
+        429999,
+        430000,
+        430001
+      ],
+      "class": "boundary_control",
+      "elapsed_ms": 0.668,
+      "expected_fresh_changed": [
+        false,
+        false,
+        false
+      ],
+      "fresh_changed": [
+        false,
+        false,
+        false
+      ],
+      "id": "B3",
+      "passed": true,
+      "reference_world_executions": 12
+    },
+    {
+      "class": "applicability",
+      "elapsed_ms": 0.01,
+      "id": "E1",
+      "passed": true,
+      "state": "BOUND_TO_CURRENT_APPROVED_REVISION"
+    },
+    {
+      "class": "applicability",
+      "elapsed_ms": 0.006,
+      "id": "E2",
+      "passed": true,
+      "state": "BOUND_TO_PREVIOUS_REVISION"
+    },
+    {
+      "class": "applicability",
+      "elapsed_ms": 0.005,
+      "id": "E3",
+      "passed": true,
+      "state": "EVIDENCE_IDENTITY_UNAVAILABLE"
+    },
+    {
+      "class": "observation",
+      "elapsed_ms": 0.082,
+      "evidence_state": "MISSING_OBSERVATION",
+      "gate_status": "SATISFIED",
+      "id": "E4",
+      "passed": true
+    },
+    {
+      "class": "correct_control",
+      "elapsed_ms": 0.165,
+      "id": "E5",
+      "passed": true,
+      "semantic_subcase_comparable": true,
+      "subcase_difference_count": 0
+    },
+    {
+      "class": "comparison",
+      "elapsed_ms": 0.137,
+      "id": "E6",
+      "passed": true,
+      "semantic_subcase_comparable": false,
+      "subcase_difference_count": 0
+    }
+  ],
+  "kind": "AUTHOR_CREATED_V5_ENGINEERING_RESULT",
+  "limitation": "Synthetic author-created engineering checks, not external semantic validation or release evidence.",
+  "passed_count": 9,
+  "protocol_sha256": "4b74e33a67f059db44b0a185f7d641cf5dbc45d785bea45573989c5c072a62d1",
+  "release_authority": false
+}

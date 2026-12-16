@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "request_id": "refund-limit-change-v1",
+  "sources": [
+    {
+      "source_id": "req-1",
+      "source_type": "requirement",
+      "version": "v1",
+      "text": "Reduce the refund approval limit from ₹10,000 to ₹5,000.",
+      "content_hash": "b844e003b9e5c9c0a5ca6e905782c85542b119ee8d2db05f1a69f6a8206c3da4"
+    }
+  ],
+  "draft_contract": {
+    "schema_version": 1,
+    "contract_id": "sample",
+    "old_policy": {
+      "schema_version": 1,
+      "version": "old",
+      "approval_limit_minor": 1000000,
+      "aggregate_cap_minor": 2000000,
+      "approver_roles": [
+        "approver"
+      ]
+    },
+    "new_policy": {
+      "schema_version": 1,
+      "version": "new",
+      "approval_limit_minor": 500000,
+      "aggregate_cap_minor": 2000000,
+      "approver_roles": [
+        "approver"
+      ]
+    },
+    "change": {
+      "from_version": "old",
+      "to_version": "new",
+      "activation_id": "switch-1"
+    },
+    "clauses": [
+      {
+        "subject": "pending",
+        "rule": "ACTIVE_POLICY"
+      },
+      {
+        "subject": "approved",
+        "rule": "PRESERVE_APPROVAL"
+      },
+      {
+        "subject": "completed",
+        "rule": "SETTLED_AND_IDEMPOTENT"
+      },
+      {
+        "subject": "rejected",
+        "rule": "TERMINAL"
+      },
+      {
+        "subject": "aggregate",
+        "rule": "ACTIVE_CAP_NEW_PAYOUTS"
+      }
+    ],
+    "invariants": [
+      {
+        "rule_id": "NO_DUPLICATE_PAYOUT"
+      },
+      {
+        "rule_id": "REJECTED_TERMINAL"
+      },
+      {
+        "rule_id": "SETTLED_PRESERVED"
+      },
+      {
+        "rule_id": "ACTIVE_CAP"
+      }
+    ],
+    "approval": {
+      "status": "DRAFT",
+      "approver_id": null,
+      "approved_hash": null
+    },
+    "fixture_id": "empty-v1",
+    "max_actions": 30,
+    "max_records": 20
+  }
+}

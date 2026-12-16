@@ -1,0 +1,140 @@
+{
+  "limitations": [
+    "single local process",
+    "synthetic refund grammar",
+    "no process-isolated peak memory measurement"
+  ],
+  "repetitions": 3,
+  "rows": [
+    {
+      "accounts": 1,
+      "depth": 2,
+      "explored": 17,
+      "kind": "reachability",
+      "max_states": 300,
+      "seconds_median": 0.0019448809998721117,
+      "seconds_samples": [
+        0.002110311999786063,
+        0.0018441560005157953,
+        0.0019448809998721117
+      ],
+      "status": "UNREACHABLE_WITHIN_DEPTH"
+    },
+    {
+      "accounts": 1,
+      "depth": 3,
+      "explored": 37,
+      "kind": "reachability",
+      "max_states": 300,
+      "seconds_median": 0.006599205000384245,
+      "seconds_samples": [
+        0.007288683998922352,
+        0.006599205000384245,
+        0.00615338199895632
+      ],
+      "status": "UNREACHABLE_WITHIN_DEPTH"
+    },
+    {
+      "accounts": 1,
+      "depth": 4,
+      "explored": 61,
+      "kind": "reachability",
+      "max_states": 300,
+      "seconds_median": 0.012665779000599287,
+      "seconds_samples": [
+        0.012885844000265934,
+        0.012665779000599287,
+        0.011797059998571058
+      ],
+      "status": "UNREACHABLE_WITHIN_DEPTH"
+    },
+    {
+      "accounts": 2,
+      "depth": 2,
+      "explored": 41,
+      "kind": "reachability",
+      "max_states": 300,
+      "seconds_median": 0.005025831998864305,
+      "seconds_samples": [
+        0.005008721000194782,
+        0.005025831998864305,
+        0.0065511689990671584
+      ],
+      "status": "UNREACHABLE_WITHIN_DEPTH"
+    },
+    {
+      "accounts": 2,
+      "depth": 3,
+      "explored": 113,
+      "kind": "reachability",
+      "max_states": 300,
+      "seconds_median": 0.021265134999339352,
+      "seconds_samples": [
+        0.021265134999339352,
+        0.02209665599912114,
+        0.021189807999689947
+      ],
+      "status": "UNREACHABLE_WITHIN_DEPTH"
+    },
+    {
+      "accounts": 2,
+      "depth": 4,
+      "explored": 209,
+      "kind": "reachability",
+      "max_states": 300,
+      "seconds_median": 0.04853790499873867,
+      "seconds_samples": [
+        0.04815400299958128,
+        0.04881050099902495,
+        0.04853790499873867
+      ],
+      "status": "UNREACHABLE_WITHIN_DEPTH"
+    },
+    {
+      "business_operations": 0,
+      "decision": "HOLD",
+      "executed_traces": 0,
+      "kind": "interaction_verification",
+      "reference_executions": 20,
+      "seconds_median": 0.0013230590011517052,
+      "seconds_samples": [
+        0.001428575000318233,
+        0.0013230590011517052,
+        0.001308974000494345
+      ],
+      "trace_budget": 0,
+      "unresolved": 2
+    },
+    {
+      "business_operations": 10,
+      "decision": "HOLD",
+      "executed_traces": 1,
+      "kind": "interaction_verification",
+      "reference_executions": 30,
+      "seconds_median": 0.0030331899997690925,
+      "seconds_samples": [
+        0.0030331899997690925,
+        0.0032758300003479235,
+        0.002919357999417116
+      ],
+      "trace_budget": 1,
+      "unresolved": 1
+    },
+    {
+      "business_operations": 20,
+      "decision": "PASS",
+      "executed_traces": 2,
+      "kind": "interaction_verification",
+      "reference_executions": 40,
+      "seconds_median": 0.004731278000690509,
+      "seconds_samples": [
+        0.004731278000690509,
+        0.005325823998646229,
+        0.0046216819991968805
+      ],
+      "trace_budget": 3,
+      "unresolved": 0
+    }
+  ],
+  "schema_version": 1
+}

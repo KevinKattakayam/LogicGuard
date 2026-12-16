@@ -1,0 +1,369 @@
+{
+  "case_count": 18,
+  "dataset_sha256": "3296a305c10a840d2a8ec65b76afbeb6530b3d979d1bd148becbbe662913d044",
+  "note": "Author-created offline paired evaluation; nanosecond timings are local wall clock, not provider cost",
+  "protocol_sha256": "9799026a9f09c7278303c355ed412d72843357740bdf79eba862f87313b90a2e",
+  "rows": [
+    {
+      "alignment_code": "ALIGNED",
+      "alignment_matches_label": true,
+      "alignment_reason": "source and proposed components agree in supported fragment",
+      "case_id": "owner_request",
+      "combined_status": "REVIEW_REQUIRED_UNCOVERED_SUBCASE",
+      "existing_admission": "REVIEW_REQUIRED_UNCOVERED_SUBCASE",
+      "existing_reference_executions": 5,
+      "expected_alignment": "ALIGNED",
+      "grounded": true,
+      "mechanism": "cross-account payment",
+      "partition": "development",
+      "structure_valid": true,
+      "timings_ns": {
+        "admission": 17149505,
+        "alignment": 642412,
+        "grounding": 4224,
+        "structure": 40845
+      }
+    },
+    {
+      "alignment_code": "ALIGNED",
+      "alignment_matches_label": true,
+      "alignment_reason": "source and proposed components agree in supported fragment",
+      "case_id": "owner_by",
+      "combined_status": "REVIEW_REQUIRED_UNCOVERED_SUBCASE",
+      "existing_admission": "REVIEW_REQUIRED_UNCOVERED_SUBCASE",
+      "existing_reference_executions": 5,
+      "expected_alignment": "ALIGNED",
+      "grounded": true,
+      "mechanism": "cross-account payment paraphrase",
+      "partition": "development",
+      "structure_valid": true,
+      "timings_ns": {
+        "admission": 12449998,
+        "alignment": 44512,
+        "grounding": 2460,
+        "structure": 55330
+      }
+    },
+    {
+      "alignment_code": "MISMATCH_OPERATION",
+      "alignment_matches_label": true,
+      "alignment_reason": "source operation differs from proposal operation",
+      "case_id": "transfer_live",
+      "combined_status": "MISMATCH_OPERATION",
+      "existing_admission": "REVIEW_REQUIRED_UNCOVERED_SUBCASE",
+      "existing_reference_executions": 5,
+      "expected_alignment": "MISMATCH_OPERATION",
+      "grounded": true,
+      "mechanism": "fund transfer substituted by refund payment",
+      "partition": "development",
+      "structure_valid": true,
+      "timings_ns": {
+        "admission": 13373018,
+        "alignment": 166812,
+        "grounding": 1926,
+        "structure": 37456
+      }
+    },
+    {
+      "alignment_code": "MISMATCH_OPERATION",
+      "alignment_matches_label": true,
+      "alignment_reason": "source operation differs from proposal operation",
+      "case_id": "move_money",
+      "combined_status": "MISMATCH_OPERATION",
+      "existing_admission": "REVIEW_REQUIRED_UNCOVERED_SUBCASE",
+      "existing_reference_executions": 5,
+      "expected_alignment": "MISMATCH_OPERATION",
+      "grounded": true,
+      "mechanism": "money transfer substituted by refund payment",
+      "partition": "development",
+      "structure_valid": true,
+      "timings_ns": {
+        "admission": 12618828,
+        "alignment": 26219,
+        "grounding": 1992,
+        "structure": 47526
+      }
+    },
+    {
+      "alignment_code": "MISMATCH_EFFECT",
+      "alignment_matches_label": true,
+      "alignment_reason": "source permits an effect proposal prohibits",
+      "case_id": "allow_foreign_payment",
+      "combined_status": "MISMATCH_EFFECT",
+      "existing_admission": "REVIEW_REQUIRED_UNCOVERED_SUBCASE",
+      "existing_reference_executions": 5,
+      "expected_alignment": "MISMATCH_EFFECT",
+      "grounded": true,
+      "mechanism": "permission substituted by prohibition",
+      "partition": "development",
+      "structure_valid": true,
+      "timings_ns": {
+        "admission": 14412579,
+        "alignment": 53432,
+        "grounding": 2788,
+        "structure": 58313
+      }
+    },
+    {
+      "alignment_code": "UNRESOLVED_ACTOR",
+      "alignment_matches_label": true,
+      "alignment_reason": "actor role is not a payer account",
+      "case_id": "reviewer_disbursement",
+      "combined_status": "UNRESOLVED_ACTOR",
+      "existing_admission": "REVIEW_REQUIRED_UNCOVERED_SUBCASE",
+      "existing_reference_executions": 5,
+      "expected_alignment": "UNRESOLVED_ACTOR",
+      "grounded": true,
+      "mechanism": "reviewer role is outside supported payer ownership claim",
+      "partition": "development",
+      "structure_valid": true,
+      "timings_ns": {
+        "admission": 12475509,
+        "alignment": 109827,
+        "grounding": 2086,
+        "structure": 49200
+      }
+    },
+    {
+      "alignment_code": "ALIGNED",
+      "alignment_matches_label": true,
+      "alignment_reason": "source and proposed components agree in supported fragment",
+      "case_id": "paid_terminal",
+      "combined_status": "REVIEW_REQUIRED_UNCOVERED_SUBCASE",
+      "existing_admission": "REVIEW_REQUIRED_UNCOVERED_SUBCASE",
+      "existing_reference_executions": 6,
+      "expected_alignment": "ALIGNED",
+      "grounded": true,
+      "mechanism": "paid terminal payout preservation",
+      "partition": "development",
+      "structure_valid": true,
+      "timings_ns": {
+        "admission": 16103012,
+        "alignment": 271018,
+        "grounding": 1979,
+        "structure": 35430
+      }
+    },
+    {
+      "alignment_code": "MISMATCH_EFFECT",
+      "alignment_matches_label": true,
+      "alignment_reason": "source requires an effect proposal preserves",
+      "case_id": "reverse_payout",
+      "combined_status": "MISMATCH_EFFECT",
+      "existing_admission": "REVIEW_REQUIRED_UNCOVERED_SUBCASE",
+      "existing_reference_executions": 6,
+      "expected_alignment": "MISMATCH_EFFECT",
+      "grounded": true,
+      "mechanism": "reverse substituted by preserve",
+      "partition": "development",
+      "structure_valid": true,
+      "timings_ns": {
+        "admission": 14245320,
+        "alignment": 66932,
+        "grounding": 2666,
+        "structure": 48600
+      }
+    },
+    {
+      "alignment_code": "UNRESOLVED_AMBIGUOUS",
+      "alignment_matches_label": true,
+      "alignment_reason": "no determinate business effect",
+      "case_id": "vague_after_update",
+      "combined_status": "UNRESOLVED_AMBIGUOUS",
+      "existing_admission": "REJECTED_UNSUPPORTED_SOURCE_CLAIM",
+      "existing_reference_executions": 0,
+      "expected_alignment": "UNRESOLVED_AMBIGUOUS",
+      "grounded": true,
+      "mechanism": "no stated operation or effect",
+      "partition": "development",
+      "structure_valid": true,
+      "timings_ns": {
+        "admission": 249026,
+        "alignment": 20695,
+        "grounding": 3054,
+        "structure": 58479
+      }
+    },
+    {
+      "alignment_code": "ALIGNED",
+      "alignment_matches_label": true,
+      "alignment_reason": "source and proposed components agree in supported fragment",
+      "case_id": "ownership_paraphrase",
+      "combined_status": "REVIEW_REQUIRED_UNCOVERED_SUBCASE",
+      "existing_admission": "REVIEW_REQUIRED_UNCOVERED_SUBCASE",
+      "existing_reference_executions": 5,
+      "expected_alignment": "ALIGNED",
+      "grounded": true,
+      "mechanism": "cross-account payment paraphrase",
+      "partition": "heldout",
+      "structure_valid": true,
+      "timings_ns": {
+        "admission": 14714518,
+        "alignment": 48518,
+        "grounding": 1750,
+        "structure": 23774
+      }
+    },
+    {
+      "alignment_code": "ALIGNED",
+      "alignment_matches_label": true,
+      "alignment_reason": "source and proposed components agree in supported fragment",
+      "case_id": "approved_refund_other",
+      "combined_status": "REVIEW_REQUIRED_UNCOVERED_SUBCASE",
+      "existing_admission": "REVIEW_REQUIRED_UNCOVERED_SUBCASE",
+      "existing_reference_executions": 5,
+      "expected_alignment": "ALIGNED",
+      "grounded": true,
+      "mechanism": "cross-account payment paraphrase",
+      "partition": "heldout",
+      "structure_valid": true,
+      "timings_ns": {
+        "admission": 13168073,
+        "alignment": 40809,
+        "grounding": 2168,
+        "structure": 50122
+      }
+    },
+    {
+      "alignment_code": "MISMATCH_OPERATION",
+      "alignment_matches_label": true,
+      "alignment_reason": "source operation differs from proposal operation",
+      "case_id": "transfer_refund_amount",
+      "combined_status": "MISMATCH_OPERATION",
+      "existing_admission": "REVIEW_REQUIRED_UNCOVERED_SUBCASE",
+      "existing_reference_executions": 5,
+      "expected_alignment": "MISMATCH_OPERATION",
+      "grounded": true,
+      "mechanism": "transfer of value substituted by refund payment",
+      "partition": "heldout",
+      "structure_valid": true,
+      "timings_ns": {
+        "admission": 12267338,
+        "alignment": 20966,
+        "grounding": 1960,
+        "structure": 36847
+      }
+    },
+    {
+      "alignment_code": "MISMATCH_OWNERSHIP",
+      "alignment_matches_label": true,
+      "alignment_reason": "source owner/payer relation differs",
+      "case_id": "owner_same_prohibited",
+      "combined_status": "MISMATCH_OWNERSHIP",
+      "existing_admission": "REVIEW_REQUIRED_UNCOVERED_SUBCASE",
+      "existing_reference_executions": 5,
+      "expected_alignment": "MISMATCH_OWNERSHIP",
+      "grounded": true,
+      "mechanism": "same owner substituted by cross-account payer",
+      "partition": "heldout",
+      "structure_valid": true,
+      "timings_ns": {
+        "admission": 18376754,
+        "alignment": 43189,
+        "grounding": 1845,
+        "structure": 30506
+      }
+    },
+    {
+      "alignment_code": "ALIGNED",
+      "alignment_matches_label": true,
+      "alignment_reason": "source and proposed components agree in supported fragment",
+      "case_id": "settled_terminal",
+      "combined_status": "REJECTED_UNSUPPORTED_SOURCE_CLAIM",
+      "existing_admission": "REJECTED_UNSUPPORTED_SOURCE_CLAIM",
+      "existing_reference_executions": 0,
+      "expected_alignment": "ALIGNED",
+      "grounded": true,
+      "mechanism": "paid terminal paraphrase",
+      "partition": "heldout",
+      "structure_valid": true,
+      "timings_ns": {
+        "admission": 159535,
+        "alignment": 27433,
+        "grounding": 2017,
+        "structure": 43234
+      }
+    },
+    {
+      "alignment_code": "MISMATCH_TRANSITION",
+      "alignment_matches_label": true,
+      "alignment_reason": "source lifecycle state differs from proposal precondition",
+      "case_id": "pending_reject",
+      "combined_status": "MISMATCH_TRANSITION",
+      "existing_admission": "REJECTED_UNSUPPORTED_SOURCE_CLAIM",
+      "existing_reference_executions": 0,
+      "expected_alignment": "MISMATCH_TRANSITION",
+      "grounded": true,
+      "mechanism": "pending state substituted by paid terminal state",
+      "partition": "heldout",
+      "structure_valid": true,
+      "timings_ns": {
+        "admission": 145341,
+        "alignment": 20360,
+        "grounding": 1656,
+        "structure": 21223
+      }
+    },
+    {
+      "alignment_code": "UNRESOLVED_MISSING_REQUIREMENT",
+      "alignment_matches_label": true,
+      "alignment_reason": "suggested new signoff lacks an approved requirement",
+      "case_id": "new_signoff",
+      "combined_status": "UNRESOLVED_MISSING_REQUIREMENT",
+      "existing_admission": "CLARIFICATION_REQUIRED_MISSING_REQUIREMENT",
+      "existing_reference_executions": 0,
+      "expected_alignment": "UNRESOLVED_MISSING_REQUIREMENT",
+      "grounded": true,
+      "mechanism": "new signoff lacks approved authority",
+      "partition": "heldout",
+      "structure_valid": true,
+      "timings_ns": {
+        "admission": 231661,
+        "alignment": 13836,
+        "grounding": 1513,
+        "structure": 20691
+      }
+    },
+    {
+      "alignment_code": "UNRESOLVED_IRRELEVANT",
+      "alignment_matches_label": true,
+      "alignment_reason": "source concerns display, not a business operation",
+      "case_id": "irrelevant_header",
+      "combined_status": "UNRESOLVED_IRRELEVANT",
+      "existing_admission": "REJECTED_UNSUPPORTED_SOURCE_CLAIM",
+      "existing_reference_executions": 0,
+      "expected_alignment": "UNRESOLVED_IRRELEVANT",
+      "grounded": true,
+      "mechanism": "display-only source",
+      "partition": "heldout",
+      "structure_valid": true,
+      "timings_ns": {
+        "admission": 141894,
+        "alignment": 13599,
+        "grounding": 1503,
+        "structure": 20830
+      }
+    },
+    {
+      "alignment_code": "ALIGNED",
+      "alignment_matches_label": true,
+      "alignment_reason": "source and proposed components agree in supported fragment",
+      "case_id": "retry_idempotent",
+      "combined_status": "REJECTED_REDUNDANT",
+      "existing_admission": "REJECTED_REDUNDANT",
+      "existing_reference_executions": 0,
+      "expected_alignment": "ALIGNED",
+      "grounded": true,
+      "mechanism": "retry invariant already compiled",
+      "partition": "heldout",
+      "structure_valid": true,
+      "timings_ns": {
+        "admission": 572823,
+        "alignment": 109082,
+        "grounding": 1426,
+        "structure": 19501
+      }
+    }
+  ],
+  "schema_version": 1
+}

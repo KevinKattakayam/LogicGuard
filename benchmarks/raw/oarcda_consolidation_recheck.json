@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_V2C_SEMANTIC_RERUN_SUMMARY",
+  "authority": "UNSIGNED_RESEARCH_ONLY",
+  "script": "scripts/v2c_contract_delta_experiment.py",
+  "retained_comparison": "benchmarks/raw/v2c_corrected_exploratory.json",
+  "rerun_raw_path": "/tmp/logicguard-v2c-consolidation.cCYyU8.json",
+  "rerun_raw_sha256": "863437cb64e49cf0a41604989e8f653f3c88d606059cd60bb80ce12103bfbecc",
+  "cases": 40,
+  "replay_groups": 40,
+  "confirmed_replay_groups": 40,
+  "same_case_id_configuration_finding_rows_as_retained": true,
+  "same_selector_rows_as_retained": true,
+  "finding_counts": {
+    "EXPECTED_CHANGE": 4,
+    "MISSING_CHANGE": 4,
+    "UNINTENDED_REGRESSION": 4,
+    "INHERITED_VIOLATION": 4,
+    "RESOLVED_PRIOR_VIOLATION": 4,
+    "ORACLE_CONFLICT": 4,
+    "SHARED_SEMANTIC_VIOLATION": 4,
+    "BOUNDED_PRESERVATION": 4,
+    "OBSERVATION_CONFLICT": 4,
+    "CHANGE_COVERAGE_GAP": 4
+  },
+  "history_budget_3": {
+    "fixed": {"detections": 12, "runs": 12, "histories": 20, "candidate_operations": 144},
+    "seeded_random": {"detections": 16, "runs": 36, "histories": 92, "candidate_operations": 744},
+    "bounded_exhaustive_pool": {"detections": 7, "runs": 12, "histories": 33, "candidate_operations": 292},
+    "obligation_directed": {"detections": 10, "runs": 12, "histories": 26, "candidate_operations": 240},
+    "delta_directed": {"detections": 10, "runs": 12, "histories": 20, "candidate_operations": 164}
+  },
+  "rerun_total_seconds": 1.2516015939982026,
+  "retained_total_seconds": 2.448037588997977,
+  "rerun_peak_rss_bytes_linux": 46903296,
+  "limitations": [
+    "The raw rerun is retained in a local temporary path; the original full raw artifact remains in the repository.",
+    "This is one local repetition, not a new independently authored benchmark.",
+    "Seeded random counts are seed-runs rather than distinct faults.",
+    "No seven-way matched baseline or general selector superiority is claimed."
+  ]
+}

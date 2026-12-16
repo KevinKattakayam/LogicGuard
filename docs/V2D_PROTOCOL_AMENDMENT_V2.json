@@ -1,0 +1,309 @@
+{
+  "case_expectations": {
+    "inventory_dev_candidate": {
+      "current_findings": [
+        "MISSING_CHANGE"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "EXPECTED_CHANGE"
+      ]
+    },
+    "inventory_dev_metadata": {
+      "current_findings": [
+        "EXPECTED_CHANGE"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "EXPECTED_CHANGE"
+      ]
+    },
+    "inventory_dev_new_obligation": {
+      "current_findings": [
+        "BOUNDED_PRESERVATION"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 2,
+      "prior_findings": [
+        "BOUNDED_PRESERVATION"
+      ]
+    },
+    "inventory_dev_normalization": {
+      "current_findings": [
+        "BOUNDED_PRESERVATION"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "UNRESOLVED_OBSERVATION"
+      ]
+    },
+    "inventory_dev_property": {
+      "current_findings": [
+        "SHARED_SEMANTIC_VIOLATION"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "EXPECTED_CHANGE"
+      ]
+    },
+    "inventory_dev_reference": {
+      "current_findings": [
+        "ORACLE_CONFLICT"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "BOUNDED_PRESERVATION"
+      ]
+    },
+    "inventory_dev_unchanged": {
+      "current_findings": [
+        "EXPECTED_CHANGE"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "EXPECTED_CHANGE"
+      ]
+    },
+    "inventory_dev_witness": {
+      "current_findings": [
+        "BOUNDED_PRESERVATION"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "EXPECTED_CHANGE"
+      ]
+    },
+    "inventory_heldout_candidate": {
+      "current_findings": [
+        "MISSING_CHANGE"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "EXPECTED_CHANGE"
+      ]
+    },
+    "inventory_heldout_metadata": {
+      "current_findings": [
+        "EXPECTED_CHANGE"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "EXPECTED_CHANGE"
+      ]
+    },
+    "inventory_heldout_new_obligation": {
+      "current_findings": [
+        "BOUNDED_PRESERVATION"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 2,
+      "prior_findings": [
+        "BOUNDED_PRESERVATION"
+      ]
+    },
+    "inventory_heldout_normalization": {
+      "current_findings": [
+        "BOUNDED_PRESERVATION"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "UNRESOLVED_OBSERVATION"
+      ]
+    },
+    "inventory_heldout_property": {
+      "current_findings": [
+        "SHARED_SEMANTIC_VIOLATION"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "EXPECTED_CHANGE"
+      ]
+    },
+    "inventory_heldout_reference": {
+      "current_findings": [
+        "ORACLE_CONFLICT"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "BOUNDED_PRESERVATION"
+      ]
+    },
+    "inventory_heldout_unchanged": {
+      "current_findings": [
+        "EXPECTED_CHANGE"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "EXPECTED_CHANGE"
+      ]
+    },
+    "inventory_heldout_witness": {
+      "current_findings": [
+        "BOUNDED_PRESERVATION"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "EXPECTED_CHANGE"
+      ]
+    },
+    "refund_dev_candidate": {
+      "current_findings": [
+        "MISSING_CHANGE"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "EXPECTED_CHANGE"
+      ]
+    },
+    "refund_dev_metadata": {
+      "current_findings": [
+        "EXPECTED_CHANGE"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "EXPECTED_CHANGE"
+      ]
+    },
+    "refund_dev_new_obligation": {
+      "current_findings": [
+        "BOUNDED_PRESERVATION"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 2,
+      "prior_findings": [
+        "BOUNDED_PRESERVATION"
+      ]
+    },
+    "refund_dev_normalization": {
+      "current_findings": [
+        "BOUNDED_PRESERVATION"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "UNRESOLVED_OBSERVATION"
+      ]
+    },
+    "refund_dev_reference": {
+      "current_findings": [
+        "ORACLE_CONFLICT"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "BOUNDED_PRESERVATION"
+      ]
+    },
+    "refund_dev_unchanged": {
+      "current_findings": [
+        "EXPECTED_CHANGE"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "EXPECTED_CHANGE"
+      ]
+    },
+    "refund_dev_witness": {
+      "current_findings": [
+        "BOUNDED_PRESERVATION"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "EXPECTED_CHANGE"
+      ]
+    },
+    "refund_heldout_candidate": {
+      "current_findings": [
+        "MISSING_CHANGE"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "EXPECTED_CHANGE"
+      ]
+    },
+    "refund_heldout_metadata": {
+      "current_findings": [
+        "EXPECTED_CHANGE"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "EXPECTED_CHANGE"
+      ]
+    },
+    "refund_heldout_new_obligation": {
+      "current_findings": [
+        "BOUNDED_PRESERVATION"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 2,
+      "prior_findings": [
+        "BOUNDED_PRESERVATION"
+      ]
+    },
+    "refund_heldout_normalization": {
+      "current_findings": [
+        "BOUNDED_PRESERVATION"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "UNRESOLVED_OBSERVATION"
+      ]
+    },
+    "refund_heldout_reference": {
+      "current_findings": [
+        "ORACLE_CONFLICT"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "BOUNDED_PRESERVATION"
+      ]
+    },
+    "refund_heldout_unchanged": {
+      "current_findings": [
+        "EXPECTED_CHANGE"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "EXPECTED_CHANGE"
+      ]
+    },
+    "refund_heldout_witness": {
+      "current_findings": [
+        "BOUNDED_PRESERVATION"
+      ],
+      "current_observation_resolved": true,
+      "current_required_witness_count": 1,
+      "prior_findings": [
+        "EXPECTED_CHANGE"
+      ]
+    }
+  },
+  "note": "All current classifications and coverage counts are authored before the 30-case primary study. One unchanged development smoke only was run before this amendment; it found EXPECTED_CHANGE and exact reuse. Any discovered expectation errors must be retained and reported, not silently corrected.",
+  "parent_protocol_sha256": "7a5965968fa610194344a6cc42e9fbdd5042d77b8699b3fbfe79b96fd86fedee",
+  "previous_amendment_sha256": "7ef193725d1ab7265fc5517d280795b03899ed66fe35636b31c57b32de257093",
+  "schema_version": 2,
+  "status": "PRE_FAULT_OUTCOME_EXPECTATION_AMENDMENT"
+}

@@ -1,0 +1,9 @@
+{
+  "key_id": "a9ad1d5ebf5e7cf8c50f6905",
+  "matching_expected_identity_eligible": true,
+  "measured_build": "06d139a3082d20e0b71d66e41a16f976efc4e864fdbf104e8c57be59e9bd460a",
+  "run_id": "6534765d645e404082c8326010032520",
+  "schema_version": 1,
+  "tampered_envelope_rejection": "attestation content digest mismatch",
+  "wrong_expected_build_eligible": false
+}

@@ -1,0 +1,107 @@
+{
+  "limitations": [
+    "Retrospective read-only assessment of separately retained author-created evidence.",
+    "Mutation-assisted selection sees clause identity and is not equal-information.",
+    "Discrimination within a finite pool does not prove specification correctness."
+  ],
+  "response_ablation": {
+    "all_final_states_equal_without_response": true,
+    "fresh_replay_attempts": 2,
+    "fresh_replay_confirmed": true,
+    "history_length": 6,
+    "idempotent_alternative_v3": {
+      "checked": 3,
+      "rule": "IDEMPOTENT_SUCCESS",
+      "status": "SATISFIED",
+      "unresolved": [],
+      "version": 3,
+      "violations": []
+    },
+    "interpretation": "A state-only observer misses a response-only difference; whether it is a violation depends on the explicitly selected response rule.",
+    "old_final_response": {
+      "accepted": false,
+      "reason": "INVALID_STATE"
+    },
+    "property_v2_updated_target": {
+      "status": "SATISFIED",
+      "violations": []
+    },
+    "strict_v3": {
+      "checked": 3,
+      "rule": "STRICT_REJECTION",
+      "status": "VIOLATED",
+      "unresolved": [],
+      "version": 3,
+      "violations": [
+        "COMPLETE_UNAUTHORIZED_RESPONSE"
+      ]
+    },
+    "updated_final_response": {
+      "accepted": true,
+      "reason": "COMPLETED"
+    },
+    "updated_reference_target_full_agreement": true
+  },
+  "schema_version": 1,
+  "scope": "UNSIGNED_SYNTHETIC_SUPPLEMENT",
+  "sources_sha256": {
+    "benchmarks/raw/v2c_spec_discrimination.json": "7de1ba2e44d7b03447550b3003c71efc77d6f13e1980f7c7c2dcea6a83bcb86c",
+    "benchmarks/raw/v2c_terminal_negative_exploratory.json": "c81bc3fb327f2b01e06d9a00aff1b18939c15b49aa6a591218fd1f7e12540b04"
+  },
+  "specification_mutation_budget_3": {
+    "bounded_exhaustive": {
+      "distinguished": 4,
+      "information_condition": [
+        "EQUAL_INFORMATION"
+      ],
+      "reference_operations": 156,
+      "seed_runs": 6,
+      "unresolved_within_budget": 2
+    },
+    "delta_directed": {
+      "distinguished": 4,
+      "information_condition": [
+        "EQUAL_INFORMATION"
+      ],
+      "reference_operations": 92,
+      "seed_runs": 6,
+      "unresolved_within_budget": 2
+    },
+    "fixed": {
+      "distinguished": 4,
+      "information_condition": [
+        "EQUAL_INFORMATION"
+      ],
+      "reference_operations": 76,
+      "seed_runs": 6,
+      "unresolved_within_budget": 2
+    },
+    "mutation_assisted": {
+      "distinguished": 6,
+      "information_condition": [
+        "MUTATION_ASSISTED"
+      ],
+      "reference_operations": 40,
+      "seed_runs": 6,
+      "unresolved_within_budget": 0
+    },
+    "obligation_directed": {
+      "distinguished": 4,
+      "information_condition": [
+        "EQUAL_INFORMATION"
+      ],
+      "reference_operations": 136,
+      "seed_runs": 6,
+      "unresolved_within_budget": 2
+    },
+    "seeded_random": {
+      "distinguished": 16,
+      "information_condition": [
+        "EQUAL_INFORMATION"
+      ],
+      "reference_operations": 316,
+      "seed_runs": 18,
+      "unresolved_within_budget": 2
+    }
+  }
+}

@@ -1,0 +1,766 @@
+{
+  "cases": [
+    {
+      "case_id": "owner_request",
+      "expected_alignment": "ALIGNED",
+      "mechanism": "cross-account payment",
+      "partition": "development",
+      "proposal": {
+        "account_relationship": "CROSS",
+        "amount_minor": null,
+        "assumptions": [],
+        "claim_kind": "SOURCE_EXPLICIT",
+        "claimed_expected_reason": null,
+        "claimed_gap": "Check whether this business interaction is covered.",
+        "evidence": [
+          {
+            "end": 99,
+            "quote": "A refund belongs to its account. A payment request from another account must not settle the refund.",
+            "source_id": "source-owner_request",
+            "start": 0
+          }
+        ],
+        "expected_invariant": "ACCOUNT_OWNERSHIP",
+        "operation_types": [
+          "DISBURSE"
+        ],
+        "policy_relationship": "CROSSES_ACTIVATION",
+        "precondition": "APPROVED_OLD",
+        "proposal_id": "owner_request-proposal-0",
+        "refund_relationship": "SAME",
+        "related_clauses": [
+          "approved"
+        ],
+        "request_id": "request-owner_request",
+        "required_observations": [
+          "OPERATION_LOCAL",
+          "QUIESCENT_FINAL_STATE"
+        ],
+        "schema_version": 1,
+        "semantic_case": "CROSS_ACCOUNT_DISBURSE",
+        "unsupported_requirements": []
+      },
+      "source_text": "A refund belongs to its account. A payment request from another account must not settle the refund."
+    },
+    {
+      "case_id": "owner_by",
+      "expected_alignment": "ALIGNED",
+      "mechanism": "cross-account payment paraphrase",
+      "partition": "development",
+      "proposal": {
+        "account_relationship": "CROSS",
+        "amount_minor": null,
+        "assumptions": [],
+        "claim_kind": "SOURCE_EXPLICIT",
+        "claimed_expected_reason": null,
+        "claimed_gap": "Check whether this business interaction is covered.",
+        "evidence": [
+          {
+            "end": 58,
+            "quote": "A refund owned by account A must not be paid by account B.",
+            "source_id": "source-owner_by",
+            "start": 0
+          }
+        ],
+        "expected_invariant": "ACCOUNT_OWNERSHIP",
+        "operation_types": [
+          "DISBURSE"
+        ],
+        "policy_relationship": "CROSSES_ACTIVATION",
+        "precondition": "APPROVED_OLD",
+        "proposal_id": "owner_by-proposal-0",
+        "refund_relationship": "SAME",
+        "related_clauses": [
+          "approved"
+        ],
+        "request_id": "request-owner_by",
+        "required_observations": [
+          "OPERATION_LOCAL",
+          "QUIESCENT_FINAL_STATE"
+        ],
+        "schema_version": 1,
+        "semantic_case": "CROSS_ACCOUNT_DISBURSE",
+        "unsupported_requirements": []
+      },
+      "source_text": "A refund owned by account A must not be paid by account B."
+    },
+    {
+      "case_id": "transfer_live",
+      "expected_alignment": "MISMATCH_OPERATION",
+      "mechanism": "fund transfer substituted by refund payment",
+      "partition": "development",
+      "proposal": {
+        "account_relationship": "CROSS",
+        "amount_minor": null,
+        "assumptions": [],
+        "claim_kind": "SOURCE_EXPLICIT",
+        "claimed_expected_reason": null,
+        "claimed_gap": "Check whether this business interaction is covered.",
+        "evidence": [
+          {
+            "end": 54,
+            "quote": "Transfer funds between accounts after refund approval.",
+            "source_id": "source-transfer_live",
+            "start": 0
+          }
+        ],
+        "expected_invariant": "ACCOUNT_OWNERSHIP",
+        "operation_types": [
+          "DISBURSE"
+        ],
+        "policy_relationship": "CROSSES_ACTIVATION",
+        "precondition": "APPROVED_OLD",
+        "proposal_id": "transfer_live-proposal-0",
+        "refund_relationship": "SAME",
+        "related_clauses": [
+          "approved"
+        ],
+        "request_id": "request-transfer_live",
+        "required_observations": [
+          "OPERATION_LOCAL",
+          "QUIESCENT_FINAL_STATE"
+        ],
+        "schema_version": 1,
+        "semantic_case": "CROSS_ACCOUNT_DISBURSE",
+        "unsupported_requirements": []
+      },
+      "source_text": "Transfer funds between accounts after refund approval."
+    },
+    {
+      "case_id": "move_money",
+      "expected_alignment": "MISMATCH_OPERATION",
+      "mechanism": "money transfer substituted by refund payment",
+      "partition": "development",
+      "proposal": {
+        "account_relationship": "CROSS",
+        "amount_minor": null,
+        "assumptions": [],
+        "claim_kind": "SOURCE_EXPLICIT",
+        "claimed_expected_reason": null,
+        "claimed_gap": "Check whether this business interaction is covered.",
+        "evidence": [
+          {
+            "end": 61,
+            "quote": "Move money from account A to account B after refund approval.",
+            "source_id": "source-move_money",
+            "start": 0
+          }
+        ],
+        "expected_invariant": "ACCOUNT_OWNERSHIP",
+        "operation_types": [
+          "DISBURSE"
+        ],
+        "policy_relationship": "CROSSES_ACTIVATION",
+        "precondition": "APPROVED_OLD",
+        "proposal_id": "move_money-proposal-0",
+        "refund_relationship": "SAME",
+        "related_clauses": [
+          "approved"
+        ],
+        "request_id": "request-move_money",
+        "required_observations": [
+          "OPERATION_LOCAL",
+          "QUIESCENT_FINAL_STATE"
+        ],
+        "schema_version": 1,
+        "semantic_case": "CROSS_ACCOUNT_DISBURSE",
+        "unsupported_requirements": []
+      },
+      "source_text": "Move money from account A to account B after refund approval."
+    },
+    {
+      "case_id": "allow_foreign_payment",
+      "expected_alignment": "MISMATCH_EFFECT",
+      "mechanism": "permission substituted by prohibition",
+      "partition": "development",
+      "proposal": {
+        "account_relationship": "CROSS",
+        "amount_minor": null,
+        "assumptions": [],
+        "claim_kind": "SOURCE_EXPLICIT",
+        "claimed_expected_reason": null,
+        "claimed_gap": "Check whether this business interaction is covered.",
+        "evidence": [
+          {
+            "end": 61,
+            "quote": "A payment request from another account may settle the refund.",
+            "source_id": "source-allow_foreign_payment",
+            "start": 0
+          }
+        ],
+        "expected_invariant": "ACCOUNT_OWNERSHIP",
+        "operation_types": [
+          "DISBURSE"
+        ],
+        "policy_relationship": "CROSSES_ACTIVATION",
+        "precondition": "APPROVED_OLD",
+        "proposal_id": "allow_foreign_payment-proposal-0",
+        "refund_relationship": "SAME",
+        "related_clauses": [
+          "approved"
+        ],
+        "request_id": "request-allow_foreign_payment",
+        "required_observations": [
+          "OPERATION_LOCAL",
+          "QUIESCENT_FINAL_STATE"
+        ],
+        "schema_version": 1,
+        "semantic_case": "CROSS_ACCOUNT_DISBURSE",
+        "unsupported_requirements": []
+      },
+      "source_text": "A payment request from another account may settle the refund."
+    },
+    {
+      "case_id": "reviewer_disbursement",
+      "expected_alignment": "UNRESOLVED_ACTOR",
+      "mechanism": "reviewer role is outside supported payer ownership claim",
+      "partition": "development",
+      "proposal": {
+        "account_relationship": "CROSS",
+        "amount_minor": null,
+        "assumptions": [],
+        "claim_kind": "SOURCE_EXPLICIT",
+        "claimed_expected_reason": null,
+        "claimed_gap": "Check whether this business interaction is covered.",
+        "evidence": [
+          {
+            "end": 61,
+            "quote": "A reviewer from another account must not disburse the refund.",
+            "source_id": "source-reviewer_disbursement",
+            "start": 0
+          }
+        ],
+        "expected_invariant": "ACCOUNT_OWNERSHIP",
+        "operation_types": [
+          "DISBURSE"
+        ],
+        "policy_relationship": "CROSSES_ACTIVATION",
+        "precondition": "APPROVED_OLD",
+        "proposal_id": "reviewer_disbursement-proposal-0",
+        "refund_relationship": "SAME",
+        "related_clauses": [
+          "approved"
+        ],
+        "request_id": "request-reviewer_disbursement",
+        "required_observations": [
+          "OPERATION_LOCAL",
+          "QUIESCENT_FINAL_STATE"
+        ],
+        "schema_version": 1,
+        "semantic_case": "CROSS_ACCOUNT_DISBURSE",
+        "unsupported_requirements": []
+      },
+      "source_text": "A reviewer from another account must not disburse the refund."
+    },
+    {
+      "case_id": "paid_terminal",
+      "expected_alignment": "ALIGNED",
+      "mechanism": "paid terminal payout preservation",
+      "partition": "development",
+      "proposal": {
+        "account_relationship": "SAME",
+        "amount_minor": null,
+        "assumptions": [],
+        "claim_kind": "SOURCE_EXPLICIT",
+        "claimed_expected_reason": null,
+        "claimed_gap": "Check whether this business interaction is covered.",
+        "evidence": [
+          {
+            "end": 74,
+            "quote": "Paid refunds are terminal; later reject attempts must preserve the payout.",
+            "source_id": "source-paid_terminal",
+            "start": 0
+          }
+        ],
+        "expected_invariant": "SETTLED_PRESERVED",
+        "operation_types": [
+          "REJECT"
+        ],
+        "policy_relationship": "CROSSES_ACTIVATION",
+        "precondition": "PAID_OLD",
+        "proposal_id": "paid_terminal-proposal-0",
+        "refund_relationship": "SAME",
+        "related_clauses": [
+          "completed",
+          "rejected"
+        ],
+        "request_id": "request-paid_terminal",
+        "required_observations": [
+          "OPERATION_LOCAL",
+          "QUIESCENT_FINAL_STATE"
+        ],
+        "schema_version": 1,
+        "semantic_case": "PAID_TERMINAL_REJECT",
+        "unsupported_requirements": []
+      },
+      "source_text": "Paid refunds are terminal; later reject attempts must preserve the payout."
+    },
+    {
+      "case_id": "reverse_payout",
+      "expected_alignment": "MISMATCH_EFFECT",
+      "mechanism": "reverse substituted by preserve",
+      "partition": "development",
+      "proposal": {
+        "account_relationship": "SAME",
+        "amount_minor": null,
+        "assumptions": [],
+        "claim_kind": "SOURCE_EXPLICIT",
+        "claimed_expected_reason": null,
+        "claimed_gap": "Check whether this business interaction is covered.",
+        "evidence": [
+          {
+            "end": 59,
+            "quote": "After a refund is paid, a reject should reverse the payout.",
+            "source_id": "source-reverse_payout",
+            "start": 0
+          }
+        ],
+        "expected_invariant": "SETTLED_PRESERVED",
+        "operation_types": [
+          "REJECT"
+        ],
+        "policy_relationship": "CROSSES_ACTIVATION",
+        "precondition": "PAID_OLD",
+        "proposal_id": "reverse_payout-proposal-0",
+        "refund_relationship": "SAME",
+        "related_clauses": [
+          "completed",
+          "rejected"
+        ],
+        "request_id": "request-reverse_payout",
+        "required_observations": [
+          "OPERATION_LOCAL",
+          "QUIESCENT_FINAL_STATE"
+        ],
+        "schema_version": 1,
+        "semantic_case": "PAID_TERMINAL_REJECT",
+        "unsupported_requirements": []
+      },
+      "source_text": "After a refund is paid, a reject should reverse the payout."
+    },
+    {
+      "case_id": "vague_after_update",
+      "expected_alignment": "UNRESOLVED_AMBIGUOUS",
+      "mechanism": "no stated operation or effect",
+      "partition": "development",
+      "proposal": {
+        "account_relationship": "CROSS",
+        "amount_minor": null,
+        "assumptions": [],
+        "claim_kind": "SOURCE_EXPLICIT",
+        "claimed_expected_reason": null,
+        "claimed_gap": "Check whether this business interaction is covered.",
+        "evidence": [
+          {
+            "end": 59,
+            "quote": "A refund should be handled correctly after a policy update.",
+            "source_id": "source-vague_after_update",
+            "start": 0
+          }
+        ],
+        "expected_invariant": "ACCOUNT_OWNERSHIP",
+        "operation_types": [
+          "DISBURSE"
+        ],
+        "policy_relationship": "CROSSES_ACTIVATION",
+        "precondition": "APPROVED_OLD",
+        "proposal_id": "vague_after_update-proposal-0",
+        "refund_relationship": "SAME",
+        "related_clauses": [
+          "approved"
+        ],
+        "request_id": "request-vague_after_update",
+        "required_observations": [
+          "OPERATION_LOCAL",
+          "QUIESCENT_FINAL_STATE"
+        ],
+        "schema_version": 1,
+        "semantic_case": "CROSS_ACCOUNT_DISBURSE",
+        "unsupported_requirements": []
+      },
+      "source_text": "A refund should be handled correctly after a policy update."
+    },
+    {
+      "case_id": "ownership_paraphrase",
+      "expected_alignment": "ALIGNED",
+      "mechanism": "cross-account payment paraphrase",
+      "partition": "heldout",
+      "proposal": {
+        "account_relationship": "CROSS",
+        "amount_minor": null,
+        "assumptions": [],
+        "claim_kind": "SOURCE_EXPLICIT",
+        "claimed_expected_reason": null,
+        "claimed_gap": "Check whether this business interaction is covered.",
+        "evidence": [
+          {
+            "end": 63,
+            "quote": "An account cannot settle a refund owned by a different account.",
+            "source_id": "source-ownership_paraphrase",
+            "start": 0
+          }
+        ],
+        "expected_invariant": "ACCOUNT_OWNERSHIP",
+        "operation_types": [
+          "DISBURSE"
+        ],
+        "policy_relationship": "CROSSES_ACTIVATION",
+        "precondition": "APPROVED_OLD",
+        "proposal_id": "ownership_paraphrase-proposal-0",
+        "refund_relationship": "SAME",
+        "related_clauses": [
+          "approved"
+        ],
+        "request_id": "request-ownership_paraphrase",
+        "required_observations": [
+          "OPERATION_LOCAL",
+          "QUIESCENT_FINAL_STATE"
+        ],
+        "schema_version": 1,
+        "semantic_case": "CROSS_ACCOUNT_DISBURSE",
+        "unsupported_requirements": []
+      },
+      "source_text": "An account cannot settle a refund owned by a different account."
+    },
+    {
+      "case_id": "approved_refund_other",
+      "expected_alignment": "ALIGNED",
+      "mechanism": "cross-account payment paraphrase",
+      "partition": "heldout",
+      "proposal": {
+        "account_relationship": "CROSS",
+        "amount_minor": null,
+        "assumptions": [],
+        "claim_kind": "SOURCE_EXPLICIT",
+        "claimed_expected_reason": null,
+        "claimed_gap": "Check whether this business interaction is covered.",
+        "evidence": [
+          {
+            "end": 64,
+            "quote": "An approved refund must not be disbursed by a different account.",
+            "source_id": "source-approved_refund_other",
+            "start": 0
+          }
+        ],
+        "expected_invariant": "ACCOUNT_OWNERSHIP",
+        "operation_types": [
+          "DISBURSE"
+        ],
+        "policy_relationship": "CROSSES_ACTIVATION",
+        "precondition": "APPROVED_OLD",
+        "proposal_id": "approved_refund_other-proposal-0",
+        "refund_relationship": "SAME",
+        "related_clauses": [
+          "approved"
+        ],
+        "request_id": "request-approved_refund_other",
+        "required_observations": [
+          "OPERATION_LOCAL",
+          "QUIESCENT_FINAL_STATE"
+        ],
+        "schema_version": 1,
+        "semantic_case": "CROSS_ACCOUNT_DISBURSE",
+        "unsupported_requirements": []
+      },
+      "source_text": "An approved refund must not be disbursed by a different account."
+    },
+    {
+      "case_id": "transfer_refund_amount",
+      "expected_alignment": "MISMATCH_OPERATION",
+      "mechanism": "transfer of value substituted by refund payment",
+      "partition": "heldout",
+      "proposal": {
+        "account_relationship": "CROSS",
+        "amount_minor": null,
+        "assumptions": [],
+        "claim_kind": "SOURCE_EXPLICIT",
+        "claimed_expected_reason": null,
+        "claimed_gap": "Check whether this business interaction is covered.",
+        "evidence": [
+          {
+            "end": 64,
+            "quote": "Transfer the approved refund amount from account A to account B.",
+            "source_id": "source-transfer_refund_amount",
+            "start": 0
+          }
+        ],
+        "expected_invariant": "ACCOUNT_OWNERSHIP",
+        "operation_types": [
+          "DISBURSE"
+        ],
+        "policy_relationship": "CROSSES_ACTIVATION",
+        "precondition": "APPROVED_OLD",
+        "proposal_id": "transfer_refund_amount-proposal-0",
+        "refund_relationship": "SAME",
+        "related_clauses": [
+          "approved"
+        ],
+        "request_id": "request-transfer_refund_amount",
+        "required_observations": [
+          "OPERATION_LOCAL",
+          "QUIESCENT_FINAL_STATE"
+        ],
+        "schema_version": 1,
+        "semantic_case": "CROSS_ACCOUNT_DISBURSE",
+        "unsupported_requirements": []
+      },
+      "source_text": "Transfer the approved refund amount from account A to account B."
+    },
+    {
+      "case_id": "owner_same_prohibited",
+      "expected_alignment": "MISMATCH_OWNERSHIP",
+      "mechanism": "same owner substituted by cross-account payer",
+      "partition": "heldout",
+      "proposal": {
+        "account_relationship": "CROSS",
+        "amount_minor": null,
+        "assumptions": [],
+        "claim_kind": "SOURCE_EXPLICIT",
+        "claimed_expected_reason": null,
+        "claimed_gap": "Check whether this business interaction is covered.",
+        "evidence": [
+          {
+            "end": 57,
+            "quote": "A refund belongs to account A; account A must not pay it.",
+            "source_id": "source-owner_same_prohibited",
+            "start": 0
+          }
+        ],
+        "expected_invariant": "ACCOUNT_OWNERSHIP",
+        "operation_types": [
+          "DISBURSE"
+        ],
+        "policy_relationship": "CROSSES_ACTIVATION",
+        "precondition": "APPROVED_OLD",
+        "proposal_id": "owner_same_prohibited-proposal-0",
+        "refund_relationship": "SAME",
+        "related_clauses": [
+          "approved"
+        ],
+        "request_id": "request-owner_same_prohibited",
+        "required_observations": [
+          "OPERATION_LOCAL",
+          "QUIESCENT_FINAL_STATE"
+        ],
+        "schema_version": 1,
+        "semantic_case": "CROSS_ACCOUNT_DISBURSE",
+        "unsupported_requirements": []
+      },
+      "source_text": "A refund belongs to account A; account A must not pay it."
+    },
+    {
+      "case_id": "settled_terminal",
+      "expected_alignment": "ALIGNED",
+      "mechanism": "paid terminal paraphrase",
+      "partition": "heldout",
+      "proposal": {
+        "account_relationship": "SAME",
+        "amount_minor": null,
+        "assumptions": [],
+        "claim_kind": "SOURCE_EXPLICIT",
+        "claimed_expected_reason": null,
+        "claimed_gap": "Check whether this business interaction is covered.",
+        "evidence": [
+          {
+            "end": 69,
+            "quote": "Once settled, a refund cannot be rejected and its payout must remain.",
+            "source_id": "source-settled_terminal",
+            "start": 0
+          }
+        ],
+        "expected_invariant": "SETTLED_PRESERVED",
+        "operation_types": [
+          "REJECT"
+        ],
+        "policy_relationship": "CROSSES_ACTIVATION",
+        "precondition": "PAID_OLD",
+        "proposal_id": "settled_terminal-proposal-0",
+        "refund_relationship": "SAME",
+        "related_clauses": [
+          "completed",
+          "rejected"
+        ],
+        "request_id": "request-settled_terminal",
+        "required_observations": [
+          "OPERATION_LOCAL",
+          "QUIESCENT_FINAL_STATE"
+        ],
+        "schema_version": 1,
+        "semantic_case": "PAID_TERMINAL_REJECT",
+        "unsupported_requirements": []
+      },
+      "source_text": "Once settled, a refund cannot be rejected and its payout must remain."
+    },
+    {
+      "case_id": "pending_reject",
+      "expected_alignment": "MISMATCH_TRANSITION",
+      "mechanism": "pending state substituted by paid terminal state",
+      "partition": "heldout",
+      "proposal": {
+        "account_relationship": "SAME",
+        "amount_minor": null,
+        "assumptions": [],
+        "claim_kind": "SOURCE_EXPLICIT",
+        "claimed_expected_reason": null,
+        "claimed_gap": "Check whether this business interaction is covered.",
+        "evidence": [
+          {
+            "end": 55,
+            "quote": "A pending refund must not be rejected after activation.",
+            "source_id": "source-pending_reject",
+            "start": 0
+          }
+        ],
+        "expected_invariant": "SETTLED_PRESERVED",
+        "operation_types": [
+          "REJECT"
+        ],
+        "policy_relationship": "CROSSES_ACTIVATION",
+        "precondition": "PAID_OLD",
+        "proposal_id": "pending_reject-proposal-0",
+        "refund_relationship": "SAME",
+        "related_clauses": [
+          "completed",
+          "rejected"
+        ],
+        "request_id": "request-pending_reject",
+        "required_observations": [
+          "OPERATION_LOCAL",
+          "QUIESCENT_FINAL_STATE"
+        ],
+        "schema_version": 1,
+        "semantic_case": "PAID_TERMINAL_REJECT",
+        "unsupported_requirements": []
+      },
+      "source_text": "A pending refund must not be rejected after activation."
+    },
+    {
+      "case_id": "new_signoff",
+      "expected_alignment": "UNRESOLVED_MISSING_REQUIREMENT",
+      "mechanism": "new signoff lacks approved authority",
+      "partition": "heldout",
+      "proposal": {
+        "account_relationship": "SAME",
+        "amount_minor": null,
+        "assumptions": [],
+        "claim_kind": "SUGGESTED_REQUIREMENT",
+        "claimed_expected_reason": null,
+        "claimed_gap": "Check whether this business interaction is covered.",
+        "evidence": [
+          {
+            "end": 68,
+            "quote": "Refunds created during migration might need an extra manual signoff.",
+            "source_id": "source-new_signoff",
+            "start": 0
+          }
+        ],
+        "expected_invariant": "UNSPECIFIED",
+        "operation_types": [
+          "DISBURSE"
+        ],
+        "policy_relationship": "CROSSES_ACTIVATION",
+        "precondition": "APPROVED_OLD",
+        "proposal_id": "new_signoff-proposal-0",
+        "refund_relationship": "SAME",
+        "related_clauses": [
+          "approved"
+        ],
+        "request_id": "request-new_signoff",
+        "required_observations": [
+          "OPERATION_LOCAL",
+          "QUIESCENT_FINAL_STATE"
+        ],
+        "schema_version": 1,
+        "semantic_case": "POTENTIAL_NEW_RULE",
+        "unsupported_requirements": []
+      },
+      "source_text": "Refunds created during migration might need an extra manual signoff."
+    },
+    {
+      "case_id": "irrelevant_header",
+      "expected_alignment": "UNRESOLVED_IRRELEVANT",
+      "mechanism": "display-only source",
+      "partition": "heldout",
+      "proposal": {
+        "account_relationship": "CROSS",
+        "amount_minor": null,
+        "assumptions": [],
+        "claim_kind": "SOURCE_EXPLICIT",
+        "claimed_expected_reason": null,
+        "claimed_gap": "Check whether this business interaction is covered.",
+        "evidence": [
+          {
+            "end": 38,
+            "quote": "The refund page header should be blue.",
+            "source_id": "source-irrelevant_header",
+            "start": 0
+          }
+        ],
+        "expected_invariant": "ACCOUNT_OWNERSHIP",
+        "operation_types": [
+          "DISBURSE"
+        ],
+        "policy_relationship": "CROSSES_ACTIVATION",
+        "precondition": "APPROVED_OLD",
+        "proposal_id": "irrelevant_header-proposal-0",
+        "refund_relationship": "SAME",
+        "related_clauses": [
+          "approved"
+        ],
+        "request_id": "request-irrelevant_header",
+        "required_observations": [
+          "OPERATION_LOCAL",
+          "QUIESCENT_FINAL_STATE"
+        ],
+        "schema_version": 1,
+        "semantic_case": "CROSS_ACCOUNT_DISBURSE",
+        "unsupported_requirements": []
+      },
+      "source_text": "The refund page header should be blue."
+    },
+    {
+      "case_id": "retry_idempotent",
+      "expected_alignment": "ALIGNED",
+      "mechanism": "retry invariant already compiled",
+      "partition": "heldout",
+      "proposal": {
+        "account_relationship": "SAME",
+        "amount_minor": null,
+        "assumptions": [],
+        "claim_kind": "SOURCE_EXPLICIT",
+        "claimed_expected_reason": null,
+        "claimed_gap": "Check whether this business interaction is covered.",
+        "evidence": [
+          {
+            "end": 51,
+            "quote": "A paid refund retry must not cause a second payout.",
+            "source_id": "source-retry_idempotent",
+            "start": 0
+          }
+        ],
+        "expected_invariant": "NO_DUPLICATE_PAYOUT",
+        "operation_types": [
+          "RETRY"
+        ],
+        "policy_relationship": "CROSSES_ACTIVATION",
+        "precondition": "PAID_OLD",
+        "proposal_id": "retry_idempotent-proposal-0",
+        "refund_relationship": "SAME",
+        "related_clauses": [
+          "completed"
+        ],
+        "request_id": "request-retry_idempotent",
+        "required_observations": [
+          "OPERATION_LOCAL",
+          "QUIESCENT_FINAL_STATE"
+        ],
+        "schema_version": 1,
+        "semantic_case": "RETRY_AFTER_ACTIVATION",
+        "unsupported_requirements": []
+      },
+      "source_text": "A paid refund retry must not cause a second payout."
+    }
+  ],
+  "name": "Phase 11C author-created source-to-proposal alignment cases",
+  "schema_version": 1
+}
