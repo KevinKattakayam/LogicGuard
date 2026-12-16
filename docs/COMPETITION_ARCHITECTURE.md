@@ -73,4 +73,19 @@ The MCAP catalogue identifies *which supported outcomes depend on interpretation
 | Unsigned review and dossier projections | Read models compose retained records without a second gate | No automatic link from MCAP feedback to the approved contract |
 | Research Lab projections | Read-only boundary prevents authored synthetic or Oscar results from influencing release authority | Author-controlled results do not establish production accuracy |
 
-The authoritative release scopes remain **`BASE_TRANSITION_V1`** and **`ENHANCED_INTERACTION_V2`**, both for the supported refund workflow. The optional external intent provider is server controlled and can propose review material only; the normal demonstration uses offline analysis. A separate authorized live-model study exists, but it does not make the V8 flow a validated live AI product. Docker isolation and remote GitHub Actions execution remain unvalidated. See [architecture detail](ARCHITECTURE.md), [signed evidence semantics](EVIDENCE_SIGNING.md), [V8 acceptance](V8_ACCEPTANCE.md) and [limitations](KNOWN_LIMITATIONS.md).
+The authoritative release scopes remain **`BASE_TRANSITION_V1`** and **`ENHANCED_INTERACTION_V2`**, both for the supported refund workflow. The optional external intent provider is server controlled and can propose review material only; the normal demonstration uses offline analysis. A separate authorized live-model study exists, but it does not make the V8 flow a validated live AI product. The hosted Docker image and GitHub Actions CI were validated for the bounded guest workspace; the local host-user verification worker is still **not** isolated by Docker or safe for public execution. See [architecture detail](ARCHITECTURE.md), [signed evidence semantics](EVIDENCE_SIGNING.md), [V11 guest design](V11_JUDGE_EXPERIENCE.md) and [limitations](KNOWN_LIMITATIONS.md).
+
+## Public guest branch
+
+```mermaid
+flowchart LR
+  Guest[Public judge browser] --> HostedUI[V10.1 React interface with V11 judge guide]
+  HostedUI --> HostedAPI[Bounded FastAPI guest routes]
+  HostedAPI --> Session[Temporary isolated memory session]
+  HostedAPI --> Reference[Existing synthetic reference calculations]
+  HostedAPI --> Retained[Sanitized retained evidence and four-world projection]
+  Local[Authenticated local application] --> Worker[Allowlisted host-user worker]
+  Worker --> Gate[Authoritative scoped gate]
+```
+
+The public container copies only hosted API and reference dependencies. Its session state is temporary; it has no mutable verification database, worker, signing key, candidate execution endpoint or release gate. Live hosted calculations are reference expectations. Stored PASS, BLOCK and HOLD summaries and four-world observations retain their historical provenance. The currently deployed Render service must be checked after an owner-triggered redeploy before the V11 guest branch is described as live.

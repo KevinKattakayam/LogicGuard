@@ -1,5 +1,7 @@
 # Recording plan: 4 minutes 45 seconds, offline
 
+Historical local-prototype route. For the V11 public judge workspace, use the [current five-minute presenter sequence](../docs/V11_JUDGE_EXPERIENCE.md#five-minute-presenter-sequence). This file's remote-CI and hosting references describe an earlier phase.
+
 **No video has been recorded.** Use the real local application and the [judge guide](../docs/JUDGE_GUIDE.md). Record at 1440×900 or larger with readable browser zoom. Before recording, complete the guide's clean install and build, generate a local bootstrap token and signing key outside the checkout, and start `/tmp/logicguard-judge-venv/bin/python -m scripts.run_web --demo --db /tmp/logicguard-recording.db` with the documented environment variables. Use a fresh synthetic database or disclose any persisted synthetic setup. Sign in before the capture begins; never show the token, a private key, shell history containing secrets, or unrelated desktop files. Keep the offline provider mode selected.
 
 | Time | Exact screen action | Narration and visible outcome |

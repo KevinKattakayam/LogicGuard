@@ -1,5 +1,7 @@
 # Five-minute LogicGuard demonstration
 
+Historical authenticated V10 route. For the merged V11 guest workspace, follow the [current five-minute presenter sequence](V11_JUDGE_EXPERIENCE.md#five-minute-presenter-sequence). The temporary V10 artifact directory named below is no longer available; durable accepted evidence is retained separately under owner control.
+
 This is a presenter guide, **not** a claim that a video was recorded in this checkpoint. Use only synthetic refund data. The existing [judge guide](JUDGE_GUIDE.md), [web instructions](WEB_APPLICATION.md) and [approved example contract](../examples/approved_contract.json) provide setup detail. The Research Lab is unsigned and inspection-only; the approved refund workflow alone can produce a scoped release verdict.
 
 ## Current five-minute route
@@ -16,7 +18,7 @@ The route below uses the **final browser-accepted V10 source**. The new inspecto
 | 3:35–4:20 | Dossier and signed export | Download the **unsigned** advisory dossier, then the separately signed attestation. In the inspector, enter expectations from a distinct review record and show a mismatch without changing BLOCK. A signature depends on a trusted public key and does not prove honest execution. |
 | 4:20–5:00 | Research Lab | Show four-world and independent-property disagreement. The retained authored study detected 16/16 fault rows with zero false-positive verdicts, accepted 12/24 correct rows and left 12 unresolved. Fixed relevant plans were strongest; MCAP exact tied simpler methods. Oscar is one custom-harness candidate observed twice, with zero LogicGuard-attributable detections. |
 
-Before recording, use the validated local setup and inspect the actual screen. For a fallback, identify `/tmp/logicguard-final-validation.FPiBKh/artifacts` as **retained validated V10 synthetic evidence**, never as a live action or an independently reviewed business oracle. Hide token entry, private-key paths and local workstation paths in the recording. The inspector screenshots were taken after resetting an expected field and therefore do not show its positive-result panel; show the live result or the retained browser assertion and server log accurately.
+Before recording, use the validated local setup and inspect the actual screen. If using an available owner-retained V10 capture as a fallback, identify it as **retained validated V10 synthetic evidence**, never as a live action or an independently reviewed business oracle. The earlier temporary `/tmp` validation directory is unavailable. Hide token entry, private-key paths and local workstation paths in the recording. The inspector screenshots were taken after resetting an expected field and therefore do not show its positive-result panel; show the live result or the retained browser assertion and server log accurately.
 
 ## Before recording
 
@@ -60,7 +62,7 @@ The [accepted V8 guarded run](V8_ACCEPTANCE.md) exercised the refund counterfact
 
 ## Fallback when a live recording step fails
 
-Stop the live walkthrough at the failed step and label retained artifacts by the source state they captured. `/tmp/logicguard-final-validation.FPiBKh/artifacts/` contains the accepted V10 **core and Research Lab Chromium journeys**, including refund PASS/BLOCK/HOLD, replay, signed evidence, graph selection, inspector interactions, dossier export and 21 responsive measurements. Its screenshots are retained synthetic-run captures, **not** a fresh live step, public deployment or independent semantic validation. Earlier accepted and failed runs remain preserved. Use [V10 acceptance](V10_RELEASE_STATUS.md) for the exact feature-level assertion inventory and [the corrected comparison report](OARCDA_MATCHED_COMPARISON.md) for frozen research counts. Crop or replace workstation paths and never expose a token, private key or runtime database in a submission recording. Independent business-semantics signoff remains [pending](INDEPENDENT_SEMANTICS_REVIEW_PACKET.md).
+Stop the live walkthrough at the failed step and label any owner-retained artifacts by the source state they captured. The earlier temporary V10 validation directory is unavailable. V10 core and Research Lab Chromium journeys were previously accepted, including refund PASS/BLOCK/HOLD, replay, signed evidence, graph selection, inspector interactions, dossier export and 21 responsive measurements; these are **not** fresh live steps, public deployment checks or independent semantic validation. Use [V10 acceptance](V10_RELEASE_STATUS.md) for the exact feature-level assertion inventory and [the corrected comparison report](OARCDA_MATCHED_COMPARISON.md) for frozen research counts. Crop or replace workstation paths and never expose a token, private key or runtime database in a submission recording. Independent business-semantics signoff remains [pending](INDEPENDENT_SEMANTICS_REVIEW_PACKET.md).
 
 ## Troubleshooting
 
