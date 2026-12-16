@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: logicguard-judge-workspace
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeployTrigger: off
+    dockerfilePath: ./Dockerfile.hosted
+    dockerContext: .
+    healthCheckPath: /readyz

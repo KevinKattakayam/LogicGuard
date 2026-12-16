@@ -20,7 +20,7 @@ type Revision={revision:number;created_at:string;state:string;source_hashes:stri
  runs:{id:string;state:string;decision:string|null;scope_id:string}[]}
 type History={kind:string;current_revision:number;revisions:Revision[];limitation:string}
 
-export function PolicySimulator({changeId,revision,oldLimit,newLimit}:{changeId:string;revision:number;oldLimit:number;newLimit:number}){
+export function PolicySimulator({changeId,revision,oldLimit,newLimit,showClarification=true}:{changeId:string;revision:number;oldLimit:number;newLimit:number;showClarification?:boolean}){
  const boundary=Math.min(Math.min(oldLimit,newLimit)+1,10**12)
  const [amount,setAmount]=useState(minorInput(boundary))
  const [alternative,setAlternative]=useState('')
@@ -67,7 +67,7 @@ export function PolicySimulator({changeId,revision,oldLimit,newLimit}:{changeId:
     <details><summary>Reference observations and provenance</summary><pre className="raw">{JSON.stringify({previous:item.previous.steps,proposed:item.proposed.steps},null,2)}</pre></details>
    </div>)}</div>}
   {boundaries&&<section className="v5-boundaries" aria-label="Decision boundary results"><h3>Policy decision boundaries</h3><p className="muted">{boundaries.boundary_amount_count} distinct amounts · {boundaries.reference_world_executions} reference worlds. {boundaries.limitation}</p><p className="muted v5-scroll-hint">Scroll the table horizontally to compare both policy decisions on a narrow screen.</p><div className="table-scroll"><table><thead><tr><th>Amount</th><th>Boundary</th><th>Business case</th><th>Previous</th><th>Proposed</th><th>Comparison</th></tr></thead><tbody>{boundaries.rows.flatMap(row=>row.cases.map(item=><tr key={`${row.amount_minor}:${item.case_id}`}><td>{fromMinor(row.amount_minor)}</td><td>{row.boundary_labels.join(', ').replaceAll('_',' ').toLowerCase()}</td><td>{item.case_id.replaceAll('_',' ').toLowerCase()}</td><td>{item.previous.accepted?'Allowed':'Denied'} · {item.previous.reason}</td><td>{item.proposed.accepted?'Allowed':'Denied'} · {item.proposed.reason}</td><td><span className={'badge '+(item.outcome_changed?'changed':'satisfied')}>{item.outcome_changed?'Changed':'Preserved'}</span></td></tr>))}</tbody></table></div></section>}
- </section><ClarificationPanel key={`${changeId}:${revision}`} path={`/changes/${encodeURIComponent(changeId)}/mcap?revision=${revision}`} title="Outcome sensitivity and clarification" changeId={changeId} revision={revision}/></>
+ </section>{showClarification&&<ClarificationPanel key={`${changeId}:${revision}`} path={`/changes/${encodeURIComponent(changeId)}/mcap?revision=${revision}`} title="Outcome sensitivity and clarification" changeId={changeId} revision={revision}/>}</>
 }
 
 export function ContractEvolution({changeId}:{changeId:string}){

@@ -2,6 +2,8 @@
 
 [Open the public judge demonstration](https://kevinkattakayam.github.io/LogicGuard/) · [V10.1.0 release](https://github.com/KevinKattakayam/LogicGuard/releases/tag/v10.1.0)
 
+An [interactive hosted judge workspace candidate](docs/HOSTED_JUDGE_WORKSPACE.md) is under local validation. It reuses the V10.1 interface for bounded, live reference calculations and labeled retained evidence. It has **not** been deployed or approved for public release. The linked GitHub Pages demonstration remains the public fallback.
+
 The public demo compares synthetic policy thresholds and displays labeled retained V10 results. Follow the local setup below to run the authenticated verifier.
 
 | Capability | [Public judge site](https://kevinkattakayam.github.io/LogicGuard/) | Authenticated local workspace |

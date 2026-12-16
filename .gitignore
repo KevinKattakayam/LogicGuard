@@ -14,5 +14,6 @@ frontend/*.tsbuildinfo
 *.egg-info/
 
 frontend/judge-dist/
+frontend/hosted-dist/
 
 !.env.example

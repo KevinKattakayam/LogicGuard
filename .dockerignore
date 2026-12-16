@@ -1,0 +1,15 @@
+.git
+**/.git
+**/node_modules
+**/dist
+**/judge-dist
+**/hosted-dist
+**/__pycache__
+**/.pytest_cache
+**/.venv
+**/*.db
+**/*.pem
+**/*.key
+**/*.zip
+**/*.tar*
+logicguard-v10.1-validation

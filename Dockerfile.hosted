@@ -1,0 +1,24 @@
+FROM node:22-alpine AS frontend-build
+WORKDIR /build/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build:hosted
+
+FROM python:3.12-slim AS runtime
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONPATH=/app
+WORKDIR /app
+COPY requirements-hosted.txt ./
+RUN pip install --no-cache-dir -r requirements-hosted.txt && useradd --uid 10001 --create-home judge
+COPY backend/__init__.py /app/backend/__init__.py
+COPY backend/app/__init__.py /app/backend/app/__init__.py
+COPY backend/app/contracts/ /app/backend/app/contracts/
+COPY backend/app/reference/ /app/backend/app/reference/
+COPY backend/app/intent/mcap.py backend/app/intent/counterfactual.py /app/backend/app/intent/
+COPY backend/app/orchestration/simulator.py backend/app/orchestration/subscription_experiment.py /app/backend/app/orchestration/
+COPY backend/app/hosted/ /app/backend/app/hosted/
+COPY examples/approved_contract.json /app/examples/approved_contract.json
+COPY --from=frontend-build /build/frontend/hosted-dist/ /app/frontend/hosted-dist/
+USER judge
+EXPOSE 10000
+CMD ["sh", "-c", "exec uvicorn backend.app.hosted.api:app --host 0.0.0.0 --port ${PORT:-10000} --workers 1 --no-access-log"]
