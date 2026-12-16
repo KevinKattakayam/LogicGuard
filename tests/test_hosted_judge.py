@@ -102,10 +102,15 @@ def test_four_world_public_projection_matches_retained_source():
     for case in FOUR_WORLD_PUBLIC["cases"]:
         original = next(item for item in source["cases"] if item["case_id"] == case["case_id"])
         assert case["findings"] == original["findings"]
-        assert [item["kind"] for item in case["operations"]] == [item["kind"] for item in original["operations"]]
+        assert case["operations"] == [
+            {"kind": item["kind"], "amount_minor": item["amount_minor"]}
+            for item in original["operations"]]
         for name, world in case["worlds"].items():
             retained = original["worlds"][name]
             assert world["accepted"] == retained["final_observation"]["accepted"]
             assert world["reason"] == retained["final_observation"]["reason"]
+            assert world["refund_states"] == [
+                item["status"] for item in retained["final_observation"]["records"]]
+            assert world["ledger_entries"] == len(retained["final_observation"]["ledger"])
             assert world["property_status"] == retained["property"]["status"]
             assert world["property_violations"] == retained["property"]["violations"]
