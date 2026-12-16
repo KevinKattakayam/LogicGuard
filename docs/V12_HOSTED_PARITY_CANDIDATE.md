@@ -45,7 +45,9 @@ All hosted results identify the session pseudonym, exact contract hash and revis
 
 Render's [Free compute plan](https://render.com/docs/compute-plans) currently specifies 0.1 CPU and 512 MB RAM. Its [Free service limits](https://render.com/docs/free) include a 15-minute idle spin-down, an ephemeral filesystem, possible restarts and 750 shared instance-hours per month. A first request can take about a minute to wake. No paid disk or database is needed for intentionally temporary guest data. Local Docker measurements at the same CPU and memory limits are release evidence, not a guarantee of Render performance or availability.
 
-The final local Docker acceptance image peaked at 80,707,584 bytes (about 77 MiB) while the guest API and Chromium journeys ran under `--memory=512m --cpus=0.1`. Both journeys passed after the container became healthy. One initial request during startup reset its connection; the health probe then returned HTTP 200 and the complete workflow passed on retry. This is a cold-start/recovery observation, not evidence of continuous availability.
+The final local Docker acceptance image peaked at 80,683,008 bytes (about 77.0 MiB) while the guest API and Chromium journeys ran under `--memory=512m --cpus=0.1`. Both journeys passed after the container became healthy. One initial request during startup reset its connection; the health probe then returned HTTP 200 and the complete workflow passed on retry. This is a cold-start/recovery observation, not evidence of continuous availability.
+
+The [final acceptance audit](V12_FINAL_ACCEPTANCE_AUDIT.md) records the corrected revision race, expired-session recovery, report download handling, regression results, screenshot review and remaining release gates. Its local container measurements must not be read as deployed Render measurements.
 
 ## Reproducible local acceptance
 
@@ -74,6 +76,8 @@ docker run --rm --name logicguard-v12-loopback --memory=512m --cpus=0.1 \
 In a second terminal, set `LOGICGUARD_HOSTED_TEST_URL=http://127.0.0.1:8013` and `LOGICGUARD_HOSTED_ARTIFACTS` to an owner-controlled directory outside the repository. Then run `/tmp/logicguard-v12-venv/bin/python -m scripts.e2e_v12_hosted_api` and `/tmp/logicguard-v12-venv/bin/python -m scripts.e2e_hosted_judge`. The latter captures seven screens at 1440, 900 and 390 px. Inspect screenshots and `/sys/fs/cgroup/memory.peak`; check the final evidence report before any merge.
 
 ## Five-minute judge route
+
+The [spoken presenter script](V12_COMPETITION_DEMO_5_MIN.md) gives the exact screen sequence and provenance language. Rehearse locally; record the public V12 site only after live acceptance.
 
 Use 1440×900 at 100% zoom and hide browser profiles, notifications, tokens, keys and workstation paths. **0:00–0:35:** Explain the pending-refund policy problem in Overview. **0:35–1:15:** Change the proposed limit, show a new reference calculation and boundary. **1:15–1:55:** Compare intent interpretations, inspect the exact revision and click guest synthetic approval, explaining that it is not human semantic signoff. **1:55–3:35:** Run the correct built-in candidate for fresh PASS, the stale-pending variant for BLOCK, and a zero-budget run for HOLD. Show the actual expected/observed discrepancy and click replay on its trace. **3:35–4:20:** Inspect the run binding and Trust Graph; download the unsigned report. **4:20–5:00:** Show the retained four-world case and negative research findings, then restate the private local release-authority boundary. If Render is cold, allow wake-up before recording; never substitute a retained result for a fresh run.
 

@@ -147,3 +147,29 @@ def test_guest_session_expiration_removes_approval_and_runs(tmp_path):
         app.state.sessions.get(identity)
     assert expired.value.status_code == 401
     assert identity not in app.state.sessions.sessions
+
+
+def test_run_response_marks_revision_changed_during_execution(tmp_path, monkeypatch):
+    from backend.app.hosted import api as module
+    (tmp_path / "index.html").write_text("judge")
+    app = create_hosted_app(origin="http://testserver", dist=tmp_path)
+    identity, session = app.state.sessions.start()
+    session.revisions[0]["approval"] = {"contract_hash": "guest-contract"}
+    request = Request({"type": "http", "method": "POST", "path": "/api/hosted/runs",
+                       "headers": [(b"cookie", f"lg_judge={identity}".encode())]})
+    run = next(route.endpoint for route in app.routes if route.path == "/api/hosted/runs")
+    def delayed_evaluation(*args, **kwargs):
+        with app.state.sessions.lock:
+            session.revisions.append({**revision(700_000), "revision": 2, "approval": None})
+        return {"revision": 1, "run_id": "pending-run"}
+
+    monkeypatch.setattr(module, "evaluate", delayed_evaluation)
+    async def run_inline(work):
+        return work()
+    monkeypatch.setattr(module.asyncio, "to_thread", run_inline)
+
+    response = asyncio.run(run(module.RunInput(revision=1, candidate_id="correct"), request))
+    assert json.loads(response.body)["stale"] is True
+    assert len(session.runs) == 1
+    assert next(iter(session.runs.values()))["revision"] == 1
+    assert session.revisions[-1]["approval"] is None

@@ -72,7 +72,7 @@ def main():
         expect(page.get_by_label("Fresh run decision").get_by_text("PASS", exact=True)).to_be_visible()
         expect(page.get_by_label("Session Trust Graph")).to_be_visible()
         with page.expect_download() as transfer:
-            page.get_by_role("link", name="Download unsigned JSON evidence").click()
+            page.get_by_role("button", name="Download unsigned JSON evidence").click()
         assert transfer.value.suggested_filename.startswith("logicguard-guest-")
         page.get_by_label("Built-in candidate").select_option("stale_pending")
         page.get_by_role("button", name="Run fresh verification").click()
@@ -120,6 +120,20 @@ def main():
         page.get_by_role("button", name="Policy Studio", exact=True).click()
         page.get_by_role("button", name="Reset synthetic example").click()
         expect(page.get_by_text("Revision 1", exact=False).first).to_be_visible()
+
+        page.get_by_role("button", name="Contract Review", exact=True).click()
+        page.get_by_role("button", name="Approve this synthetic revision").click()
+        page.get_by_role("button", name="Verification", exact=True).click()
+        page.route("**/api/hosted/runs", lambda route: route.fulfill(
+            status=401, content_type="application/json",
+            body='{"detail":"Judge session ended; open a new workspace."}'), times=1)
+        page.get_by_role("button", name="Run fresh verification").click()
+        expect(page.get_by_text("Your temporary judge session ended", exact=False)).to_be_visible()
+        expect(page.get_by_role("heading", name="Overview")).not_to_be_visible()
+        page.context.clear_cookies()
+        page.get_by_role("button", name="Start or retry guest session").click()
+        expect(page.get_by_role("heading", name="Overview")).to_be_visible()
+        expect(page.get_by_text("Unapproved", exact=True)).to_be_visible()
 
         assert page.request.get(url + "/healthz").json()["status"] == "ok"
         assert page.request.get(url + "/readyz").json()["status"] == "ready"

@@ -1,6 +1,6 @@
 # LogicGuard
 
-> **V12 development branch:** A [bounded hosted assurance candidate](docs/V12_HOSTED_PARITY_CANDIDATE.md) is under review. It adds fresh guest synthetic verification using the existing local engine. The public Render URL below remains the accepted V11 reference workspace until owner-approved merge and redeployment; V12 results must not be attributed to that live site.
+> **V12 development branch:** A [bounded hosted assurance candidate](docs/V12_HOSTED_PARITY_CANDIDATE.md) is under review. It adds fresh guest synthetic verification using the existing local engine. The [five-minute V12 presenter route](docs/V12_COMPETITION_DEMO_5_MIN.md) is for rehearsal until live acceptance. The public Render URL below remains the accepted V11 reference workspace until owner-approved merge and redeployment; V12 results must not be attributed to that live site.
 
 [Open the hosted judge workspace](https://logicguard-judge-workspace.onrender.com/) · [Static GitHub Pages fallback](https://kevinkattakayam.github.io/LogicGuard/) · [V10.1.0 release](https://github.com/KevinKattakayam/LogicGuard/releases/tag/v10.1.0)
 

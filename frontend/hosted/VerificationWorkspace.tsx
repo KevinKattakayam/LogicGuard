@@ -36,6 +36,15 @@ export function VerificationWorkspace({revision,approved,runs,onRefresh,onNaviga
   setResult(await api<GuestRun>(`/hosted/runs/${result.run_id}`))
   setNotice(`Fresh synthetic trace replay: ${response.status.toLowerCase().replaceAll('_',' ')}. No release authority was created.`)
  }catch(cause){setError(cause instanceof Error?cause.message:String(cause))}finally{setBusy(false)}}
+ async function downloadReport(){if(!result||busy)return;setBusy(true);setError('');try{
+  const response=await fetch(`/api/hosted/runs/${encodeURIComponent(result.run_id)}/report`,{credentials:'same-origin'})
+  if(response.status===401)window.dispatchEvent(new Event('logicguard:session-ended'))
+  if(!response.ok){let detail='Evidence download unavailable';try{const body=await response.json();if(typeof body.detail==='string')detail=body.detail}catch{/* non-JSON response */}throw new Error(detail)}
+  const objectUrl=URL.createObjectURL(await response.blob())
+  const link=document.createElement('a');link.href=objectUrl;link.download=`logicguard-guest-${result.run_id}.json`;document.body.append(link);link.click();link.remove()
+  window.setTimeout(()=>URL.revokeObjectURL(objectUrl),1000)
+  setNotice('Unsigned synthetic evidence downloaded for this guest run.')
+ }catch(cause){setError(cause instanceof Error?cause.message:String(cause))}finally{setBusy(false)}}
  const trace=result?.traces.find(item=>item.trace_id===traceId)||result?.traces[0]
  return <>
   <section className="panel" aria-label="Synthetic verification configuration"><div className="panel-title"><div><span className="eyebrow">Fresh hosted synthetic execution</span><h2>Run the bounded assurance engine</h2></div><span className="research-mode">Unsigned guest evidence</span></div>
@@ -58,7 +67,7 @@ export function VerificationWorkspace({revision,approved,runs,onRefresh,onNaviga
     {result.interaction&&<p>Enhanced interaction evidence: {result.interaction.decision} · {result.interaction.executed_traces} traces · {result.interaction.replay_executions} replays. Inspect each compound obligation below.</p>}
     {result.stale&&<p className="alert" role="note">This result belongs to an earlier contract revision. It cannot approve or verify revision {revision}.</p>}
     <details><summary>Exact run binding</summary><p>Session <code>{result.session_tag}</code> · contract SHA-256 <code>{result.contract_hash}</code> · candidate <code>{result.candidate_id}</code> · trace budget {result.trace_budget} · operation budget {result.operation_budget}.</p></details>
-    <div className="actions"><a className="secondary" href={`/api/hosted/runs/${result.run_id}/report`} download={`logicguard-guest-${result.run_id}.json`}>Download unsigned JSON evidence</a></div><p className="muted">{result.limitation}</p>
+    <div className="actions"><button className="secondary" disabled={busy} onClick={()=>void downloadReport()}>{busy?'Preparing evidence…':'Download unsigned JSON evidence'}</button></div><p className="muted">{result.limitation}</p>
    </section>
    {result.interaction&&<section className="panel" aria-label="Enhanced interaction evidence"><div className="panel-title"><h2>Enhanced interaction obligations</h2><span className="research-mode">{result.interaction.decision}</span></div><div className="table-scroll" role="region" aria-label="Compound obligation results" tabIndex={0}><table><thead><tr><th>Obligation</th><th>State</th><th>Evidence</th><th>Replay</th></tr></thead><tbody>{result.interaction.entries.map(item=><tr key={item.obligation}><th scope="row">{item.obligation}</th><td>{item.status}</td><td>{item.reason}{item.diagnosis?.supported.length?` · observational associations: ${item.diagnosis.supported.join(', ')}`:''}</td><td>{item.replay||'Not required'}</td></tr>)}</tbody></table></div></section>}
    <section className="panel" aria-label="Findings and diagnosis"><div className="panel-title"><h2>Findings and diagnosis</h2><span className="research-mode">Observed semantics · no source-code root cause</span></div>

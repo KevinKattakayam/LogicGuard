@@ -364,7 +364,8 @@ def create_hosted_app(*, origin: str | None = None, dist: Path | None = None) ->
             if generation != session.generation or cancel.is_set() or session.expires <= monotonic():
                 raise HTTPException(409, "Session changed or expired; run evidence was discarded.")
             session.runs[run_id] = result
-        return JSONResponse({**result, "stale": False})
+            stale = result["revision"] != session.revisions[-1]["revision"]
+        return JSONResponse({**result, "stale": stale})
 
     @app.post("/api/hosted/runs/cancel")
     async def cancel_run(request: Request):

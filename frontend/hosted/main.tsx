@@ -28,8 +28,9 @@ function HostedWorkspace(){
  const [error,setError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false)
  const [evidence,setEvidence]=useState<Evidence|null>(null),[research,setResearch]=useState<Research|null>(null)
  async function refresh(){const next=await api<State>('/hosted/state');setState(next);setOldLimit(minorInput(next.current.old_limit_minor));setNewLimit(minorInput(next.current.new_limit_minor));setPendingRule(next.current.pending_rule)}
- async function start(){setError('');try{const session=await api<{csrf_token:string}>('/hosted/session');setCsrf(session.csrf_token);await refresh()}catch(cause){setError(cause instanceof Error?cause.message:String(cause))}}
+ async function start(){setError('');setState(null);try{const session=await api<{csrf_token:string}>('/hosted/session');setCsrf(session.csrf_token);await refresh()}catch(cause){setCsrf('');setError(cause instanceof Error?cause.message:String(cause))}}
  useEffect(()=>{void start()},[])
+ useEffect(()=>{const end=()=>{setCsrf('');setState(null);setEvidence(null);setResearch(null);setPage('Overview');setNotice('');setError('Your temporary judge session ended. Start a new guest session to continue.')} ;window.addEventListener('logicguard:session-ended',end);return()=>window.removeEventListener('logicguard:session-ended',end)},[])
  useEffect(()=>{if(page!=='Retained Evidence'||evidence)return;let live=true;api<Evidence>('/hosted/evidence').then(value=>{if(live)setEvidence(value)}).catch(cause=>{if(live)setError(String(cause))});return()=>{live=false}},[page,evidence])
  useEffect(()=>{if(page!=='Research Lab'||research)return;let live=true;api<Research>('/hosted/research').then(value=>{if(live)setResearch(value)}).catch(cause=>{if(live)setError(String(cause))});return()=>{live=false}},[page,research])
  async function savePolicy(event:React.FormEvent){event.preventDefault();if(busy)return;setBusy(true);setError('');setNotice('')
@@ -47,7 +48,7 @@ function HostedWorkspace(){
   <div className="main"><header className="topbar"><div className="crumb">Judge workspace <span>/</span> {page}</div><div className="top-meta"><span className="env-pill">PUBLIC · SYNTHETIC ONLY</span><span className="mono">{revision?`Revision ${revision.revision}`:'Starting…'}</span></div></header>
    <main className="content" id="workspace-content" tabIndex={-1}>
     <div className="judge-boundary" role="note"><strong>Public judge mode</strong> · Live reference calculations, guest approval and fresh built-in synthetic verification are separate from retained research and the authenticated local release gate. Guest results are unsigned and cannot authorize release.</div>
-    {error&&<div className="alert error" role="alert">{error} <button className="secondary" onClick={()=>void start()}>Retry workspace</button></div>}{notice&&<div className="alert success" role="status">{notice}</div>}
+    {error&&<div className="alert error" role="alert">{error} <button className="secondary" onClick={()=>void start()}>Start or retry guest session</button></div>}{notice&&<div className="alert success" role="status">{notice}</div>}
     {!state&&!error&&<section className="panel" role="status">Starting an isolated judge session…</section>}
     {state&&<>
      {page==='Overview'&&<><div className="heading"><div><span className="eyebrow">Synthetic policy assurance</span><h1>Overview</h1><p>Explore a refund approval policy change with the same interface used by the local prototype.</p></div></div>
