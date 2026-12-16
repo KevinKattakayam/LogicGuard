@@ -1,8 +1,8 @@
-# V12 bounded hosted assurance candidate
+# V12 bounded hosted assurance
 
-**Status:** This branch is a local development candidate. The existing Render URL still serves the accepted V11 workspace until the owner reviews the V12 inventory and acceptance report, approves a merge, and manually redeploys the existing service. The V10.1.0 release, authenticated local application and GitHub Pages fallback remain separate.
+**Status:** V12 merged as `ab78ab11cfb5af2f6cc04239e1a923b93f1dd97e` and the owner manually deployed it to the existing Render service. [Live HTTPS acceptance](V12_LIVE_ACCEPTANCE.md) passed for the bounded synthetic workflow. The V10.1.0 release, authenticated local application, V11 rollback commit and GitHub Pages fallback remain separate.
 
-## What a judge can do in the V12 candidate
+## What a judge can do in V12
 
 1. Open a temporary guest session without credentials; compare a bounded refund approval-limit change and finite intent interpretations.
 2. Save up to eight synthetic contract revisions and explicitly approve the exact current revision **for this guest session only**. A new revision starts unapproved. The guest approval is not authenticated semantic signoff.
@@ -10,7 +10,7 @@
 4. Inspect expected and observed decisions, the trace timeline, confirmed discrepancies, enhanced interaction obligations, exact contract/candidate/scope/run binding and the advisory Trust Graph. Rerun an executed base trace on fresh fixtures and download unsigned JSON evidence.
 5. Explore the retained four-world author-created research cases, retrospective case summary and subscription reference comparison. These are labeled separately from fresh guest runs. Reset the session at any time.
 
-| Capability | Accepted V11 live service | V12 candidate after approval and redeploy | Authenticated local application |
+| Capability | Protected V11 rollback | V12 live hosted workspace | Authenticated local application |
 | --- | --- | --- | --- |
 | Policy and intent calculations | Live bounded reference calculations | Same calculations | Full local workflow |
 | Contract | Temporary drafts only | Temporary exact revisions and guest-scoped approval | Authenticated reviewer and durable revision identity |
@@ -77,10 +77,10 @@ In a second terminal, set `LOGICGUARD_HOSTED_TEST_URL=http://127.0.0.1:8013` and
 
 ## Five-minute judge route
 
-The [spoken presenter script](V12_COMPETITION_DEMO_5_MIN.md) gives the exact screen sequence and provenance language. Rehearse locally; record the public V12 site only after live acceptance.
+The [spoken presenter script](V12_COMPETITION_DEMO_5_MIN.md) gives the exact screen sequence and provenance language. Live V12 acceptance has passed; rehearse the public flow before recording.
 
 Use 1440×900 at 100% zoom and hide browser profiles, notifications, tokens, keys and workstation paths. **0:00–0:35:** Explain the pending-refund policy problem in Overview. **0:35–1:15:** Change the proposed limit, show a new reference calculation and boundary. **1:15–1:55:** Compare intent interpretations, inspect the exact revision and click guest synthetic approval, explaining that it is not human semantic signoff. **1:55–3:35:** Run the correct built-in candidate for fresh PASS, the stale-pending variant for BLOCK, and a zero-budget run for HOLD. Show the actual expected/observed discrepancy and click replay on its trace. **3:35–4:20:** Inspect the run binding and Trust Graph; download the unsigned report. **4:20–5:00:** Show the retained four-world case and negative research findings, then restate the private local release-authority boundary. If Render is cold, allow wake-up before recording; never substitute a retained result for a fresh run.
 
 ## Release decision
 
-V12 is eligible for a review PR only after full regression, all three production builds, Docker measurement, the real API/browser journeys, screenshot inspection, and security inventory pass. It is **not** deployed or a production multi-tenant service. The owner must approve the reviewed PR and redeployment separately. If any mandatory check remains incomplete at submission time, keep the accepted V11 live service and GitHub Pages fallback as the competition candidate.
+The owner-approved PR #7 and post-merge CI passed. The owner deployed V12 to the existing Render service, and the [live guest API and Chromium journeys](V12_LIVE_ACCEPTANCE.md) passed. V12 is suitable for the supported synthetic ActTrident demonstration. It is **not** a production multi-tenant service or an authoritative release gate. If the live service regresses, redeploy protected V11 commit `103e1f51bb820ff37699985a4fc1c63f9bba600d`; GitHub Pages remains a separate fallback.

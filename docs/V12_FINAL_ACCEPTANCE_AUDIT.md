@@ -1,6 +1,6 @@
 # V12 final acceptance audit
 
-**Status:** Reviewed local candidate for PR #7. V11 remains the deployed and accepted fallback. V12 has no live HTTPS acceptance and must not be merged or redeployed without owner approval of the exact final commit and fresh CI.
+**Status:** Historical pre-merge audit of PR #7, followed by owner-approved merge `ab78ab11cfb5af2f6cc04239e1a923b93f1dd97e` and successful [live HTTPS acceptance](V12_LIVE_ACCEPTANCE.md). V11 remains the verified rollback option.
 
 ## Confirmed corrections
 
@@ -9,7 +9,7 @@
 | An expired guest session could leave the old approval and runs visible. | The API emitted a session-ended event on HTTP 401, but the hosted workspace did not consume it. The workspace now clears session state, returns to Overview and offers a new guest session. | Real Chromium fault injection and recovery on the final candidate. |
 | A completed run could be returned as current even if a new contract revision was saved during execution. | The run response always set `stale` to false. It now compares the stored run revision with the current revision under the session lock. | Focused race regression; full backend suite. |
 | A report download after session expiry could navigate to an unhelpful JSON error. | The raw anchor bypassed hosted API error handling. The download now checks the HTTP status, triggers session expiry recovery, preserves the attachment filename and reports other failures. | Chromium download and session expiry checks; frontend suite and TypeScript check. |
-| A V11 disclosure sentence could be read as claiming V12 had no fresh synthetic execution. | Historical V11 and proposed V12 capabilities are now stated separately. | Documentation review. |
+| A V11 disclosure sentence could be read as claiming V12 had no fresh synthetic execution. | Historical V11 and live V12 capabilities are now stated separately. | Documentation review. |
 
 ## Local acceptance of the corrected candidate
 
@@ -29,7 +29,6 @@ The official [ActTrident rules](https://unstop.com/hackathons/acttrident-ai-hack
 
 ## Release gate and rollback
 
-1. Review the exact final PR #7 commit and successful fresh CI. Obtain owner approval before merge.
-2. Verify the merge tree and post-merge CI. The owner manually redeploys that commit to the **existing** Render service.
-3. Run the same complete guest workflow through the public HTTPS URL at desktop and mobile widths. Until it passes, the V11 service remains the accepted competition candidate.
-4. For rollback, redeploy protected V11 main commit `103e1f51bb820ff37699985a4fc1c63f9bba600d` to the existing service. The independent GitHub Pages judge demonstration remains available.
+1. Owner approval, exact-tree merge and post-merge CI passed. The owner manually redeployed the **existing** Render service.
+2. The complete guest workflow passed through the public HTTPS URL at desktop and mobile widths; see [live acceptance](V12_LIVE_ACCEPTANCE.md).
+3. For rollback, redeploy protected V11 main commit `103e1f51bb820ff37699985a4fc1c63f9bba600d` to the existing service. The independent GitHub Pages judge demonstration remains available.
