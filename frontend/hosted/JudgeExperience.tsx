@@ -2,8 +2,8 @@ import {useEffect,useState} from 'react'
 import {api,post} from '../src/api'
 import {fromMinor} from '../src/money'
 
-export type JudgeRevision={revision:number;old_limit_minor:number;new_limit_minor:number;pending_rule:'ACTIVE_POLICY'|'CREATION_POLICY'}
-export type JudgeView='Overview'|'Policy Studio'|'Intent Review'|'Contract Review'|'Retained Evidence'|'Research Lab'
+export type JudgeRevision={revision:number;old_limit_minor:number;new_limit_minor:number;pending_rule:'ACTIVE_POLICY'|'CREATION_POLICY';approval:{kind:string;contract_hash:string;revision:number;release_authority:false}|null}
+export type JudgeView='Overview'|'Policy Studio'|'Intent Review'|'Contract Review'|'Verification'|'Retained Evidence'|'Research Lab'
 
 type ReferenceCase={case_id:string;previous:{accepted:boolean;decision:string};proposed:{accepted:boolean;decision:string};outcome_changed:boolean}
 type ReferenceComparison={release_authority:false;candidate_executed:false;cases:ReferenceCase[]}
@@ -38,7 +38,8 @@ export function BusinessImpact({revision,onNavigate}:{revision:JudgeRevision;onN
 const journey:{view:JudgeView;title:string;description:string}[]=[
  {view:'Policy Studio',title:'Compare the business rule',description:'Change bounded synthetic thresholds and inspect actual reference outcomes.'},
  {view:'Intent Review',title:'Clarify what the policy means',description:'See which finite interpretations change an expected decision.'},
- {view:'Contract Review',title:'Inspect the temporary revision',description:'Check exact draft values without implying approval.'},
+ {view:'Contract Review',title:'Inspect the temporary revision',description:'Check exact values and record a guest-scoped synthetic approval.'},
+ {view:'Verification',title:'Run synthetic verification',description:'Execute a built-in candidate with the bounded local assurance engine.'},
  {view:'Retained Evidence',title:'Examine prior verification',description:'Separate stored PASS, BLOCK and HOLD from calculations made now.'},
  {view:'Research Lab',title:'Explore four worlds',description:'Compare previous and updated reference and target observations.'},
 ]
@@ -86,6 +87,6 @@ export function EvidenceDetail({evidence}:{evidence:RetainedEvidence}){
  const row=evidence.results.find(item=>item.scenario===selected)||evidence.results[0]
  if(!row)return null
  return <div className="evidence-detail"><h3>Inspect a retained outcome</h3><div className="evidence-options" role="group" aria-label="Retained outcome selection">{evidence.results.map(item=><button key={item.scenario} className="secondary" aria-pressed={row.scenario===item.scenario} onClick={()=>setSelected(item.scenario)}>{item.decision} · {item.scenario}</button>)}</div>
-  <div className="subpanel" aria-live="polite"><span className={'badge '+row.decision.toLowerCase()}>{row.decision}</span><h4>{row.scenario}</h4><p><b>Recorded in:</b> {row.provenance}.</p>{row.reason&&<p><b>Recorded reason:</b> {row.reason.replaceAll('_',' ').toLowerCase()}.</p>}{row.executed_traces!=null&&<p>{row.executed_traces} stored synthetic traces · {row.replay_executions} replay executions in the retained local bundle.</p>}<p>This is a historical synthetic result. The hosted workspace has not executed this candidate, produced signed evidence or made a new gate decision.</p></div>
+  <div className="subpanel" aria-live="polite"><span className={'badge '+row.decision.toLowerCase()}>{row.decision}</span><h4>{row.scenario}</h4><p><b>Recorded in:</b> {row.provenance}.</p>{row.reason&&<p><b>Recorded reason:</b> {row.reason.replaceAll('_',' ').toLowerCase()}.</p>}{row.executed_traces!=null&&<p>{row.executed_traces} stored synthetic traces · {row.replay_executions} replay executions in the retained local bundle.</p>}<p>This particular record is historical. Fresh unsigned guest runs appear in Verification; neither source provides authenticated local release authority.</p></div>
  </div>
 }

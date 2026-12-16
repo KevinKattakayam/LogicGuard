@@ -36,7 +36,7 @@ jobs:
           npm run build:hosted
       - name: Verify hosted browser artifact inventory
         run: python scripts/check_hosted_dist.py frontend/hosted-dist
-      - name: Build reference-only hosted container
+      - name: Build bounded synthetic hosted container
         run: docker build -f Dockerfile.hosted -t logicguard-judge-ci .
       - name: Install Chromium acceptance dependency
         run: |
@@ -56,6 +56,7 @@ jobs:
           done
           curl --fail --silent http://127.0.0.1:8013/readyz
           curl --fail --silent http://127.0.0.1:8013/healthz
+          python -m scripts.e2e_v12_hosted_api
           python -m scripts.e2e_hosted_judge
           docker exec logicguard-judge-ci-browser cat /sys/fs/cgroup/memory.peak
       - name: Stop hosted acceptance container

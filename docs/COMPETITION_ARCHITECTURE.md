@@ -89,3 +89,5 @@ flowchart LR
 ```
 
 The public container copies only hosted API and reference dependencies. Its session state is temporary; it has no mutable verification database, worker, signing key, candidate execution endpoint or release gate. Live hosted calculations are reference expectations. Stored PASS, BLOCK and HOLD summaries and four-world observations retain their historical provenance. After the owner-triggered redeploy, the V11 guest interface and supported workflows were checked at the live Render HTTPS URL; see [live acceptance](../submission/TESTING_AND_BENCHMARK_EVIDENCE.md#live-render-acceptance).
+
+The separate [V12 bounded hosted assurance candidate](V12_HOSTED_PARITY_CANDIDATE.md) proposes fresh built-in synthetic verification through selected modules of the existing planner, candidate adapter and scoped gate. That candidate retains temporary guest data, unsigned evidence and no public release authority. This V11 architecture paragraph continues to describe the currently deployed service until owner-approved merge and redeployment.

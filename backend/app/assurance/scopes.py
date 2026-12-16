@@ -1,5 +1,6 @@
 """Explicit bounded assurance contracts for local synthetic refund verification."""
 from dataclasses import dataclass
+from typing import Callable
 from .gate import REQUIRED, GateReport, decide
 from backend.app.verification.interactions import InteractionReport, evaluate_interactions
 
@@ -60,13 +61,15 @@ class ScopedReport:
 def decide_scoped(contract, candidate_id: str, *, scope_id: str = BASE,
                   trace_budget: int = 100, operation_budget: int = 1000,
                   interaction_trace_budget: int = 3,
-                  interaction_operation_budget: int = 100):
+                  interaction_operation_budget: int = 100,
+                  should_stop: Callable[[], bool] | None = None):
     if scope_id not in SCOPES:
         raise ValueError('unsupported assurance scope')
     base, records = decide(contract, candidate_id, trace_budget=trace_budget,
-                           operation_budget=operation_budget)
+                           operation_budget=operation_budget, should_stop=should_stop)
     interaction = (evaluate_interactions(contract, candidate_id,
-        trace_budget=interaction_trace_budget, operation_budget=interaction_operation_budget)
+        trace_budget=interaction_trace_budget, operation_budget=interaction_operation_budget,
+        should_stop=should_stop)
         if scope_id == ENHANCED and base.reason_codes != ('EVIDENCE_IDENTITY_MISMATCH',) else None)
     blocking = tuple(sorted(set(base.blocking + (interaction.blocking if interaction else ()))))
     unresolved = tuple(e.obligation + ':' + e.subcase for e in base.unresolved) + \

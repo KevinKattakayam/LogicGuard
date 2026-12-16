@@ -1,6 +1,7 @@
 """Controlled observational counterfactuals, never source-code root-cause proof."""
 from dataclasses import dataclass
 from time import perf_counter
+from typing import Callable
 from backend.app.contracts.models import TransitionContract, TypedOperation
 from backend.app.planner.synthesis import Plan
 from backend.app.verification.engine import RunResult, execute
@@ -49,7 +50,8 @@ def _fixed(plan: Plan, new: bool) -> Plan:
 
 def diagnose(contract: TransitionContract, plan: Plan, confirmation: ReplayReport,
              candidate_id: str, old_id: str = "correct", compatibility: dict[str,bool] | None = None,
-             execution_budget: int = 4, include_old_fixed: bool = False) -> Diagnosis:
+             execution_budget: int = 4, include_old_fixed: bool = False,
+             should_stop: Callable[[], bool] | None = None) -> Diagnosis:
     start=perf_counter()
     if confirmation.status != "CONFIRMED" or confirmation.candidate_id != candidate_id:
         raise ValueError("confirmed candidate evidence required")
@@ -66,6 +68,9 @@ def diagnose(contract: TransitionContract, plan: Plan, confirmation: ReplayRepor
                    ("B",_fixed(plan,True),old_id,"old implementation under fixed new policy")]
     used=ops=0
     for world,test_plan,implementation,why in to_run:
+        if should_stop and should_stop():
+            from backend.app.verification.engine import RunAborted
+            raise RunAborted("synthetic run cancelled or deadline exceeded")
         if world=="D" and not include_old_fixed and "C" in results and results["C"].status=="COMPLETE" and results["C"].discrepancies:
             experiments.append(Experiment(world,"fixed-policy association already established by C","NOT_SELECTED",None,0,None))
             continue
@@ -75,7 +80,9 @@ def diagnose(contract: TransitionContract, plan: Plan, confirmation: ReplayRepor
         if used>=execution_budget:
             experiments.append(Experiment(world,why,"BUDGET_EXHAUSTED",None,0,None))
             continue
-        result=execute(contract,test_plan,None if implementation=="correct" else implementation)
+        fault=None if implementation=="correct" else implementation
+        result=(execute(contract,test_plan,fault,should_stop=should_stop)
+                if should_stop is not None else execute(contract,test_plan,fault))
         used+=1
         ops+=result.operations_executed
         status=result.status

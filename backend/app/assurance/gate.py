@@ -1,5 +1,6 @@
 """Deterministic bounded PASS/HOLD/BLOCK assurance gate."""
 from dataclasses import dataclass
+from typing import Callable
 from backend.app.contracts.models import TransitionContract
 from backend.app.contracts.validation import diagnose as validate_contract
 from backend.app.planner.synthesis import synthesize, Plan
@@ -76,7 +77,8 @@ def exercised_subcase(plan: Plan, result: RunResult, subcase: str) -> bool:
 def decide(contract: TransitionContract, candidate_id: str, *, trace_budget: int = 100,
            operation_budget: int = 1000, replay_confirmations: int = 2,
            supplied_contract_hash: str | None = None,
-           supplied_candidate_id: str | None = None) -> tuple[GateReport, tuple[tuple[Plan,RunResult,ReplayReport | None],...]]:
+           supplied_candidate_id: str | None = None,
+           should_stop: Callable[[], bool] | None = None) -> tuple[GateReport, tuple[tuple[Plan,RunResult,ReplayReport | None],...]]:
     if trace_budget < 0 or operation_budget < 0:
         raise ValueError("negative budget")
     errors=validate_contract(contract)
@@ -97,10 +99,14 @@ def decide(contract: TransitionContract, candidate_id: str, *, trace_budget: int
         states[("pending","below")]=("INAPPLICABLE",(),"no positive integer minor unit below governing limit 1")
     records=[];remaining=operation_budget;replays=0;blocking=[]
     for plan in plans[:trace_budget]:
+        if should_stop and should_stop():
+            from backend.app.verification.engine import RunAborted
+            raise RunAborted("synthetic run cancelled or deadline exceeded")
         if len(plan.operations)>remaining:
             continue
         remaining-=len(plan.operations)
-        result=execute(contract,plan,None if candidate_id=="correct" else candidate_id)
+        result=execute(contract,plan,None if candidate_id=="correct" else candidate_id,
+                       should_stop=should_stop)
         replay=None
         for subcase in targeted(contract,plan):
             key=(plan.obligation_id.rsplit(":",1)[-1],subcase)
@@ -114,7 +120,8 @@ def decide(contract: TransitionContract, candidate_id: str, *, trace_budget: int
                     states[key]=(state,previous[1]+(plan.trace_id,),result.status)
             elif result.discrepancies:
                 if replay is None:
-                    replay=confirm(contract,plan,candidate_id,result,replay_confirmations,replay_confirmations)
+                    replay=confirm(contract,plan,candidate_id,result,replay_confirmations,replay_confirmations,
+                                   should_stop=should_stop)
                     replays+=len(replay.attempts)
                 if replay.status=="CONFIRMED":
                     states[key]=("VIOLATED",previous[1]+(plan.trace_id,),"confirmed semantic discrepancy")

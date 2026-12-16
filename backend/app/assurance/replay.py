@@ -1,5 +1,6 @@
 """Fresh-fixture deterministic confirmation with bounded repeated executions."""
 from dataclasses import dataclass
+from typing import Callable
 from backend.app.contracts.models import TransitionContract
 from backend.app.planner.synthesis import Plan
 from backend.app.verification.engine import RunResult, execute
@@ -18,10 +19,16 @@ class ReplayReport:
 
 def confirm(contract: TransitionContract, plan: Plan, candidate_id: str,
             original: RunResult | None = None, confirmations: int = 2,
-            execution_budget: int = 3) -> ReplayReport:
+            execution_budget: int = 3,
+            should_stop: Callable[[], bool] | None = None) -> ReplayReport:
     if confirmations < 2 or execution_budget < 0:
         raise ValueError("at least two confirmations and nonnegative budget required")
-    initial = original or execute(contract, plan, candidate_id if candidate_id != "correct" else None)
+    def execute_once():
+        fault = candidate_id if candidate_id != "correct" else None
+        return (execute(contract, plan, fault, should_stop=should_stop)
+                if should_stop is not None else execute(contract, plan, fault))
+
+    initial = original or execute_once()
     target = initial.discrepancies[0].fingerprint if initial.discrepancies else None
     if initial.status == "INCOMPATIBLE_EXECUTION":
         return ReplayReport("INCOMPATIBLE", initial, (), target, confirmations, candidate_id, initial.reason)
@@ -33,7 +40,7 @@ def confirm(contract: TransitionContract, plan: Plan, candidate_id: str,
         return ReplayReport("BUDGET_EXHAUSTED", initial, (), target, confirmations, candidate_id, "confirmation budget insufficient")
     attempts = []
     for _ in range(confirmations):
-        result = execute(contract, plan, candidate_id if candidate_id != "correct" else None)
+        result = execute_once()
         attempts.append(result)
         if result.status == "INCOMPATIBLE_EXECUTION":
             return ReplayReport("INCOMPATIBLE", initial, tuple(attempts), target, confirmations, candidate_id, result.reason)
