@@ -4,6 +4,16 @@
 
 The public demo compares synthetic policy thresholds and displays labeled retained V10 results. Follow the local setup below to run the authenticated verifier.
 
+| Capability | [Public judge site](https://kevinkattakayam.github.io/LogicGuard/) | Authenticated local workspace |
+| --- | --- | --- |
+| Policy comparison | Interactive, fixed synthetic reference threshold | Supported reference simulations and revision review |
+| PASS, BLOCK, HOLD | Clearly labeled retained V10 summary | Fresh scoped synthetic verification |
+| Approval, replay and cancellation | Unavailable | Authenticated operations |
+| Trust Graph, evidence inspector and signing | Unavailable; no private keys or backend | Local records, inspection and optional signed evidence |
+| Persistence | No server-side state | Owner-controlled SQLite |
+
+The hosted site is a static demonstration. The full FastAPI workspace remains on owner-controlled loopback: its verification worker is a host-user subprocess, and the current single-operator authentication and SQLite design have not been validated for public multi-user hosting. See the [delivery guide](docs/V10_1_DELIVERY.md) for setup and recovery.
+
 ## V10.1 competition release
 
 The local workspace keeps the existing assurance and evidence flow. The separate static judge demonstration provides one bounded approval-limit comparison and labeled retained V10 outcomes. See the [delivery guide](docs/V10_1_DELIVERY.md) for setup, deployment, the public/private capability matrix, acceptance and the presenter sequence. The V10 results below describe the accepted predecessor.
