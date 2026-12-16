@@ -2,7 +2,7 @@
 
 [Open the hosted judge workspace](https://logicguard-judge-workspace.onrender.com/) · [Static GitHub Pages fallback](https://kevinkattakayam.github.io/LogicGuard/) · [V10.1.0 release](https://github.com/KevinKattakayam/LogicGuard/releases/tag/v10.1.0)
 
-The [hosted V10.1 judge workspace](docs/HOSTED_JUDGE_WORKSPACE.md) reuses the application interface for bounded, live synthetic reference calculations and labeled retained evidence. The proposed [V11 judge experience](docs/V11_JUDGE_EXPERIENCE.md) adds a guided walkthrough, business-decision illustration and four-world research projection; those changes are **not live** until separately validated, approved, merged and deployed. GitHub Pages remains an independent fallback.
+The [hosted judge workspace](docs/HOSTED_JUDGE_WORKSPACE.md) reuses the application interface for bounded, live synthetic reference calculations and labeled retained evidence. The [V11 judge experience](docs/V11_JUDGE_EXPERIENCE.md) adds a guided walkthrough, business-decision illustration and four-world research projection. Its source was validated and merged as `55f0305a8450c87c252cf66c4ebb6f5b9f6d5655`; the existing Render service still requires an owner-triggered redeploy and live verification before those V11 additions can be described as deployed. GitHub Pages remains an independent fallback.
 
 Follow the local setup below to run the authenticated verifier. The public modes cannot execute candidates, sign evidence or issue a release verdict.
 
@@ -35,7 +35,7 @@ flowchart LR
     Research[Read-only Research Lab] --> Review
 ```
 
-**Stack:** Python/FastAPI orchestration, typed contracts and deterministic reference semantics; SQLite persistence and synthetic candidate; React/TypeScript frontend; pytest, Vitest and Chromium Playwright validation. The local worker is a host-user subprocess, **not** a security sandbox. [Architecture and trust boundaries](docs/ARCHITECTURE.md) · [final V10 validation](docs/V10_RELEASE_STATUS.md) · [five-minute demonstration](docs/COMPETITION_DEMO_5_MIN.md).
+**Stack:** Python/FastAPI orchestration, typed contracts and deterministic reference semantics; SQLite persistence and synthetic candidate; React/TypeScript frontend; pytest, Vitest and Chromium Playwright validation. The local worker is a host-user subprocess, **not** a security sandbox. [Architecture and trust boundaries](docs/ARCHITECTURE.md) · [final V10 validation](docs/V10_RELEASE_STATUS.md) · [V11 five-minute demonstration](docs/V11_JUDGE_EXPERIENCE.md#five-minute-presenter-sequence).
 
 For a judge's comparison of strengths, limits and likely questions, see the [V10 jury brief](submission/V10_JURY_BRIEF.md). The [AI and open-source disclosure](submission/AI_AND_OPEN_SOURCE_DISCLOSURE.md) describes tool use and dependency attribution; LogicGuard’s original project code is licensed under [Apache 2.0](LICENSE).
 
@@ -129,9 +129,14 @@ The protected V1 local suite, clean-install procedure, Chromium journey, depende
 
 [GitHub Actions on the V10.1.0 merge](https://github.com/KevinKattakayam/LogicGuard/actions/runs/49851031954) passed 261 backend tests and 39 frontend tests, strict TypeScript, and both builds. Browser acceptance was run separately on the owner’s Ubuntu laptop, including both authenticated journeys and the judge demonstration.
 
+[V11 post-merge CI](https://github.com/KevinKattakayam/LogicGuard/actions/runs/49889135480) passed on the exact merged tree. The reviewed PR's [Chromium run](https://github.com/KevinKattakayam/LogicGuard/actions/runs/49887270597) passed 265 backend and 39 frontend tests, strict TypeScript, three builds, hosted artifact and Docker checks, then captured 18 screenshots across six hosted screens at 1440, 900 and 390 px with no document overflow or page errors. The CI runner passed the unchanged resource gate first. The owner laptop's gate denied local heavyweight validation below 4 GiB available memory, so **local V11 browser acceptance was not run**. These V11 checks do not verify a future Render deployment. See [testing evidence](submission/TESTING_AND_BENCHMARK_EVIDENCE.md), the [V11 presenter route](docs/V11_JUDGE_EXPERIENCE.md) and the [competition checklist](submission/V11_COMPETITION_CHECKLIST.md).
+
 ```bash
-/tmp/logicguard-judge-venv/bin/python -m pytest -q
-cd frontend && npm test -- --run && npm run typecheck && npm run build
+python3 -m venv .venv
+.venv/bin/python -m pip install -e '.[test]'
+.venv/bin/python -m scripts.research_resource_admission
+.venv/bin/python -m pytest -q
+cd frontend && npm ci && npm test -- --run && npm run typecheck && npm run build && npm run build:judge && npm run build:hosted
 ```
 
 [Architecture](docs/ARCHITECTURE.md) · [Contract semantics](docs/CONTRACT_SEMANTICS.md) · [Intent and approval](docs/AI_INTENT_ANALYSIS.md) · [CTDWS](docs/CTDWS_ALGORITHM.md) · [Interaction extension](docs/INTERACTION_DIRECTED_VERIFICATION.md) · [Evidence signing](docs/EVIDENCE_SIGNING.md) · [Developer adoption](docs/DEVELOPER_ADOPTION.md) · [Independent review packet](docs/INDEPENDENT_SEMANTICS_REVIEW_PACKET.md) · [Security review](docs/FINAL_SECURITY_REVIEW.md) · [Judge guide](docs/JUDGE_GUIDE.md) · [optional live-provider setup](docs/AI_LIVE_VALIDATION_SETUP.md) · [GitHub Pages and release procedure](docs/V10_1_GITHUB_PAGES.md)

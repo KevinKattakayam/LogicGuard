@@ -2,6 +2,8 @@
 
 ChatGPT assisted project planning and technical refinement. Codex CLI assisted implementation, testing and documentation. These are development-time tools. LogicGuard's optional runtime OpenAI-compatible provider can suggest source-bound intent hypotheses, but it cannot approve a contract or determine a release verdict. A later owner-authorized [Phase 11B live evaluation](../docs/PHASE11B_LIVE_EVALUATION.md) used one hosted model on fourteen synthetic cases under an amended exploratory protocol; it found a false semantic admission and did not establish general AI accuracy. The demonstrated V1 workflow runs offline; a local human approval action remains mandatory, and the reference/gate decisions are deterministic.
 
+The V11 public judge guide and four-world presentation were developed with Codex assistance and checked against the existing application and retained author-created research. No runtime AI supplies the hosted policy calculations, stored verdicts or release decisions. The guest site does not collect human semantic approval, run a candidate or sign evidence. The four-world projection is not a new experiment or independent review.
+
 The following license expressions were read from installed package metadata in the validation environment, not inferred from package names:
 
 | Python package | License expression | Frontend package | Package-declared license |
