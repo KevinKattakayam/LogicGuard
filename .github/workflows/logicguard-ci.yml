@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
+      - name: Admit validation workload under existing limits
+        run: python -m scripts.research_resource_admission
       - name: Install backend dependencies
         run: python -m pip install -e '.[test]'
       - name: Backend regression tests
@@ -34,8 +36,6 @@ jobs:
           npm run build:hosted
       - name: Verify hosted browser artifact inventory
         run: python scripts/check_hosted_dist.py frontend/hosted-dist
-      - name: Admit browser workload under existing limits
-        run: python -m scripts.research_resource_admission
       - name: Build reference-only hosted container
         run: docker build -f Dockerfile.hosted -t logicguard-judge-ci .
       - name: Install Chromium acceptance dependency
