@@ -1,6 +1,10 @@
 # LogicGuard
 
-## V10.1 competition development candidate
+[Open the public judge demonstration](https://kevinkattakayam.github.io/LogicGuard/) · [V10.1.0 release](https://github.com/KevinKattakayam/LogicGuard/releases/tag/v10.1.0)
+
+The public demo compares synthetic policy thresholds and displays labeled retained V10 results. Follow the local setup below to run the authenticated verifier.
+
+## V10.1 competition release
 
 The local workspace keeps the existing assurance and evidence flow. The separate static judge demonstration provides one bounded approval-limit comparison and labeled retained V10 outcomes. See the [delivery guide](docs/V10_1_DELIVERY.md) for setup, deployment, the public/private capability matrix, acceptance and the presenter sequence. The V10 results below describe the accepted predecessor.
 
