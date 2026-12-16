@@ -1,6 +1,6 @@
 # Local submission checklist
 
-Historical V10 local checklist. For the merged V11 source, current hosted deployment gate and recording tasks, use the [V11 competition checklist](V11_COMPETITION_CHECKLIST.md). The pending publication items below describe the earlier private V10 checkpoint and are not current GitHub repository status.
+Historical V10 local checklist. For the live hosted workspace and current owner recording tasks, use the [V12 competition checklist](V12_COMPETITION_CHECKLIST.md). The pending publication items below describe an earlier private V10 checkpoint and are not current GitHub repository status.
 
 The final accepted V10 local host run is documented in [V10 release status](../docs/V10_RELEASE_STATUS.md): **261 backend and 39 frontend tests**, TypeScript/build checks, two Chromium journeys and 21 viewport measurements. Graph selection, inspector matching/mismatch interactions and dossier export ran; these remain advisory. Earlier V8 results and failures remain historical. See the V10 publication inventory (private recovery inventory) before any owner-authorized staging.
 

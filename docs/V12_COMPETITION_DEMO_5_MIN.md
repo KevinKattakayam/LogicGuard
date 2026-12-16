@@ -1,6 +1,6 @@
 # V12 five-minute competition demonstration
 
-**Status:** Rehearse against the local V12 candidate. Record from the existing Render URL only after owner-approved merge, manual redeployment and fresh live browser acceptance. Until then, use the accepted V11 guide and label its results as retained.
+**Status:** Owner-approved V12 is live at [the hosted judge workspace](https://logicguard-judge-workspace.onrender.com/) and passed [fresh HTTPS acceptance](V12_LIVE_ACCEPTANCE.md). Record actual fresh guest runs, and label retained research separately. The V11 rollback and GitHub Pages fallback remain available.
 
 Use a clean browser profile at 1440×900, 100% zoom. Hide notifications, profiles, addresses containing personal paths, tokens and keys. Open the guest workspace before recording to allow a Render Free cold start. Never show the authenticated local worker or private research archive in a public recording.
 

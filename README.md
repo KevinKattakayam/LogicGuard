@@ -1,22 +1,22 @@
 # LogicGuard
 
-> **V12 development branch:** A [bounded hosted assurance candidate](docs/V12_HOSTED_PARITY_CANDIDATE.md) is under review. It adds fresh guest synthetic verification using the existing local engine. The [five-minute V12 presenter route](docs/V12_COMPETITION_DEMO_5_MIN.md) is for rehearsal until live acceptance. The public Render URL below remains the accepted V11 reference workspace until owner-approved merge and redeployment; V12 results must not be attributed to that live site.
+> **V12 live competition workspace:** The [hosted judge application](https://logicguard-judge-workspace.onrender.com/) runs bounded, built-in synthetic candidates through the existing assurance engine. [Live HTTPS acceptance](docs/V12_LIVE_ACCEPTANCE.md) passed after PR #7 merged as `ab78ab11cfb5af2f6cc04239e1a923b93f1dd97e`. Guest evidence is unsigned and has no release authority. The [five-minute presenter route](docs/V12_COMPETITION_DEMO_5_MIN.md) uses only supported behavior.
 
-[Open the hosted judge workspace](https://logicguard-judge-workspace.onrender.com/) · [Static GitHub Pages fallback](https://kevinkattakayam.github.io/LogicGuard/) · [V10.1.0 release](https://github.com/KevinKattakayam/LogicGuard/releases/tag/v10.1.0)
+[Open the hosted judge workspace](https://logicguard-judge-workspace.onrender.com/) · [Static GitHub Pages fallback](https://kevinkattakayam.github.io/LogicGuard/) · [V12 submission checklist](submission/V12_COMPETITION_CHECKLIST.md) · [V10.1.0 release](https://github.com/KevinKattakayam/LogicGuard/releases/tag/v10.1.0)
 
-The [hosted judge workspace](docs/HOSTED_JUDGE_WORKSPACE.md) reuses the application interface for bounded, live synthetic reference calculations and labeled retained evidence. The [V11 judge experience](docs/V11_JUDGE_EXPERIENCE.md) adds a guided walkthrough, business-decision illustration and four-world research projection. The owner reports deploying main commit `57d72637c81a589b3279e4198c0fdad08cb88c5b` to the existing Render service. Independent HTTPS, functional API and Chromium checks confirmed the V11 interface and workflows at that URL; the site itself does not expose a commit identity. GitHub Pages remains an independent fallback.
+The hosted application provides temporary isolated sessions, policy and intent comparison, exact guest contract revisions, fresh bounded PASS/BLOCK/HOLD, replay, session Trust Graph, unsigned report download and separately labeled retained research. The public HTML, JavaScript and CSS matched the approved V12 build byte for byte; the server does not expose its own commit identifier. The authenticated local release gate and private worker remain separate. GitHub Pages remains an independent fallback.
 
-Follow the local setup below to run the authenticated verifier. The currently published public modes cannot execute candidates, sign evidence or issue a release verdict. The proposed V12 hosted mode runs bounded, built-in synthetic candidates and remains separate from local release authority.
+Follow the local setup below to run the authenticated verifier. The hosted mode executes only three built-in author-controlled synthetic candidates. It cannot upload or execute arbitrary code, target an external system, sign evidence or issue an authoritative release verdict.
 
 | Capability | [Hosted guest workspace](https://logicguard-judge-workspace.onrender.com/) | [Static fallback](https://kevinkattakayam.github.io/LogicGuard/) | Authenticated local workspace |
 | --- | --- | --- | --- |
-| Policy comparison | Bounded FastAPI reference calculations and temporary drafts | Fixed synthetic threshold comparison | Supported simulations and revision review |
-| PASS, BLOCK, HOLD | Labeled retained local summaries | Labeled retained V10 summary | Fresh scoped synthetic verification |
-| Trust Graph and evidence | Sanitized retained projection and inspection | Unavailable | Local records, inspection and optional signed evidence |
-| Approval, candidate execution, replay, signing | Unavailable | Unavailable | Authenticated controlled operations |
+| Policy comparison | Live bounded reference calculations and temporary revisions | Fixed synthetic threshold comparison | Supported simulations and revision review |
+| PASS, BLOCK, HOLD | Fresh scoped runs of built-in synthetic candidates; retained results separately labeled | Labeled retained V10 summary | Fresh scoped synthetic verification |
+| Trust Graph and evidence | Session-derived graph, replay and unsigned JSON; retained research separately labeled | Unavailable | Local records, inspection and optional signed evidence |
+| Approval, candidate execution, signing | Guest synthetic approval and built-in execution; no signing or release authority | Unavailable | Authenticated controlled operations and optional signing |
 | Persistence | Temporary memory session; resets on cold start | Browser only | Owner-controlled SQLite |
 
-The full FastAPI verification workspace remains on owner-controlled loopback: its worker is a host-user subprocess, and the single-operator authentication and SQLite design have not been validated for public multi-user verification. The public guest service includes only reference functions and sanitized retained summaries. See the [delivery guide](docs/V10_1_DELIVERY.md) for local setup and recovery.
+The full authenticated FastAPI verification workspace remains on owner-controlled loopback: its worker is a host-user subprocess, and the single-operator authentication and SQLite design have not been validated for public multi-user verification. The public guest image uses a bounded, in-memory synthetic execution path with no private worker or signer. See the [V12 architecture and limits](docs/V12_HOSTED_PARITY_CANDIDATE.md), [live acceptance](docs/V12_LIVE_ACCEPTANCE.md) and [local delivery guide](docs/V10_1_DELIVERY.md).
 
 ## V10.1 competition release
 
@@ -37,7 +37,7 @@ flowchart LR
     Research[Read-only Research Lab] --> Review
 ```
 
-**Stack:** Python/FastAPI orchestration, typed contracts and deterministic reference semantics; SQLite persistence and synthetic candidate; React/TypeScript frontend; pytest, Vitest and Chromium Playwright validation. The local worker is a host-user subprocess, **not** a security sandbox. [Architecture and trust boundaries](docs/ARCHITECTURE.md) · [final V10 validation](docs/V10_RELEASE_STATUS.md) · [V11 five-minute demonstration](docs/V11_JUDGE_EXPERIENCE.md#five-minute-presenter-sequence).
+**Stack:** Python/FastAPI orchestration, typed contracts and deterministic reference semantics; SQLite persistence and synthetic candidate; React/TypeScript frontend; pytest, Vitest and Chromium Playwright validation. The local worker is a host-user subprocess, **not** a security sandbox. [Architecture and trust boundaries](docs/ARCHITECTURE.md) · [final V10 validation](docs/V10_RELEASE_STATUS.md) · [V12 five-minute demonstration](docs/V12_COMPETITION_DEMO_5_MIN.md).
 
 For a judge's comparison of strengths, limits and likely questions, see the [V10 jury brief](submission/V10_JURY_BRIEF.md). The [AI and open-source disclosure](submission/AI_AND_OPEN_SOURCE_DISCLOSURE.md) describes tool use and dependency attribution; LogicGuard’s original project code is licensed under [Apache 2.0](LICENSE).
 
