@@ -31,6 +31,11 @@ jobs:
           npm test -- --reporter=dot
           npm run build
           npm run build:judge
+          npm run build:hosted
+      - name: Verify hosted browser artifact inventory
+        run: python scripts/check_hosted_dist.py frontend/hosted-dist
+      - name: Build reference-only hosted container
+        run: docker build -f Dockerfile.hosted -t logicguard-judge-ci .
       - name: Validate and verify synthetic approved contract
         run: python -m scripts.ci_assurance --contract examples/approved_contract.json --output-dir logicguard-ci-output
       - name: Preserve local assurance report

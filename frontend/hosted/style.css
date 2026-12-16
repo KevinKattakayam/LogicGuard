@@ -1,0 +1,12 @@
+.judge-boundary{background:#edf3fb;border:1px solid #c5d7ef;border-left:4px solid #315d9e;border-radius:6px;padding:12px 16px;margin:0 0 18px;color:#203957}
+.judge-fallback{display:block;color:#d5e3ff;margin-top:12px;text-decoration:underline}
+.judge-fallback:focus-visible{outline-color:#b4d2ff}
+.shell .sidebar nav .nav-item{width:100%;text-align:left}
+.content>.panel{max-width:1100px}
+.content .v4-simulator,.content .mcap-panel{max-width:1100px}
+.content .mcap-panel .table-scroll table{min-width:980px}
+.content .subscription-controls :is(input,select){min-height:40px;padding:8px 10px;border:1px solid #cbd8e8;border-radius:5px;background:#fff;color:#17253a;font:inherit}
+.content .subscription-controls button{min-height:40px;padding:8px 14px;border:1px solid #244fa5;border-radius:5px;background:#244fa5;color:#fff;font:inherit;font-weight:650;cursor:pointer}
+.content .subscription-controls button:hover:not(:disabled){background:#1a3e89}
+.content .subscription-controls button:disabled{opacity:.65;cursor:wait}
+@media(max-width:760px){.judge-boundary{padding:10px 12px}.sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
