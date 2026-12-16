@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from hashlib import sha256
 from time import perf_counter
+from typing import Callable
 import json
 from backend.app.contracts.models import TransitionContract, TypedOperation
 from backend.app.planner.synthesis import Plan
@@ -38,7 +39,8 @@ def _plan(original: Plan, operations: tuple[TypedOperation, ...]) -> Plan | None
 
 def minimize(contract: TransitionContract, original: Plan, candidate_id: str,
              confirmation: ReplayReport, attempt_budget: int = 100,
-             chunk_deletion: bool = True) -> ReductionReport:
+             chunk_deletion: bool = True,
+             should_stop: Callable[[], bool] | None = None) -> ReductionReport:
     start = perf_counter()
     if attempt_budget < 0:
         raise ValueError("negative budget")
@@ -52,6 +54,9 @@ def minimize(contract: TransitionContract, original: Plan, candidate_id: str,
     budget_exhausted = False
     def valid(candidate: Plan | None) -> bool:
         nonlocal attempts, accepted, rejected, budget_exhausted
+        if should_stop and should_stop():
+            from backend.app.verification.engine import RunAborted
+            raise RunAborted("synthetic run cancelled or deadline exceeded")
         if candidate is None:
             rejected += 1
             return False
@@ -59,7 +64,9 @@ def minimize(contract: TransitionContract, original: Plan, candidate_id: str,
             budget_exhausted = True
             return False
         attempts += 1
-        result = execute(contract, candidate, None if candidate_id == "correct" else candidate_id)
+        fault = None if candidate_id == "correct" else candidate_id
+        result = (execute(contract, candidate, fault, should_stop=should_stop)
+                  if should_stop is not None else execute(contract, candidate, fault))
         # Prefix must consist of valid accepted business preparation. The final
         # probe may be denied by the approved contract.
         matching = next((d for d in result.discrepancies if d.fingerprint == target),None)
@@ -108,7 +115,8 @@ def minimize(contract: TransitionContract, original: Plan, candidate_id: str,
                 break
             if budget_exhausted:
                 break
-    final_replay = confirm(contract,current,candidate_id,confirmations=2,execution_budget=2)
+    final_replay = confirm(contract,current,candidate_id,confirmations=2,execution_budget=2,
+                           should_stop=should_stop)
     if final_replay.status != "CONFIRMED" or final_replay.target_fingerprint != target:
         current = original  # retain confirmed original if reduction's final check fails
         status = "UNREDUCED"

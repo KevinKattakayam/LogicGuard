@@ -41,3 +41,8 @@
 @media(max-width:760px){.impact-outcomes,.world-grid{grid-template-columns:minmax(0,1fr)}.journey-list li{grid-template-columns:30px minmax(0,1fr);gap:10px}.journey-list .text-button{grid-column:2;justify-self:start;padding-left:0}}
 @media(max-width:760px){.judge-boundary{padding:10px 12px}.sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1100px){.content .v5-scroll-hint{display:block}}
+.trace-steps{display:grid;gap:.45rem;padding-left:1.5rem}.trace-steps li{padding:.45rem 0;border-bottom:1px solid #e2e8f0}.trace-steps li span{display:block;color:#475569;font-size:.88rem;margin-top:.15rem}.trace-steps li:last-child{border-bottom:0}
+.content [aria-label="Fresh run decision"] code,.content [aria-label="Session Trust Graph"] code,.content [aria-label="Session Trust Graph"] .mono,.content [aria-label="Guest run history"] code{overflow-wrap:anywhere;word-break:break-word}
+.content [aria-label="Session Trust Graph"] label,.content [aria-label="Synthetic trace timeline"] label{display:grid;max-width:100%;min-width:0}
+.content [aria-label="Session Trust Graph"] select,.content [aria-label="Synthetic trace timeline"] select{width:100%;max-width:100%;min-width:0}
+.content [aria-label="Session runs"] table{min-width:780px}.content [aria-label="Observed discrepancies"] table{min-width:720px}

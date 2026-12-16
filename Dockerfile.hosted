@@ -14,6 +14,10 @@ COPY backend/__init__.py /app/backend/__init__.py
 COPY backend/app/__init__.py /app/backend/app/__init__.py
 COPY backend/app/contracts/ /app/backend/app/contracts/
 COPY backend/app/reference/ /app/backend/app/reference/
+COPY backend/app/planner/ /app/backend/app/planner/
+COPY backend/app/verification/__init__.py backend/app/verification/engine.py backend/app/verification/interactions.py /app/backend/app/verification/
+COPY backend/app/demo/__init__.py backend/app/demo/service.py /app/backend/app/demo/
+COPY backend/app/assurance/__init__.py backend/app/assurance/gate.py backend/app/assurance/replay.py backend/app/assurance/scopes.py backend/app/assurance/minimize.py backend/app/assurance/diagnosis.py /app/backend/app/assurance/
 COPY backend/app/intent/mcap.py backend/app/intent/counterfactual.py /app/backend/app/intent/
 COPY backend/app/orchestration/simulator.py backend/app/orchestration/subscription_experiment.py /app/backend/app/orchestration/
 COPY backend/app/hosted/ /app/backend/app/hosted/

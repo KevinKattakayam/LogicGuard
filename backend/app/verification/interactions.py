@@ -1,5 +1,6 @@
 """Interaction evidence evaluated against the approved reference contract."""
 from dataclasses import dataclass
+from typing import Callable
 from backend.app.contracts.models import TransitionContract
 from backend.app.planner.interactions import synthesize_interactions, InteractionObligation
 from backend.app.verification.engine import execute, RunResult
@@ -85,12 +86,16 @@ class InteractionReport:
 
 
 def evaluate_interactions(contract: TransitionContract, candidate: str = 'correct', *,
-                          trace_budget: int = 24, operation_budget: int = 160) -> InteractionReport:
+                          trace_budget: int = 24, operation_budget: int = 160,
+                          should_stop: Callable[[], bool] | None = None) -> InteractionReport:
     if trace_budget < 0 or operation_budget < 0:
         raise ValueError('negative interaction budget')
     obligations=synthesize_interactions(contract)
     entries=[];traces=operations=replays=0;unresolved=[];blocking=[]
     for obligation in obligations:
+        if should_stop and should_stop():
+            from backend.app.verification.engine import RunAborted
+            raise RunAborted("synthetic run cancelled or deadline exceeded")
         plan=obligation.plan
         if obligation.status=='INAPPLICABLE':
             entries.append(InteractionEvidence(obligation,'INAPPLICABLE',obligation.reason))
@@ -100,7 +105,9 @@ def evaluate_interactions(contract: TransitionContract, candidate: str = 'correc
             entries.append(InteractionEvidence(obligation,'UNRESOLVED',why))
             unresolved.append(obligation.id)
             continue
-        result=execute(contract,plan,None if candidate=='correct' else candidate)
+        fault=None if candidate=='correct' else candidate
+        result=(execute(contract,plan,fault,should_stop=should_stop)
+                if should_stop is not None else execute(contract,plan,fault))
         traces+=1;operations+=result.operations_executed
         if result.status!='COMPLETE':
             entries.append(InteractionEvidence(obligation,'UNRESOLVED',result.status,result))
@@ -117,11 +124,14 @@ def evaluate_interactions(contract: TransitionContract, candidate: str = 'correc
             unresolved.append(obligation.id)
             continue
         if result.discrepancies:
-            replay=confirm(contract,plan,candidate,result,confirmations=2,execution_budget=2)
+            replay=confirm(contract,plan,candidate,result,confirmations=2,execution_budget=2,
+                           should_stop=should_stop)
             replays+=len(replay.attempts)
             if replay.status=='CONFIRMED':
-                reduction=minimize(contract,plan,candidate,replay,attempt_budget=40)
-                diagnosis=diagnose(contract,plan,replay,candidate,execution_budget=3)
+                reduction=minimize(contract,plan,candidate,replay,attempt_budget=40,
+                                    should_stop=should_stop)
+                diagnosis=diagnose(contract,plan,replay,candidate,execution_budget=3,
+                                    should_stop=should_stop)
                 entries.append(InteractionEvidence(obligation,'VIOLATED','final probe discrepancy replay confirmed',
                                                    result,replay,reduction,diagnosis))
                 blocking.append(replay.target_fingerprint)

@@ -1,10 +1,12 @@
 # LogicGuard
 
+> **V12 development branch:** A [bounded hosted assurance candidate](docs/V12_HOSTED_PARITY_CANDIDATE.md) is under review. It adds fresh guest synthetic verification using the existing local engine. The [five-minute V12 presenter route](docs/V12_COMPETITION_DEMO_5_MIN.md) is for rehearsal until live acceptance. The public Render URL below remains the accepted V11 reference workspace until owner-approved merge and redeployment; V12 results must not be attributed to that live site.
+
 [Open the hosted judge workspace](https://logicguard-judge-workspace.onrender.com/) · [Static GitHub Pages fallback](https://kevinkattakayam.github.io/LogicGuard/) · [V10.1.0 release](https://github.com/KevinKattakayam/LogicGuard/releases/tag/v10.1.0)
 
 The [hosted judge workspace](docs/HOSTED_JUDGE_WORKSPACE.md) reuses the application interface for bounded, live synthetic reference calculations and labeled retained evidence. The [V11 judge experience](docs/V11_JUDGE_EXPERIENCE.md) adds a guided walkthrough, business-decision illustration and four-world research projection. The owner reports deploying main commit `57d72637c81a589b3279e4198c0fdad08cb88c5b` to the existing Render service. Independent HTTPS, functional API and Chromium checks confirmed the V11 interface and workflows at that URL; the site itself does not expose a commit identity. GitHub Pages remains an independent fallback.
 
-Follow the local setup below to run the authenticated verifier. The public modes cannot execute candidates, sign evidence or issue a release verdict.
+Follow the local setup below to run the authenticated verifier. The currently published public modes cannot execute candidates, sign evidence or issue a release verdict. The proposed V12 hosted mode runs bounded, built-in synthetic candidates and remains separate from local release authority.
 
 | Capability | [Hosted guest workspace](https://logicguard-judge-workspace.onrender.com/) | [Static fallback](https://kevinkattakayam.github.io/LogicGuard/) | Authenticated local workspace |
 | --- | --- | --- | --- |

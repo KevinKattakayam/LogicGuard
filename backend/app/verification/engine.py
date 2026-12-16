@@ -5,6 +5,7 @@ import json
 import sqlite3
 from time import perf_counter
 from typing import Protocol
+from typing import Callable
 from backend.app.contracts.models import TransitionContract, TypedOperation, Observation
 from backend.app.reference.model import ReferenceModel
 from backend.app.demo.service import RefundService
@@ -89,6 +90,10 @@ class EvidenceIssue:
     reason: str
 
 
+class RunAborted(RuntimeError):
+    """A bounded synthetic run was cancelled or exceeded its deadline."""
+
+
 def compare_evidence(expected: Observation | None, actual: Observation | None, plan: Plan,
                      index: int, contract: TransitionContract) -> Discrepancy | EvidenceIssue | None:
     if plan.obligation_id not in {o.id for o in compile_obligations(contract)}:
@@ -137,7 +142,8 @@ def semantic_fingerprint(plan: Plan, index: int, expected: Observation, actual: 
     return sha256(json.dumps(payload, sort_keys=True, separators=(",", ":"), default=str).encode()).hexdigest()
 
 
-def execute(contract: TransitionContract, plan: Plan, fault: str | None = None) -> RunResult:
+def execute(contract: TransitionContract, plan: Plan, fault: str | None = None,
+            should_stop: Callable[[], bool] | None = None) -> RunResult:
     start = perf_counter()
     if plan.obligation_id not in {o.id for o in compile_obligations(contract)}:
         return RunResult("INCOMPATIBLE_EXECUTION", (), (), (), 0, perf_counter()-start, "plan contract identity differs")
@@ -145,6 +151,8 @@ def execute(contract: TransitionContract, plan: Plan, fault: str | None = None) 
     candidate: ExecutionAdapter = SQLiteAdapter(contract, fault)
     expected, actual, differences = [], [], []
     for index, op in enumerate(plan.operations):
+        if should_stop and should_stop():
+            raise RunAborted("synthetic run cancelled or deadline exceeded")
         try:
             e = ref.apply(op)
             a = candidate.apply(op)
