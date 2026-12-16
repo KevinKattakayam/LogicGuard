@@ -19,6 +19,8 @@ def main():
         page.goto(url, wait_until="networkidle", timeout=30000)
         expect(page.get_by_role("heading", name="Overview")).to_be_visible()
         expect(page.get_by_text("Guest reference session")).to_be_visible()
+        expect(page.get_by_role("group", name="Previous and proposed reference decisions")).to_be_visible()
+        expect(page.get_by_label("Recommended judge walkthrough")).to_be_visible()
         screens = {}
         def capture(name):
             page.evaluate("window.scrollTo(0, 0)")
@@ -32,7 +34,7 @@ def main():
             page.set_viewport_size({"width": 1440, "height": 900})
         capture("overview")
 
-        page.get_by_role("button", name="Policy Studio").click()
+        page.get_by_role("button", name="Open Policy Studio", exact=True).click()
         expect(page.get_by_role("heading", name="Business policy studio")).to_be_visible()
         page.get_by_role("button", name="Compare reference outcomes").click()
         expect(page.get_by_label("Simulated policy outcomes")).to_be_visible()
@@ -47,7 +49,7 @@ def main():
         expect(page.get_by_label("Decision boundary results")).to_be_visible()
         capture("policy")
 
-        page.get_by_role("button", name="Intent Review").click()
+        page.get_by_role("button", name="Intent Review", exact=True).click()
         page.get_by_role("button", name="Compare interpretations").click()
         expect(page.get_by_label("Interpretation outcome comparison")).to_be_visible()
         page.get_by_label("Original interpretation").select_option(index=1)
@@ -56,22 +58,31 @@ def main():
         expect(page.get_by_label("Counterfactual reference outcomes")).to_be_visible()
         capture("intent")
 
-        page.get_by_role("button", name="Contract Review").click()
+        page.get_by_role("button", name="Contract Review", exact=True).click()
         expect(page.get_by_role("heading", name="Contract review")).to_be_visible()
         expect(page.get_by_text("Revision 2", exact=False).first).to_be_visible()
         capture("contract")
 
-        page.get_by_role("button", name="Retained Evidence").click()
+        page.get_by_role("button", name="Retained Evidence", exact=True).click()
         expect(page.get_by_role("heading", name="Evidence review")).to_be_visible()
         for verdict in ("PASS", "BLOCK", "HOLD"):
             expect(page.get_by_role("cell", name=verdict, exact=True)).to_be_visible()
+        page.get_by_role("button", name="BLOCK · Stale pending policy").click()
+        expect(page.get_by_text("13 stored synthetic traces", exact=False)).to_be_visible()
+        page.get_by_role("button", name="HOLD · Unresolved intent").click()
+        expect(page.get_by_text("This is a historical synthetic result", exact=False)).to_be_visible()
         record = page.get_by_label("Inspect retained record")
         record.select_option(index=1)
         expect(page.get_by_label("Selected assurance record")).to_be_visible()
         capture("evidence")
 
-        page.get_by_role("button", name="Research Lab").click()
+        page.get_by_role("button", name="Research Lab", exact=True).click()
         expect(page.get_by_role("heading", name="Research Lab")).to_be_visible()
+        expect(page.get_by_label("Four-world policy comparison")).to_be_visible()
+        page.get_by_label("Retained synthetic case").select_option("refund_shared")
+        expect(page.get_by_text("Both updated worlds agree on the decision", exact=False)).to_be_visible()
+        page.get_by_label("Retained synthetic case").select_option("refund_reference_output")
+        expect(page.get_by_text("Updated reference and target decisions differ", exact=False)).to_be_visible()
         page.get_by_role("button", name="Compare reference outcomes").click()
         expect(page.get_by_text("7 synthetic histories", exact=False)).to_be_visible()
         expect(page.get_by_role("region", name="Research results")).to_be_visible()

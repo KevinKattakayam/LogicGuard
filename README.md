@@ -1,20 +1,20 @@
 # LogicGuard
 
-[Open the public judge demonstration](https://kevinkattakayam.github.io/LogicGuard/) · [V10.1.0 release](https://github.com/KevinKattakayam/LogicGuard/releases/tag/v10.1.0)
+[Open the hosted judge workspace](https://logicguard-judge-workspace.onrender.com/) · [Static GitHub Pages fallback](https://kevinkattakayam.github.io/LogicGuard/) · [V10.1.0 release](https://github.com/KevinKattakayam/LogicGuard/releases/tag/v10.1.0)
 
-An [interactive hosted judge workspace candidate](docs/HOSTED_JUDGE_WORKSPACE.md) is under local validation. It reuses the V10.1 interface for bounded, live reference calculations and labeled retained evidence. It has **not** been deployed or approved for public release. The linked GitHub Pages demonstration remains the public fallback.
+The [hosted V10.1 judge workspace](docs/HOSTED_JUDGE_WORKSPACE.md) reuses the application interface for bounded, live synthetic reference calculations and labeled retained evidence. The proposed [V11 judge experience](docs/V11_JUDGE_EXPERIENCE.md) adds a guided walkthrough, business-decision illustration and four-world research projection; those changes are **not live** until separately validated, approved, merged and deployed. GitHub Pages remains an independent fallback.
 
-The public demo compares synthetic policy thresholds and displays labeled retained V10 results. Follow the local setup below to run the authenticated verifier.
+Follow the local setup below to run the authenticated verifier. The public modes cannot execute candidates, sign evidence or issue a release verdict.
 
-| Capability | [Public judge site](https://kevinkattakayam.github.io/LogicGuard/) | Authenticated local workspace |
-| --- | --- | --- |
-| Policy comparison | Interactive, fixed synthetic reference threshold | Supported reference simulations and revision review |
-| PASS, BLOCK, HOLD | Clearly labeled retained V10 summary | Fresh scoped synthetic verification |
-| Approval, replay and cancellation | Unavailable | Authenticated operations |
-| Trust Graph, evidence inspector and signing | Unavailable; no private keys or backend | Local records, inspection and optional signed evidence |
-| Persistence | No server-side state | Owner-controlled SQLite |
+| Capability | [Hosted guest workspace](https://logicguard-judge-workspace.onrender.com/) | [Static fallback](https://kevinkattakayam.github.io/LogicGuard/) | Authenticated local workspace |
+| --- | --- | --- | --- |
+| Policy comparison | Bounded FastAPI reference calculations and temporary drafts | Fixed synthetic threshold comparison | Supported simulations and revision review |
+| PASS, BLOCK, HOLD | Labeled retained local summaries | Labeled retained V10 summary | Fresh scoped synthetic verification |
+| Trust Graph and evidence | Sanitized retained projection and inspection | Unavailable | Local records, inspection and optional signed evidence |
+| Approval, candidate execution, replay, signing | Unavailable | Unavailable | Authenticated controlled operations |
+| Persistence | Temporary memory session; resets on cold start | Browser only | Owner-controlled SQLite |
 
-The hosted site is a static demonstration. The full FastAPI workspace remains on owner-controlled loopback: its verification worker is a host-user subprocess, and the current single-operator authentication and SQLite design have not been validated for public multi-user hosting. See the [delivery guide](docs/V10_1_DELIVERY.md) for setup and recovery.
+The full FastAPI verification workspace remains on owner-controlled loopback: its worker is a host-user subprocess, and the single-operator authentication and SQLite design have not been validated for public multi-user verification. The public guest service includes only reference functions and sanitized retained summaries. See the [delivery guide](docs/V10_1_DELIVERY.md) for local setup and recovery.
 
 ## V10.1 competition release
 

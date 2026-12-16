@@ -5,8 +5,39 @@
 .content>.panel{max-width:1100px}
 .content .v4-simulator,.content .mcap-panel{max-width:1100px}
 .content .mcap-panel .table-scroll table{min-width:980px}
+.content .v5-boundaries table{min-width:900px}
+.content .v5-boundaries th:first-child,.content .v5-boundaries td:first-child{min-width:105px;white-space:nowrap}
 .content .subscription-controls :is(input,select){min-height:40px;padding:8px 10px;border:1px solid #cbd8e8;border-radius:5px;background:#fff;color:#17253a;font:inherit}
-.content .subscription-controls button{min-height:40px;padding:8px 14px;border:1px solid #244fa5;border-radius:5px;background:#244fa5;color:#fff;font:inherit;font-weight:650;cursor:pointer}
+.content .subscription-controls button{grid-column:1/-1;min-height:40px;padding:8px 14px;border:1px solid #244fa5;border-radius:5px;background:#244fa5;color:#fff;font:inherit;font-weight:650;white-space:nowrap;cursor:pointer}
 .content .subscription-controls button:hover:not(:disabled){background:#1a3e89}
 .content .subscription-controls button:disabled{opacity:.65;cursor:wait}
+.content .subscription-comparison table{min-width:850px}
+.content [aria-label="Research results"] table{min-width:850px}
+.impact-panel,.journey-panel,.four-world-explorer{max-width:1100px}
+.impact-outcomes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.impact-outcomes>div{display:grid;gap:5px;border:1px solid #dce3ed;border-radius:6px;padding:15px;background:#f9fbfd}
+.impact-outcomes strong{font-size:1.15rem;color:#17253a}.impact-outcomes small{font-family:ui-monospace,"Cascadia Mono",monospace;color:#4a5b70}
+.impact-conclusion{grid-column:1/-1;margin:0;color:#30445e}
+.journey-list{list-style:none;padding:0;margin:10px 0 0}
+.journey-list li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-top:1px solid #e2e8f0}
+.journey-list h3{font-size:.95rem;margin:0}.journey-list p{margin:2px 0 0;color:#4a5b70;font-size:.86rem}
+.journey-number{width:30px;height:30px;display:grid;place-items:center;border:1px solid #b7c9df;border-radius:50%;color:#294a7f;font-weight:700;font-size:.78rem}
+.journey-list .text-button{white-space:nowrap}
+.case-picker{display:grid;gap:6px;max-width:460px;font-weight:700;font-size:.8rem;margin:18px 0}
+.case-picker select{min-height:40px;width:100%;min-width:0;padding:8px 10px;border:1px solid #cbd8e8;border-radius:5px;background:#fff;color:#17253a;font:inherit}
+.operation-sequence{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 20px}
+.operation-sequence span{border:1px solid #dce3ed;border-radius:4px;background:#f5f7fa;padding:5px 8px;color:#40536c;font-family:ui-monospace,"Cascadia Mono",monospace;font-size:.72rem}
+.world-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.world-cell{min-width:0;border:1px solid #dce3ed;border-radius:6px;padding:14px;background:#f9fbfd}
+.world-cell h3{font-size:1rem;margin:2px 0 12px}.world-cell strong{display:block;overflow-wrap:anywhere}.world-cell p{font-size:.82rem;margin:8px 0;color:#40536c}.world-cell small{display:block;margin-top:7px;overflow-wrap:anywhere}
+.property-state{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 6px;border-radius:3px}
+.property-state.violated{color:#962d2b;background:#fae8e6}.property-state.satisfied{color:#176548;background:#e4f5eb}
+.property-state.unresolved{color:#754708;background:#fff2d8}
+.world-reading{margin:16px 0;padding:11px 13px;border-left:3px solid #315d9e;background:#edf3fb;color:#203957}
+.four-world-explorer details code{overflow-wrap:anywhere}
+.evidence-detail{border-top:1px solid #e2e8f0;margin-top:18px;padding-top:16px}.evidence-detail h3{margin:0 0 10px}
+.evidence-options{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.evidence-options button[aria-pressed=true]{border-color:#244fa5;background:#edf3fb;color:#1a3e89}
+.evidence-detail .subpanel{border:1px solid #dce3ed;border-radius:6px;padding:14px;background:#f9fbfd}.evidence-detail .subpanel h4{margin:10px 0 4px}.evidence-detail .subpanel p{margin:8px 0}
+@media(max-width:760px){.impact-outcomes,.world-grid{grid-template-columns:minmax(0,1fr)}.journey-list li{grid-template-columns:30px minmax(0,1fr);gap:10px}.journey-list .text-button{grid-column:2;justify-self:start;padding-left:0}}
 @media(max-width:760px){.judge-boundary{padding:10px 12px}.sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.content .v5-scroll-hint{display:block}}

@@ -1,0 +1,280 @@
+{
+  "candidate_executed_now": false,
+  "cases": [
+    {
+      "case_id": "refund_expected",
+      "findings": [
+        "EXPECTED_CHANGE"
+      ],
+      "operations": [
+        {
+          "amount_minor": 500001,
+          "kind": "CREATE"
+        },
+        {
+          "amount_minor": null,
+          "kind": "ACTIVATE"
+        },
+        {
+          "amount_minor": null,
+          "kind": "APPROVE"
+        }
+      ],
+      "worlds": {
+        "previous_reference": {
+          "accepted": true,
+          "ledger_entries": 0,
+          "property_status": "SATISFIED",
+          "property_violations": [],
+          "reason": "APPROVED",
+          "refund_states": [
+            "APPROVED"
+          ]
+        },
+        "previous_target": {
+          "accepted": true,
+          "ledger_entries": 0,
+          "property_status": "SATISFIED",
+          "property_violations": [],
+          "reason": "APPROVED",
+          "refund_states": [
+            "APPROVED"
+          ]
+        },
+        "updated_reference": {
+          "accepted": false,
+          "ledger_entries": 0,
+          "property_status": "SATISFIED",
+          "property_violations": [],
+          "reason": "APPROVAL_LIMIT",
+          "refund_states": [
+            "PENDING"
+          ]
+        },
+        "updated_target": {
+          "accepted": false,
+          "ledger_entries": 0,
+          "property_status": "SATISFIED",
+          "property_violations": [],
+          "reason": "APPROVAL_LIMIT",
+          "refund_states": [
+            "PENDING"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "refund_reference_output",
+      "findings": [
+        "ORACLE_CONFLICT"
+      ],
+      "operations": [
+        {
+          "amount_minor": 1,
+          "kind": "CREATE"
+        },
+        {
+          "amount_minor": null,
+          "kind": "REJECT"
+        },
+        {
+          "amount_minor": null,
+          "kind": "ACTIVATE"
+        },
+        {
+          "amount_minor": null,
+          "kind": "APPROVE"
+        }
+      ],
+      "worlds": {
+        "previous_reference": {
+          "accepted": false,
+          "ledger_entries": 0,
+          "property_status": "SATISFIED",
+          "property_violations": [],
+          "reason": "INVALID_STATE",
+          "refund_states": [
+            "REJECTED"
+          ]
+        },
+        "previous_target": {
+          "accepted": false,
+          "ledger_entries": 0,
+          "property_status": "SATISFIED",
+          "property_violations": [],
+          "reason": "INVALID_STATE",
+          "refund_states": [
+            "REJECTED"
+          ]
+        },
+        "updated_reference": {
+          "accepted": true,
+          "ledger_entries": 0,
+          "property_status": "VIOLATED",
+          "property_violations": [
+            "REJECTED_TERMINAL"
+          ],
+          "reason": "APPROVED",
+          "refund_states": [
+            "APPROVED"
+          ]
+        },
+        "updated_target": {
+          "accepted": false,
+          "ledger_entries": 0,
+          "property_status": "SATISFIED",
+          "property_violations": [],
+          "reason": "INVALID_STATE",
+          "refund_states": [
+            "REJECTED"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "refund_shared",
+      "findings": [
+        "SHARED_SEMANTIC_VIOLATION"
+      ],
+      "operations": [
+        {
+          "amount_minor": 1,
+          "kind": "CREATE"
+        },
+        {
+          "amount_minor": null,
+          "kind": "REJECT"
+        },
+        {
+          "amount_minor": null,
+          "kind": "ACTIVATE"
+        },
+        {
+          "amount_minor": null,
+          "kind": "APPROVE"
+        }
+      ],
+      "worlds": {
+        "previous_reference": {
+          "accepted": false,
+          "ledger_entries": 0,
+          "property_status": "SATISFIED",
+          "property_violations": [],
+          "reason": "INVALID_STATE",
+          "refund_states": [
+            "REJECTED"
+          ]
+        },
+        "previous_target": {
+          "accepted": false,
+          "ledger_entries": 0,
+          "property_status": "SATISFIED",
+          "property_violations": [],
+          "reason": "INVALID_STATE",
+          "refund_states": [
+            "REJECTED"
+          ]
+        },
+        "updated_reference": {
+          "accepted": true,
+          "ledger_entries": 0,
+          "property_status": "VIOLATED",
+          "property_violations": [
+            "REJECTED_TERMINAL"
+          ],
+          "reason": "APPROVED",
+          "refund_states": [
+            "APPROVED"
+          ]
+        },
+        "updated_target": {
+          "accepted": true,
+          "ledger_entries": 0,
+          "property_status": "VIOLATED",
+          "property_violations": [
+            "REJECTED_TERMINAL"
+          ],
+          "reason": "APPROVED",
+          "refund_states": [
+            "APPROVED"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "refund_observation",
+      "findings": [
+        "OBSERVATION_CONFLICT"
+      ],
+      "operations": [
+        {
+          "amount_minor": 500001,
+          "kind": "CREATE"
+        },
+        {
+          "amount_minor": null,
+          "kind": "APPROVE"
+        },
+        {
+          "amount_minor": null,
+          "kind": "ACTIVATE"
+        },
+        {
+          "amount_minor": null,
+          "kind": "DISBURSE"
+        }
+      ],
+      "worlds": {
+        "previous_reference": {
+          "accepted": true,
+          "ledger_entries": 1,
+          "property_status": "SATISFIED",
+          "property_violations": [],
+          "reason": "PAID",
+          "refund_states": [
+            "PAID"
+          ]
+        },
+        "previous_target": {
+          "accepted": true,
+          "ledger_entries": 1,
+          "property_status": "SATISFIED",
+          "property_violations": [],
+          "reason": "PAID",
+          "refund_states": [
+            "PAID"
+          ]
+        },
+        "updated_reference": {
+          "accepted": true,
+          "ledger_entries": 1,
+          "property_status": "SATISFIED",
+          "property_violations": [],
+          "reason": "PAID",
+          "refund_states": [
+            "PAID"
+          ]
+        },
+        "updated_target": {
+          "accepted": true,
+          "ledger_entries": 0,
+          "property_status": "VIOLATED",
+          "property_violations": [
+            "PAID_LEDGER_CONSISTENCY"
+          ],
+          "reason": "PAID",
+          "refund_states": [
+            "PAID"
+          ]
+        }
+      }
+    }
+  ],
+  "kind": "RETAINED_AUTHOR_CREATED_FOUR_WORLD_PROJECTION",
+  "limitation": "Selected author-created examples, not a matched seven-method benchmark or independent policy oracle.",
+  "origin": "Retained same-author V2-C corrected exploratory artifact",
+  "release_authority": false,
+  "schema_version": 1,
+  "source_artifact": "benchmarks/raw/v2c_corrected_exploratory.json",
+  "source_sha256": "57d03e93d3eda5d047ca66e345c60bf05ee325b2c27fa1755532ad689366ce02"
+}
