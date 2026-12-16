@@ -1,0 +1,8 @@
+{
+  "schema_version":1,
+  "status":"POST_OUTCOME_EXPLORATORY_CORRECTION",
+  "parent_protocol_sha256":"21ad72d582655e17a16c8184ccf16aadca93a2ede77016ed008d9b60c19c8c57",
+  "original_result_sha256":"f79030c39ba08d3ab766c9597fd4b3024fe4a2ee7ef8486243896c1f4b0e1cd7",
+  "reason":"The original runner executes one explicit world history, then replay_inventory executes another internal baseline plus two repeats. This exceeds the intended original-plus-two-replays accounting. Pass the explicit world history into replay_inventory, execute exactly two fresh repeats, and report candidate operation counts. Preserve the original artifact and compare all classifications and mutation rows before interpreting corrected costs.",
+  "scientific_limit":"The corrected run is exploratory; timing and execution counts from the original run must not be silently replaced."
+}

@@ -1,0 +1,193 @@
+{
+  "accepted_control_count": 8,
+  "case_count": 8,
+  "kind": "AUTHOR_CONTROLLED_ABSTRACT_MCAP_RESULT",
+  "limitation": "Abstract authored partitions; timings and traced allocations are single local measurements. No business semantics, independent review or general performance claim.",
+  "protocol_sha256": "e7c8afa73f1994b39e587d7f0d07ac0845f22a4f19da4aa1d2903c8d044ba31b",
+  "rows": [
+    {
+      "baseline_selected": {
+        "fixed_relevant": [],
+        "greedy_new_pairs": [],
+        "original_order": []
+      },
+      "case_id": "stable",
+      "elapsed_ns": 648987,
+      "exact_count": 0,
+      "exact_selected": [],
+      "peak_python_allocated_bytes": 5055,
+      "reproducible": true,
+      "status": "OPTIMAL_WITHIN_CATALOGUE",
+      "subsets_examined": 1,
+      "tied_minimum_set_count": 1,
+      "unresolved_pair_count": 0
+    },
+    {
+      "baseline_selected": {
+        "fixed_relevant": [
+          "relevant"
+        ],
+        "greedy_new_pairs": [
+          "relevant"
+        ],
+        "original_order": [
+          "irrelevant",
+          "relevant"
+        ]
+      },
+      "case_id": "irrelevant_first",
+      "elapsed_ns": 630340,
+      "exact_count": 1,
+      "exact_selected": [
+        "relevant"
+      ],
+      "peak_python_allocated_bytes": 6358,
+      "reproducible": true,
+      "status": "OPTIMAL_WITHIN_CATALOGUE",
+      "subsets_examined": 3,
+      "tied_minimum_set_count": 1,
+      "unresolved_pair_count": 0
+    },
+    {
+      "baseline_selected": {
+        "fixed_relevant": [
+          "left"
+        ],
+        "greedy_new_pairs": [
+          "left"
+        ],
+        "original_order": [
+          "left"
+        ]
+      },
+      "case_id": "tied_questions",
+      "elapsed_ns": 500137,
+      "exact_count": 1,
+      "exact_selected": [
+        "left"
+      ],
+      "peak_python_allocated_bytes": 4355,
+      "reproducible": true,
+      "status": "OPTIMAL_WITHIN_CATALOGUE",
+      "subsets_examined": 3,
+      "tied_minimum_set_count": 2,
+      "unresolved_pair_count": 0
+    },
+    {
+      "baseline_selected": {
+        "fixed_relevant": [
+          "first",
+          "second"
+        ],
+        "greedy_new_pairs": [
+          "first",
+          "second"
+        ],
+        "original_order": [
+          "first",
+          "second"
+        ]
+      },
+      "case_id": "two_required",
+      "elapsed_ns": 711456,
+      "exact_count": 2,
+      "exact_selected": [
+        "first",
+        "second"
+      ],
+      "peak_python_allocated_bytes": 7257,
+      "reproducible": true,
+      "status": "OPTIMAL_WITHIN_CATALOGUE",
+      "subsets_examined": 4,
+      "tied_minimum_set_count": 1,
+      "unresolved_pair_count": 0
+    },
+    {
+      "baseline_selected": {
+        "fixed_relevant": [
+          "first",
+          "second"
+        ],
+        "greedy_new_pairs": [
+          "first",
+          "second"
+        ],
+        "original_order": [
+          "first",
+          "second"
+        ]
+      },
+      "case_id": "unequal_outcomes",
+      "elapsed_ns": 670966,
+      "exact_count": 2,
+      "exact_selected": [
+        "first",
+        "second"
+      ],
+      "peak_python_allocated_bytes": 6011,
+      "reproducible": true,
+      "status": "OPTIMAL_WITHIN_CATALOGUE",
+      "subsets_examined": 4,
+      "tied_minimum_set_count": 1,
+      "unresolved_pair_count": 0
+    },
+    {
+      "baseline_selected": {
+        "fixed_relevant": null,
+        "greedy_new_pairs": null,
+        "original_order": null
+      },
+      "case_id": "missing_observation",
+      "elapsed_ns": 206277,
+      "exact_count": null,
+      "exact_selected": null,
+      "peak_python_allocated_bytes": 2984,
+      "reproducible": true,
+      "status": "INCOMPLETE_OBSERVATIONS",
+      "subsets_examined": 0,
+      "tied_minimum_set_count": null,
+      "unresolved_pair_count": 0
+    },
+    {
+      "baseline_selected": {
+        "fixed_relevant": [],
+        "greedy_new_pairs": [],
+        "original_order": []
+      },
+      "case_id": "unanswerable",
+      "elapsed_ns": 371067,
+      "exact_count": 0,
+      "exact_selected": [],
+      "peak_python_allocated_bytes": 3878,
+      "reproducible": true,
+      "status": "UNRESOLVED_DISTINCTION",
+      "subsets_examined": 1,
+      "tied_minimum_set_count": 1,
+      "unresolved_pair_count": 1
+    },
+    {
+      "baseline_selected": {
+        "fixed_relevant": [
+          "relevant"
+        ],
+        "greedy_new_pairs": [
+          "relevant"
+        ],
+        "original_order": [
+          "relevant"
+        ]
+      },
+      "case_id": "budget_exhausted",
+      "elapsed_ns": 386464,
+      "exact_count": null,
+      "exact_selected": null,
+      "peak_python_allocated_bytes": 3969,
+      "reproducible": true,
+      "status": "BUDGET_EXHAUSTED",
+      "subsets_examined": 1,
+      "tied_minimum_set_count": null,
+      "unresolved_pair_count": 0
+    }
+  ],
+  "schema_version": 1
+}

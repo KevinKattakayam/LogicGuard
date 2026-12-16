@@ -1,0 +1,11 @@
+{
+  "schema_version":3,
+  "status":"POST_OUTCOME_CORRECTNESS_CORRECTION",
+  "parent_protocol_sha256":"f80ba64f8c2021952bb299fe52ca7e059cbfd2c3f48fa831efc3e1ec0d54eaec",
+  "original_result_sha256":"45f257d63a0bc7fc0df09386678ba2226fb27381e19b6698855bbee2dae7ff69",
+  "defects":[
+    "Distinct previous and updated property-violation mechanisms were both classified as INHERITED_VIOLATION solely because both worlds differed from their references. Require a shared independently checked violation identity before that label; otherwise retain the updated regression and unresolved inheritance relationship.",
+    "The experiment script appended configuration, partition and assigned expected findings after the four-world evidence digest was calculated. Reseal the complete retained case record; the original artifact remains historically unverifiable by its own embedded digest."
+  ],
+  "interpretation":"Preserve the original result and pre-fix failing regressions. The rerun is labelled corrected exploratory evidence. Existing frozen-case findings must be compared before use."
+}

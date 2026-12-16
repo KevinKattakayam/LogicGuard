@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN_BEFORE_V6_IMPLEMENTATION_AND_EXECUTION",
+  "baseline_head": "0a73bd389b6847d1e47091b93b05bcf995a32048",
+  "scope": "AUTHOR_CREATED_SYNTHETIC_ENGINEERING_STUDY",
+  "authority": "NONE",
+  "question": "Can the authenticated read-only research boundary, typed input validation and policy-comparison presentation support a second bounded business domain without changing the refund gate?",
+  "domains": ["existing refund reference-only boundary explorer", "experimental subscription reference-only comparison"],
+  "subscription_semantics": {
+    "plans": ["BASIC", "PLUS"],
+    "entitlement": "PREMIUM_ACCESS is available only to PLUS",
+    "time": "nonnegative integer days; paid_through_day is inclusive",
+    "policy": "grace_days is an integer from 0 through 30",
+    "existing_interpretations": ["ACTIVE_POLICY", "CREATION_POLICY"],
+    "eligibility": "PLUS and ACTIVE status and day <= paid_through_day + governing grace_days",
+    "new_subscription": "creation policy is the active policy when CREATE executes",
+    "activation": "one explicit ACTIVATE changes the active policy without rewriting subscriptions",
+    "renewal": "RENEW for an existing subscription sets paid_through_day to max(old paid_through_day, operation day) + term_days and status ACTIVE; term_days is 1 through 365",
+    "expiry": "EXPIRE sets status EXPIRED only after the governing eligibility deadline; EXPIRED stays denied until RENEW",
+    "unsupported": ["billing", "refunds", "concurrency", "multiple policy activations", "external subscriptions", "automatic release verdicts"]
+  },
+  "default_policy": {"previous_grace_days": 7, "proposed_grace_days": 2, "paid_through_day": 10, "activation_day": 11},
+  "cases": [
+    {"id":"EXISTING_WITHIN_NEW_GRACE","history":"CREATE PLUS day 0 term 10; ACTIVATE day 11; CHECK day 12","rule":"ACTIVE_POLICY","previous":"ALLOW","proposed":"ALLOW","classification":"PRESERVED"},
+    {"id":"EXISTING_OUTSIDE_NEW_GRACE","history":"CREATE PLUS day 0 term 10; ACTIVATE day 11; CHECK day 13","rule":"ACTIVE_POLICY","previous":"ALLOW","proposed":"DENY","classification":"CHANGED"},
+    {"id":"CREATION_POLICY_EXISTING","history":"CREATE PLUS day 0 term 10; ACTIVATE day 11; CHECK day 13","rule":"CREATION_POLICY","previous":"ALLOW","proposed":"ALLOW","classification":"PRESERVED"},
+    {"id":"NEW_AFTER_ACTIVATION","history":"ACTIVATE day 11; CREATE PLUS day 11 term 10; CHECK day 24","rule":"ACTIVE_POLICY","previous":"ALLOW","proposed":"DENY","classification":"CHANGED"},
+    {"id":"BASIC_PROTECTED","history":"CREATE BASIC day 0 term 10; ACTIVATE day 11; CHECK day 12","rule":"ACTIVE_POLICY","previous":"DENY","proposed":"DENY","classification":"PRESERVED"},
+    {"id":"RENEWAL_RESTORES_ACCESS","history":"CREATE PLUS day 0 term 10; ACTIVATE day 11; RENEW day 13 term 30; CHECK day 14","rule":"ACTIVE_POLICY","previous":"ALLOW","proposed":"ALLOW","classification":"PRESERVED"},
+    {"id":"EXPLICIT_EXPIRY","history":"CREATE PLUS day 0 term 10; ACTIVATE day 11; EXPIRE day 13; CHECK day 13","rule":"ACTIVE_POLICY","previous":"ALLOW","proposed":"DENY","classification":"CHANGED"},
+    {"id":"IDENTICAL_POLICIES","history":"repeat existing day-13 history with grace 2 to grace 2","rule":"ACTIVE_POLICY","previous":"DENY","proposed":"DENY","classification":"PRESERVED"},
+    {"id":"MISSING_INTERPRETATION","history":"omit required existing subscription interpretation","rule":"MISSING","previous":"NOT_EXECUTED","proposed":"NOT_EXECUTED","classification":"INPUT_REJECTED"}
+  ],
+  "required_observations": ["operation outcome", "governing policy identity", "subscription status", "paid_through_day", "entitlement decision"],
+  "replay": "Each authored case must produce the same canonical JSON on two fresh evaluator instances; this is deterministic consistency, not candidate replay",
+  "budget": {"max_cases_per_request": 7, "max_operations_per_case_per_world": 5, "max_grace_days": 30, "max_term_days": 365, "sequential_execution": true},
+  "acceptance": "All nine authored classifications match; missing or unsupported inputs reject; current refund tests remain unchanged; experimental outputs cannot enter the authoritative gate",
+  "limitations": "Author-created expected outcomes and shared semantic assumptions; no independent reviewer approval, candidate adapter, release gate, signed assurance or external generalization. Disagreements must be retained."
+}

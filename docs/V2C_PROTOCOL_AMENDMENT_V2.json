@@ -1,0 +1,18 @@
+{
+  "schema_version":2,
+  "status":"PRE_FAULT_OUTCOME_SELECTOR_DETAIL",
+  "parent_protocol_sha256":"f80ba64f8c2021952bb299fe52ca7e059cbfd2c3f48fa831efc3e1ec0d54eaec",
+  "parent_amendment_sha256":"64665f52baab61ae61a860f3a6f1fd15377802c2a97bbb2a7eb54a4d1c7b5570",
+  "comparison_cases":["refund_expected","refund_missing","refund_regression","inventory_expected","inventory_missing","inventory_regression"],
+  "selector_definitions":{
+    "fixed":"domain witness declaration order",
+    "seeded_random":"Python Random(seed).shuffle on same witness population, no replacement",
+    "bounded_exhaustive":"stable sort by witness_id; a prefix under the declared history bound, not exhaustive real execution",
+    "obligation_directed":"prioritize INTERACTION then NEGATIVE then CHANGE then PRESERVATION then ORACLE_AUDIT using public obligation family only",
+    "delta_directed":"prioritize CHANGE then INTERACTION then NEGATIVE then PRESERVATION then ORACLE_AUDIT using approved delta family only"
+  },
+  "information_conditions":"All five methods know domain, approved delta, witness identity and family, and receive the same pool. None sees the hidden injected target or reference fault. A future mutation-assisted selector that sees a mutated clause must be reported separately.",
+  "execution_rule":"For each selected witness, execute all four fresh worlds under the case target/reference identities. Stop when the case's expected finding appears or at budget. Count both reference and candidate operations; do not count an unexecuted history as a detection.",
+  "budgets":{"history":[1,3,6],"candidate_operations_per_history_upper_bound":24,"reference_operations_per_history_upper_bound":24},
+  "interpretation":"Exploratory same-author paired comparison; limited number of distinct authored mechanisms."
+}

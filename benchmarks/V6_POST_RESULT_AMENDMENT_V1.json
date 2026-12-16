@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "POST_RESULT_CORRECTNESS_AMENDMENT",
+  "protocol_sha256": "4a1f51ea9c711b8e31c9fe3b52610ffaeadbc1ce0b732be53fa46bdb228f9032",
+  "original_result": "benchmarks/raw/v6_cross_domain_20261216.json",
+  "original_result_sha256": "cfb6decffbcf946cde0f6eab5ada6328a534ae318bd6fa98d6c39dd04c2a22ab",
+  "original_implementation_sha256": "dca7fafed3123d53a0adaa7a492093624cdc69e90e6acee111667baa94afdeb6",
+  "postfix_result": "benchmarks/raw/v6_cross_domain_postfix_20261216.json",
+  "postfix_result_sha256": "c83fffd43329de71af18cbca05798dae2ee1b828b9721f9f65b2b03a3510a7bd",
+  "postfix_implementation_sha256": "48c097112eae9a5b53a8ee0879344203b63ce0a5807f16af4dc4591ec82dbf20",
+  "cause": "A repeated EXPIRE after status EXPIRED was a no-op but reported NOT_PAST_DEADLINE even when the deadline had passed.",
+  "before": {"decision": "NO_CHANGE", "reason": "NOT_PAST_DEADLINE", "status": "EXPIRED"},
+  "after": {"decision": "NO_CHANGE", "reason": "ALREADY_EXPIRED", "status": "EXPIRED"},
+  "regression": "tests/test_v6_subscription.py::test_repeated_expiry_has_truthful_reason_and_renewal_restores_access",
+  "frozen_case_effect": "None of the nine preregistered histories repeats EXPIRE. Both retained result files report 9/9 authored classification agreement; the original result and protocol are unchanged.",
+  "authority": "NONE",
+  "limitations": "The amendment corrects an operation reason in an author-created reference-only model. It supplies no independent semantic approval or subscription release evidence."
+}

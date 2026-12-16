@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "contract_id": "sample",
+  "old_policy": {
+    "schema_version": 1,
+    "version": "old",
+    "approval_limit_minor": 1000000,
+    "aggregate_cap_minor": 2000000,
+    "approver_roles": [
+      "approver"
+    ]
+  },
+  "new_policy": {
+    "schema_version": 1,
+    "version": "new",
+    "approval_limit_minor": 500000,
+    "aggregate_cap_minor": 2000000,
+    "approver_roles": [
+      "approver"
+    ]
+  },
+  "change": {
+    "from_version": "old",
+    "to_version": "new",
+    "activation_id": "switch-1"
+  },
+  "clauses": [
+    {
+      "subject": "pending",
+      "rule": "ACTIVE_POLICY"
+    },
+    {
+      "subject": "approved",
+      "rule": "PRESERVE_APPROVAL"
+    },
+    {
+      "subject": "completed",
+      "rule": "SETTLED_AND_IDEMPOTENT"
+    },
+    {
+      "subject": "rejected",
+      "rule": "TERMINAL"
+    },
+    {
+      "subject": "aggregate",
+      "rule": "ACTIVE_CAP_NEW_PAYOUTS"
+    }
+  ],
+  "invariants": [
+    {
+      "rule_id": "NO_DUPLICATE_PAYOUT"
+    },
+    {
+      "rule_id": "REJECTED_TERMINAL"
+    },
+    {
+      "rule_id": "SETTLED_PRESERVED"
+    },
+    {
+      "rule_id": "ACTIVE_CAP"
+    }
+  ],
+  "approval": {
+    "status": "APPROVED",
+    "approver_id": "reviewer",
+    "approved_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009"
+  },
+  "fixture_id": "empty-v1",
+  "max_actions": 30,
+  "max_records": 20
+}

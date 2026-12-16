@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "study_id": "logicguard-mcap-author-synthetic-v1",
+  "frozen_protocol_sha256": "ebedc67a7bc02998c745bd73c2a1f971261f807e3e2edbdb56e8f24f7020c1fe",
+  "prior_amendment": "MCAP_POST_RESULT_AMENDMENT_V1.json",
+  "prior_postfix_result_sha256": "8319126c1d0a2edca7cc093e91b1c00f32738e59b9d47370275f97cb7a1794ee",
+  "postfix2_result_sha256": "2ee499b737a6bf1d546ae365150ec4828fd2fcf879b49c4ae5d4c1e0c61dc333",
+  "correction": "The subscription sensitivity case chose a check day just outside the proposed grace period. For an increasing grace period that day was outside both policies and missed the supported interpretation difference. It now checks just outside the shorter grace period, covering increases and decreases.",
+  "regression": "tests/test_mcap.py checks the 2-to-7-day increase is interpretation-dependent and requires the existing-policy question.",
+  "unchanged": ["frozen protocol", "first raw result", "first amendment and post-fix result", "default 7-to-2-day authored classifications", "all nine synthetic control classifications"],
+  "authority": "experimental_advisory_only"
+}

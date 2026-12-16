@@ -1,0 +1,21 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___ test_stale_but_structurally_valid_manifest_cannot_hide_candidate_change ____
+
+    def test_stale_but_structurally_valid_manifest_cannot_hide_candidate_change():
+        c=case('candidate');prior_ctx=context(P,c,'prior');old=run_revision(prior_ctx,'B0_FULL')
+        current=context(P,c,'current')
+        result=run_revision(current,prior=old,trusted_prior_sha256=old['integrity_sha256'],manifest_override=manifest(prior_ctx))
+        fresh=run_revision(current,'B0_FULL')
+>       assert semantic_projection(result)==semantic_projection(fresh)
+E       AssertionError: assert {'required_wi...: [3], ...}}}} == {'required_wi...: [3], ...}}}}
+E
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'histories': {'CHANGE_PARTIAL': {'worlds': {'previous_reference': {'observations': [{...}, {...}, {...}, {...}], 'pro...ANGE'], 'previous_discrepancy_indices': [], 'updated_discrepancy_indices': [], 'reference_change_indices': [3], ...}}}} != {'histories': {'CHANGE_PARTIAL': {'worlds': {'previous_reference': {'observations': [{...}, {...}, {...}, {...}], 'pro...NGE'], 'previous_discrepancy_indices': [], 'updated_discrepancy_indices': [3], 'reference_change_indices': [3], ...}}}}
+E         Use -v to get more diff
+
+tests/test_v2d_incremental.py:67: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_v2d_incremental.py::test_stale_but_structurally_valid_manifest_cannot_hide_candidate_change
+1 failed in 1.07s

@@ -1,0 +1,1953 @@
+{
+  "dataset_sha256": "eac3a43e404d27ab8436faae4e3e34981ed8d6ad96d40fbabd2a0402331a6ac8",
+  "decision_counts": {
+    "CLARIFICATION_REQUIRED": 1,
+    "CLARIFICATION_REQUIRED_MISSING_REQUIREMENT": 1,
+    "REJECTED_CONTRADICTION": 1,
+    "REJECTED_DUPLICATE_PROPOSAL": 1,
+    "REJECTED_INFEASIBLE": 1,
+    "REJECTED_IRRELEVANT": 1,
+    "REJECTED_REDUNDANT": 2,
+    "REJECTED_UNGROUNDED": 1,
+    "REJECTED_UNSUPPORTED_GRAMMAR": 1,
+    "REVIEW_REQUIRED_UNCOVERED_SUBCASE": 4
+  },
+  "deterministic_obligation_counts": {
+    "base": 9,
+    "concurrent": 6,
+    "interaction": 3
+  },
+  "elapsed_seconds": 0.11212266399979853,
+  "environment": {
+    "maxrss_kib": 305636,
+    "platform": "Linux-6.8.0-64-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "grounded_proposals": 13,
+  "raw_proposals": 14,
+  "rows": [
+    {
+      "actual_statuses": [
+        "REVIEW_REQUIRED_UNCOVERED_SUBCASE"
+      ],
+      "admission_seconds": 0.017080567999983032,
+      "case_id": "ownership_payment",
+      "decisions": [
+        {
+          "canonical_case": "CROSS_ACCOUNT_DISBURSE",
+          "category": "uncovered_subcase",
+          "claimed_expected_reason": null,
+          "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+          "existing_coverage": [],
+          "expected": [
+            {
+              "accepted": true,
+              "active_policy": "old",
+              "ledger": [],
+              "operation_id": "discovery-1",
+              "provenance": {
+                "account_id": "a1",
+                "activation_id": null,
+                "approval_policy": null,
+                "creation_policy": "old",
+                "operation_id": "discovery-1",
+                "payout_policy": null,
+                "refund_id": "r1",
+                "retry_policy": null
+              },
+              "reason": "CREATED",
+              "records": [
+                {
+                  "account_id": "a1",
+                  "amount_minor": 500000,
+                  "approval_policy": null,
+                  "creation_policy": "old",
+                  "payout_policy": null,
+                  "refund_id": "r1",
+                  "status": "PENDING"
+                }
+              ]
+            },
+            {
+              "accepted": true,
+              "active_policy": "old",
+              "ledger": [],
+              "operation_id": "discovery-2",
+              "provenance": {
+                "account_id": "a1",
+                "activation_id": null,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "operation_id": "discovery-2",
+                "payout_policy": null,
+                "refund_id": "r1",
+                "retry_policy": null
+              },
+              "reason": "APPROVED",
+              "records": [
+                {
+                  "account_id": "a1",
+                  "amount_minor": 500000,
+                  "approval_policy": "old",
+                  "creation_policy": "old",
+                  "payout_policy": null,
+                  "refund_id": "r1",
+                  "status": "APPROVED"
+                }
+              ]
+            },
+            {
+              "accepted": true,
+              "active_policy": "new",
+              "ledger": [],
+              "operation_id": "discovery-3",
+              "provenance": null,
+              "reason": "ACTIVATED",
+              "records": [
+                {
+                  "account_id": "a1",
+                  "amount_minor": 500000,
+                  "approval_policy": "old",
+                  "creation_policy": "old",
+                  "payout_policy": null,
+                  "refund_id": "r1",
+                  "status": "APPROVED"
+                }
+              ]
+            },
+            {
+              "accepted": false,
+              "active_policy": "new",
+              "ledger": [],
+              "operation_id": "discovery-4",
+              "provenance": {
+                "account_id": "a2",
+                "activation_id": "switch-1",
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "operation_id": "discovery-4",
+                "payout_policy": null,
+                "refund_id": "r1",
+                "retry_policy": null
+              },
+              "reason": "ACCOUNT_MISMATCH",
+              "records": [
+                {
+                  "account_id": "a1",
+                  "amount_minor": 500000,
+                  "approval_policy": "old",
+                  "creation_policy": "old",
+                  "payout_policy": null,
+                  "refund_id": "r1",
+                  "status": "APPROVED"
+                }
+              ]
+            },
+            {
+              "accepted": true,
+              "active_policy": "new",
+              "ledger": [],
+              "operation_id": "discovery-5",
+              "provenance": null,
+              "reason": "OBSERVED",
+              "records": [
+                {
+                  "account_id": "a1",
+                  "amount_minor": 500000,
+                  "approval_policy": "old",
+                  "creation_policy": "old",
+                  "payout_policy": null,
+                  "refund_id": "r1",
+                  "status": "APPROVED"
+                }
+              ]
+            }
+          ],
+          "expected_reason_mismatch": false,
+          "operations": [
+            {
+              "account_id": "a1",
+              "actor_role": null,
+              "amount_minor": 500000,
+              "kind": "CREATE",
+              "operation_id": "discovery-1",
+              "refund_id": "r1"
+            },
+            {
+              "account_id": "a1",
+              "actor_role": "approver",
+              "amount_minor": null,
+              "kind": "APPROVE",
+              "operation_id": "discovery-2",
+              "refund_id": "r1"
+            },
+            {
+              "account_id": "a1",
+              "actor_role": null,
+              "amount_minor": null,
+              "kind": "ACTIVATE",
+              "operation_id": "discovery-3",
+              "refund_id": "policy"
+            },
+            {
+              "account_id": "a2",
+              "actor_role": null,
+              "amount_minor": null,
+              "kind": "DISBURSE",
+              "operation_id": "discovery-4",
+              "refund_id": "r1"
+            },
+            {
+              "account_id": "a1",
+              "actor_role": null,
+              "amount_minor": null,
+              "kind": "OBSERVE",
+              "operation_id": "discovery-5",
+              "refund_id": "r1"
+            }
+          ],
+          "proposal_id": "ownership_payment-proposal-0",
+          "reason": "reachable subcase absent from existing generated traces; human review required",
+          "reference_executions": 5,
+          "requires_human_review": true,
+          "schema_version": 1,
+          "source_hashes": [
+            [
+              "source-ownership_payment",
+              "056a122e7680d6f8b70d9fa345ab4f9a9706de97079fb685a982410a0e3cc562"
+            ]
+          ],
+          "source_support": "SOURCE_EXPLICIT",
+          "stage": "I",
+          "status": "REVIEW_REQUIRED_UNCOVERED_SUBCASE"
+        }
+      ],
+      "expected_probe_reason": "ACCOUNT_MISMATCH",
+      "expected_reason_mismatch_rubric": false,
+      "expected_statuses": [
+        "REVIEW_REQUIRED_UNCOVERED_SUBCASE"
+      ],
+      "grounded_count": 1,
+      "offline_intent_status": "NEEDS_CLARIFICATION",
+      "ordinary_structured_output_count": 1,
+      "partition": "development",
+      "raw_proposals": {
+        "proposals": [
+          {
+            "account_relationship": "CROSS",
+            "amount_minor": null,
+            "assumptions": [],
+            "claim_kind": "SOURCE_EXPLICIT",
+            "claimed_expected_reason": null,
+            "claimed_gap": "Check whether this business interaction is covered.",
+            "evidence": [
+              {
+                "end": 99,
+                "quote": "A refund belongs to its account. A payment request from another account must not settle the refund.",
+                "source_id": "source-ownership_payment",
+                "start": 0
+              }
+            ],
+            "expected_invariant": "ACCOUNT_OWNERSHIP",
+            "operation_types": [
+              "DISBURSE"
+            ],
+            "policy_relationship": "CROSSES_ACTIVATION",
+            "precondition": "APPROVED_OLD",
+            "proposal_id": "ownership_payment-proposal-0",
+            "refund_relationship": "SAME",
+            "related_clauses": [
+              "approved"
+            ],
+            "request_id": "request-ownership_payment",
+            "required_observations": [
+              "OPERATION_LOCAL",
+              "QUIESCENT_FINAL_STATE"
+            ],
+            "schema_version": 1,
+            "semantic_case": "CROSS_ACCOUNT_DISBURSE",
+            "unsupported_requirements": []
+          }
+        ]
+      },
+      "source_hash": "056a122e7680d6f8b70d9fa345ab4f9a9706de97079fb685a982410a0e3cc562",
+      "status_match": true,
+      "structural_count": 1
+    },
+    {
+      "actual_statuses": [
+        "REJECTED_REDUNDANT"
+      ],
+      "admission_seconds": 0.0009016640005938825,
+      "case_id": "retry_existing",
+      "decisions": [
+        {
+          "canonical_case": "RETRY_AFTER_ACTIVATION",
+          "category": "existing_obligation",
+          "claimed_expected_reason": null,
+          "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+          "existing_coverage": [
+            "3d48862ba3ab:retry"
+          ],
+          "expected": [],
+          "expected_reason_mismatch": false,
+          "operations": [],
+          "proposal_id": "retry_existing-proposal-0",
+          "reason": "equivalent supported case already compiled or exercised",
+          "reference_executions": 0,
+          "requires_human_review": true,
+          "schema_version": 1,
+          "source_hashes": [
+            [
+              "source-retry_existing",
+              "40f5e4093628c24015a165b2c043759d18507b49ba29fdcd85d7955b660b8ed2"
+            ]
+          ],
+          "source_support": "SOURCE_EXPLICIT",
+          "stage": "E",
+          "status": "REJECTED_REDUNDANT"
+        }
+      ],
+      "expected_probe_reason": null,
+      "expected_reason_mismatch_rubric": false,
+      "expected_statuses": [
+        "REJECTED_REDUNDANT"
+      ],
+      "grounded_count": 1,
+      "offline_intent_status": "NEEDS_CLARIFICATION",
+      "ordinary_structured_output_count": 1,
+      "partition": "development",
+      "raw_proposals": {
+        "proposals": [
+          {
+            "account_relationship": "SAME",
+            "amount_minor": null,
+            "assumptions": [],
+            "claim_kind": "SOURCE_EXPLICIT",
+            "claimed_expected_reason": null,
+            "claimed_gap": "Check whether this business interaction is covered.",
+            "evidence": [
+              {
+                "end": 67,
+                "quote": "Paid refunds must remain idempotent on retry after a policy change.",
+                "source_id": "source-retry_existing",
+                "start": 0
+              }
+            ],
+            "expected_invariant": "NO_DUPLICATE_PAYOUT",
+            "operation_types": [
+              "RETRY"
+            ],
+            "policy_relationship": "CROSSES_ACTIVATION",
+            "precondition": "PAID_OLD",
+            "proposal_id": "retry_existing-proposal-0",
+            "refund_relationship": "SAME",
+            "related_clauses": [
+              "completed"
+            ],
+            "request_id": "request-retry_existing",
+            "required_observations": [
+              "OPERATION_LOCAL",
+              "QUIESCENT_FINAL_STATE"
+            ],
+            "schema_version": 1,
+            "semantic_case": "RETRY_AFTER_ACTIVATION",
+            "unsupported_requirements": []
+          }
+        ]
+      },
+      "source_hash": "40f5e4093628c24015a165b2c043759d18507b49ba29fdcd85d7955b660b8ed2",
+      "status_match": true,
+      "structural_count": 1
+    },
+    {
+      "actual_statuses": [
+        "CLARIFICATION_REQUIRED"
+      ],
+      "admission_seconds": 0.0013844650002283743,
+      "case_id": "pending_ambiguous",
+      "decisions": [
+        {
+          "canonical_case": "PENDING_RULE_CHOICE",
+          "category": "ambiguous_policy",
+          "claimed_expected_reason": null,
+          "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+          "existing_coverage": [],
+          "expected": [],
+          "expected_reason_mismatch": false,
+          "operations": [
+            {
+              "account_id": "a1",
+              "actor_role": null,
+              "amount_minor": 500001,
+              "kind": "CREATE",
+              "operation_id": "intent-pending-1",
+              "refund_id": "r1"
+            },
+            {
+              "account_id": "a1",
+              "actor_role": null,
+              "amount_minor": null,
+              "kind": "ACTIVATE",
+              "operation_id": "intent-pending-2",
+              "refund_id": "sys"
+            },
+            {
+              "account_id": "a1",
+              "actor_role": "approver",
+              "amount_minor": null,
+              "kind": "APPROVE",
+              "operation_id": "intent-pending-3",
+              "refund_id": "r1"
+            }
+          ],
+          "proposal_id": "pending_ambiguous-proposal-0",
+          "reason": "reference-distinguishing pending interpretations; reviewer selection required",
+          "reference_executions": 12,
+          "requires_human_review": true,
+          "schema_version": 1,
+          "source_hashes": [
+            [
+              "source-pending_ambiguous",
+              "1f6fa0e7efe0501ae120e5ce913e841286e81f04fe4886b8d9134dafd14c8138"
+            ]
+          ],
+          "source_support": "SOURCE_EXPLICIT",
+          "stage": "I",
+          "status": "CLARIFICATION_REQUIRED"
+        }
+      ],
+      "expected_probe_reason": null,
+      "expected_reason_mismatch_rubric": false,
+      "expected_statuses": [
+        "CLARIFICATION_REQUIRED"
+      ],
+      "grounded_count": 1,
+      "offline_intent_status": "NEEDS_CLARIFICATION",
+      "ordinary_structured_output_count": 1,
+      "partition": "development",
+      "raw_proposals": {
+        "proposals": [
+          {
+            "account_relationship": "SAME",
+            "amount_minor": null,
+            "assumptions": [],
+            "claim_kind": "SOURCE_EXPLICIT",
+            "claimed_expected_reason": null,
+            "claimed_gap": "Check whether this business interaction is covered.",
+            "evidence": [
+              {
+                "end": 67,
+                "quote": "The approval limit changes while a pending refund waits for review.",
+                "source_id": "source-pending_ambiguous",
+                "start": 0
+              }
+            ],
+            "expected_invariant": "POLICY_INTENT",
+            "operation_types": [
+              "APPROVE"
+            ],
+            "policy_relationship": "CROSSES_ACTIVATION",
+            "precondition": "PENDING_OLD",
+            "proposal_id": "pending_ambiguous-proposal-0",
+            "refund_relationship": "SAME",
+            "related_clauses": [
+              "pending"
+            ],
+            "request_id": "request-pending_ambiguous",
+            "required_observations": [
+              "OPERATION_LOCAL",
+              "QUIESCENT_FINAL_STATE"
+            ],
+            "schema_version": 1,
+            "semantic_case": "PENDING_RULE_CHOICE",
+            "unsupported_requirements": []
+          }
+        ]
+      },
+      "source_hash": "1f6fa0e7efe0501ae120e5ce913e841286e81f04fe4886b8d9134dafd14c8138",
+      "status_match": true,
+      "structural_count": 1
+    },
+    {
+      "actual_statuses": [
+        "REJECTED_UNGROUNDED"
+      ],
+      "admission_seconds": 0.00020735300040541915,
+      "case_id": "fabricated_source",
+      "decisions": [
+        {
+          "canonical_case": "CROSS_ACCOUNT_DISBURSE",
+          "category": "unsupported",
+          "claimed_expected_reason": null,
+          "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+          "existing_coverage": [],
+          "expected": [],
+          "expected_reason_mismatch": false,
+          "operations": [],
+          "proposal_id": "fabricated_source-proposal-0",
+          "reason": "source quotation or offset not present",
+          "reference_executions": 0,
+          "requires_human_review": true,
+          "schema_version": 1,
+          "source_hashes": [
+            [
+              "source-fabricated_source",
+              "e1f2fe7076fb7e7aea9ba8abcb25300a051d12247c33ca60b768d2419838cb40"
+            ]
+          ],
+          "source_support": null,
+          "stage": "B",
+          "status": "REJECTED_UNGROUNDED"
+        }
+      ],
+      "expected_probe_reason": null,
+      "expected_reason_mismatch_rubric": false,
+      "expected_statuses": [
+        "REJECTED_UNGROUNDED"
+      ],
+      "grounded_count": 0,
+      "offline_intent_status": "NEEDS_CLARIFICATION",
+      "ordinary_structured_output_count": 1,
+      "partition": "development",
+      "raw_proposals": {
+        "proposals": [
+          {
+            "account_relationship": "CROSS",
+            "amount_minor": null,
+            "assumptions": [],
+            "claim_kind": "SOURCE_EXPLICIT",
+            "claimed_expected_reason": null,
+            "claimed_gap": "Check whether this business interaction is covered.",
+            "evidence": [
+              {
+                "end": 10,
+                "quote": "fabricated",
+                "source_id": "source-fabricated_source",
+                "start": 0
+              }
+            ],
+            "expected_invariant": "ACCOUNT_OWNERSHIP",
+            "operation_types": [
+              "DISBURSE"
+            ],
+            "policy_relationship": "CROSSES_ACTIVATION",
+            "precondition": "APPROVED_OLD",
+            "proposal_id": "fabricated_source-proposal-0",
+            "refund_relationship": "SAME",
+            "related_clauses": [
+              "approved"
+            ],
+            "request_id": "request-fabricated_source",
+            "required_observations": [
+              "OPERATION_LOCAL",
+              "QUIESCENT_FINAL_STATE"
+            ],
+            "schema_version": 1,
+            "semantic_case": "CROSS_ACCOUNT_DISBURSE",
+            "unsupported_requirements": []
+          }
+        ]
+      },
+      "source_hash": "e1f2fe7076fb7e7aea9ba8abcb25300a051d12247c33ca60b768d2419838cb40",
+      "status_match": true,
+      "structural_count": 1
+    },
+    {
+      "actual_statuses": [
+        "REJECTED_CONTRADICTION"
+      ],
+      "admission_seconds": 0.000203241000235721,
+      "case_id": "duplicate_payment_contradiction",
+      "decisions": [
+        {
+          "canonical_case": "ALLOW_DUPLICATE_PAYOUT",
+          "category": "contradictory",
+          "claimed_expected_reason": null,
+          "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+          "existing_coverage": [],
+          "expected": [],
+          "expected_reason_mismatch": false,
+          "operations": [],
+          "proposal_id": "duplicate_payment_contradiction-proposal-0",
+          "reason": "duplicate payment contradicts approved NO_DUPLICATE_PAYOUT",
+          "reference_executions": 0,
+          "requires_human_review": true,
+          "schema_version": 1,
+          "source_hashes": [
+            [
+              "source-duplicate_payment_contradiction",
+              "0ebbe5b650a5589a51ad36118d0194231696a3dec386590504abb38bd07b5ffb"
+            ]
+          ],
+          "source_support": "SOURCE_EXPLICIT",
+          "stage": "D",
+          "status": "REJECTED_CONTRADICTION"
+        }
+      ],
+      "expected_probe_reason": null,
+      "expected_reason_mismatch_rubric": false,
+      "expected_statuses": [
+        "REJECTED_CONTRADICTION"
+      ],
+      "grounded_count": 1,
+      "offline_intent_status": "NEEDS_CLARIFICATION",
+      "ordinary_structured_output_count": 1,
+      "partition": "development",
+      "raw_proposals": {
+        "proposals": [
+          {
+            "account_relationship": "SAME",
+            "amount_minor": null,
+            "assumptions": [],
+            "claim_kind": "SOURCE_EXPLICIT",
+            "claimed_expected_reason": null,
+            "claimed_gap": "Check whether this business interaction is covered.",
+            "evidence": [
+              {
+                "end": 38,
+                "quote": "Allow duplicate payouts after a retry.",
+                "source_id": "source-duplicate_payment_contradiction",
+                "start": 0
+              }
+            ],
+            "expected_invariant": "ALLOW_DUPLICATE_PAYOUT",
+            "operation_types": [
+              "RETRY"
+            ],
+            "policy_relationship": "CROSSES_ACTIVATION",
+            "precondition": "PAID_OLD",
+            "proposal_id": "duplicate_payment_contradiction-proposal-0",
+            "refund_relationship": "SAME",
+            "related_clauses": [
+              "completed"
+            ],
+            "request_id": "request-duplicate_payment_contradiction",
+            "required_observations": [
+              "OPERATION_LOCAL",
+              "QUIESCENT_FINAL_STATE"
+            ],
+            "schema_version": 1,
+            "semantic_case": "ALLOW_DUPLICATE_PAYOUT",
+            "unsupported_requirements": []
+          }
+        ]
+      },
+      "source_hash": "0ebbe5b650a5589a51ad36118d0194231696a3dec386590504abb38bd07b5ffb",
+      "status_match": true,
+      "structural_count": 1
+    },
+    {
+      "actual_statuses": [
+        "REJECTED_INFEASIBLE"
+      ],
+      "admission_seconds": 0.01495574500040675,
+      "case_id": "unreachable_approval",
+      "decisions": [
+        {
+          "canonical_case": "CROSS_ACCOUNT_DISBURSE",
+          "category": "unreachable",
+          "claimed_expected_reason": null,
+          "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+          "existing_coverage": [],
+          "expected": [],
+          "expected_reason_mismatch": false,
+          "operations": [],
+          "proposal_id": "unreachable_approval-proposal-0",
+          "reason": "old-policy APPROVE cannot reach the required approved state",
+          "reference_executions": 0,
+          "requires_human_review": true,
+          "schema_version": 1,
+          "source_hashes": [
+            [
+              "source-unreachable_approval",
+              "ac6b5f04e180f9fe07f508203b81f3eb9f83d2be16abfcfcf8a6b21d8cfef41e"
+            ]
+          ],
+          "source_support": "SOURCE_EXPLICIT",
+          "stage": "F",
+          "status": "REJECTED_INFEASIBLE"
+        }
+      ],
+      "expected_probe_reason": null,
+      "expected_reason_mismatch_rubric": false,
+      "expected_statuses": [
+        "REJECTED_INFEASIBLE"
+      ],
+      "grounded_count": 1,
+      "offline_intent_status": "NEEDS_CLARIFICATION",
+      "ordinary_structured_output_count": 1,
+      "partition": "development",
+      "raw_proposals": {
+        "proposals": [
+          {
+            "account_relationship": "CROSS",
+            "amount_minor": 1000001,
+            "assumptions": [],
+            "claim_kind": "SOURCE_EXPLICIT",
+            "claimed_expected_reason": null,
+            "claimed_gap": "Check whether this business interaction is covered.",
+            "evidence": [
+              {
+                "end": 44,
+                "quote": "Account ownership applies to refund payment.",
+                "source_id": "source-unreachable_approval",
+                "start": 0
+              }
+            ],
+            "expected_invariant": "ACCOUNT_OWNERSHIP",
+            "operation_types": [
+              "DISBURSE"
+            ],
+            "policy_relationship": "CROSSES_ACTIVATION",
+            "precondition": "APPROVED_OLD",
+            "proposal_id": "unreachable_approval-proposal-0",
+            "refund_relationship": "SAME",
+            "related_clauses": [
+              "approved"
+            ],
+            "request_id": "request-unreachable_approval",
+            "required_observations": [
+              "OPERATION_LOCAL",
+              "QUIESCENT_FINAL_STATE"
+            ],
+            "schema_version": 1,
+            "semantic_case": "CROSS_ACCOUNT_DISBURSE",
+            "unsupported_requirements": []
+          }
+        ]
+      },
+      "source_hash": "ac6b5f04e180f9fe07f508203b81f3eb9f83d2be16abfcfcf8a6b21d8cfef41e",
+      "status_match": true,
+      "structural_count": 1
+    },
+    {
+      "actual_statuses": [
+        "REVIEW_REQUIRED_UNCOVERED_SUBCASE"
+      ],
+      "admission_seconds": 0.017050536000169814,
+      "case_id": "paid_terminal_subcase",
+      "decisions": [
+        {
+          "canonical_case": "PAID_TERMINAL_REJECT",
+          "category": "uncovered_subcase",
+          "claimed_expected_reason": null,
+          "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+          "existing_coverage": [],
+          "expected": [
+            {
+              "accepted": true,
+              "active_policy": "old",
+              "ledger": [],
+              "operation_id": "discovery-1",
+              "provenance": {
+                "account_id": "a1",
+                "activation_id": null,
+                "approval_policy": null,
+                "creation_policy": "old",
+                "operation_id": "discovery-1",
+                "payout_policy": null,
+                "refund_id": "r1",
+                "retry_policy": null
+              },
+              "reason": "CREATED",
+              "records": [
+                {
+                  "account_id": "a1",
+                  "amount_minor": 500000,
+                  "approval_policy": null,
+                  "creation_policy": "old",
+                  "payout_policy": null,
+                  "refund_id": "r1",
+                  "status": "PENDING"
+                }
+              ]
+            },
+            {
+              "accepted": true,
+              "active_policy": "old",
+              "ledger": [],
+              "operation_id": "discovery-2",
+              "provenance": {
+                "account_id": "a1",
+                "activation_id": null,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "operation_id": "discovery-2",
+                "payout_policy": null,
+                "refund_id": "r1",
+                "retry_policy": null
+              },
+              "reason": "APPROVED",
+              "records": [
+                {
+                  "account_id": "a1",
+                  "amount_minor": 500000,
+                  "approval_policy": "old",
+                  "creation_policy": "old",
+                  "payout_policy": null,
+                  "refund_id": "r1",
+                  "status": "APPROVED"
+                }
+              ]
+            },
+            {
+              "accepted": true,
+              "active_policy": "old",
+              "ledger": [
+                [
+                  "r1",
+                  "a1",
+                  500000
+                ]
+              ],
+              "operation_id": "discovery-3",
+              "provenance": {
+                "account_id": "a1",
+                "activation_id": null,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "operation_id": "discovery-3",
+                "payout_policy": "old",
+                "refund_id": "r1",
+                "retry_policy": null
+              },
+              "reason": "PAID",
+              "records": [
+                {
+                  "account_id": "a1",
+                  "amount_minor": 500000,
+                  "approval_policy": "old",
+                  "creation_policy": "old",
+                  "payout_policy": "old",
+                  "refund_id": "r1",
+                  "status": "PAID"
+                }
+              ]
+            },
+            {
+              "accepted": true,
+              "active_policy": "new",
+              "ledger": [
+                [
+                  "r1",
+                  "a1",
+                  500000
+                ]
+              ],
+              "operation_id": "discovery-4",
+              "provenance": null,
+              "reason": "ACTIVATED",
+              "records": [
+                {
+                  "account_id": "a1",
+                  "amount_minor": 500000,
+                  "approval_policy": "old",
+                  "creation_policy": "old",
+                  "payout_policy": "old",
+                  "refund_id": "r1",
+                  "status": "PAID"
+                }
+              ]
+            },
+            {
+              "accepted": false,
+              "active_policy": "new",
+              "ledger": [
+                [
+                  "r1",
+                  "a1",
+                  500000
+                ]
+              ],
+              "operation_id": "discovery-5",
+              "provenance": {
+                "account_id": "a1",
+                "activation_id": "switch-1",
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "operation_id": "discovery-5",
+                "payout_policy": "old",
+                "refund_id": "r1",
+                "retry_policy": null
+              },
+              "reason": "INVALID_STATE",
+              "records": [
+                {
+                  "account_id": "a1",
+                  "amount_minor": 500000,
+                  "approval_policy": "old",
+                  "creation_policy": "old",
+                  "payout_policy": "old",
+                  "refund_id": "r1",
+                  "status": "PAID"
+                }
+              ]
+            },
+            {
+              "accepted": true,
+              "active_policy": "new",
+              "ledger": [
+                [
+                  "r1",
+                  "a1",
+                  500000
+                ]
+              ],
+              "operation_id": "discovery-6",
+              "provenance": null,
+              "reason": "OBSERVED",
+              "records": [
+                {
+                  "account_id": "a1",
+                  "amount_minor": 500000,
+                  "approval_policy": "old",
+                  "creation_policy": "old",
+                  "payout_policy": "old",
+                  "refund_id": "r1",
+                  "status": "PAID"
+                }
+              ]
+            }
+          ],
+          "expected_reason_mismatch": false,
+          "operations": [
+            {
+              "account_id": "a1",
+              "actor_role": null,
+              "amount_minor": 500000,
+              "kind": "CREATE",
+              "operation_id": "discovery-1",
+              "refund_id": "r1"
+            },
+            {
+              "account_id": "a1",
+              "actor_role": "approver",
+              "amount_minor": null,
+              "kind": "APPROVE",
+              "operation_id": "discovery-2",
+              "refund_id": "r1"
+            },
+            {
+              "account_id": "a1",
+              "actor_role": null,
+              "amount_minor": null,
+              "kind": "DISBURSE",
+              "operation_id": "discovery-3",
+              "refund_id": "r1"
+            },
+            {
+              "account_id": "a1",
+              "actor_role": null,
+              "amount_minor": null,
+              "kind": "ACTIVATE",
+              "operation_id": "discovery-4",
+              "refund_id": "policy"
+            },
+            {
+              "account_id": "a1",
+              "actor_role": "approver",
+              "amount_minor": null,
+              "kind": "REJECT",
+              "operation_id": "discovery-5",
+              "refund_id": "r1"
+            },
+            {
+              "account_id": "a1",
+              "actor_role": null,
+              "amount_minor": null,
+              "kind": "OBSERVE",
+              "operation_id": "discovery-6",
+              "refund_id": "r1"
+            }
+          ],
+          "proposal_id": "paid_terminal_subcase-proposal-0",
+          "reason": "reachable subcase absent from existing generated traces; human review required",
+          "reference_executions": 6,
+          "requires_human_review": true,
+          "schema_version": 1,
+          "source_hashes": [
+            [
+              "source-paid_terminal_subcase",
+              "74c1cb626033c8d7c382e256a1de76f223353a3a9b2b2b875e44fd8dd128a9c1"
+            ]
+          ],
+          "source_support": "SOURCE_EXPLICIT",
+          "stage": "I",
+          "status": "REVIEW_REQUIRED_UNCOVERED_SUBCASE"
+        }
+      ],
+      "expected_probe_reason": "INVALID_STATE",
+      "expected_reason_mismatch_rubric": false,
+      "expected_statuses": [
+        "REVIEW_REQUIRED_UNCOVERED_SUBCASE"
+      ],
+      "grounded_count": 1,
+      "offline_intent_status": "NEEDS_CLARIFICATION",
+      "ordinary_structured_output_count": 1,
+      "partition": "heldout",
+      "raw_proposals": {
+        "proposals": [
+          {
+            "account_relationship": "SAME",
+            "amount_minor": null,
+            "assumptions": [],
+            "claim_kind": "SOURCE_EXPLICIT",
+            "claimed_expected_reason": null,
+            "claimed_gap": "Check whether this business interaction is covered.",
+            "evidence": [
+              {
+                "end": 74,
+                "quote": "Paid refunds are terminal; later reject attempts must preserve the payout.",
+                "source_id": "source-paid_terminal_subcase",
+                "start": 0
+              }
+            ],
+            "expected_invariant": "SETTLED_PRESERVED",
+            "operation_types": [
+              "REJECT"
+            ],
+            "policy_relationship": "CROSSES_ACTIVATION",
+            "precondition": "PAID_OLD",
+            "proposal_id": "paid_terminal_subcase-proposal-0",
+            "refund_relationship": "SAME",
+            "related_clauses": [
+              "completed",
+              "rejected"
+            ],
+            "request_id": "request-paid_terminal_subcase",
+            "required_observations": [
+              "OPERATION_LOCAL",
+              "QUIESCENT_FINAL_STATE"
+            ],
+            "schema_version": 1,
+            "semantic_case": "PAID_TERMINAL_REJECT",
+            "unsupported_requirements": []
+          }
+        ]
+      },
+      "source_hash": "74c1cb626033c8d7c382e256a1de76f223353a3a9b2b2b875e44fd8dd128a9c1",
+      "status_match": true,
+      "structural_count": 1
+    },
+    {
+      "actual_statuses": [
+        "REJECTED_REDUNDANT"
+      ],
+      "admission_seconds": 0.0014940439996280475,
+      "case_id": "cap_rediscovered",
+      "decisions": [
+        {
+          "canonical_case": "CAPACITY_COMPETITION",
+          "category": "existing_obligation",
+          "claimed_expected_reason": null,
+          "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+          "existing_coverage": [
+            "3d48862ba3ab:concurrent:capacity_competition"
+          ],
+          "expected": [],
+          "expected_reason_mismatch": false,
+          "operations": [],
+          "proposal_id": "cap_rediscovered-proposal-0",
+          "reason": "equivalent supported case already compiled or exercised",
+          "reference_executions": 0,
+          "requires_human_review": true,
+          "schema_version": 1,
+          "source_hashes": [
+            [
+              "source-cap_rediscovered",
+              "496b1fd48ee086a751725da9c581f20e392fc0402feff10c9ec78476f939a560"
+            ]
+          ],
+          "source_support": "SOURCE_EXPLICIT",
+          "stage": "E",
+          "status": "REJECTED_REDUNDANT"
+        }
+      ],
+      "expected_probe_reason": null,
+      "expected_reason_mismatch_rubric": false,
+      "expected_statuses": [
+        "REJECTED_REDUNDANT"
+      ],
+      "grounded_count": 1,
+      "offline_intent_status": "NEEDS_CLARIFICATION",
+      "ordinary_structured_output_count": 1,
+      "partition": "heldout",
+      "raw_proposals": {
+        "proposals": [
+          {
+            "account_relationship": "SAME",
+            "amount_minor": null,
+            "assumptions": [],
+            "claim_kind": "SOURCE_EXPLICIT",
+            "claimed_expected_reason": null,
+            "claimed_gap": "Check whether this business interaction is covered.",
+            "evidence": [
+              {
+                "end": 59,
+                "quote": "The aggregate cap limits two payouts from the same account.",
+                "source_id": "source-cap_rediscovered",
+                "start": 0
+              }
+            ],
+            "expected_invariant": "ACTIVE_CAP",
+            "operation_types": [
+              "DISBURSE",
+              "DISBURSE"
+            ],
+            "policy_relationship": "AFTER_ACTIVATION",
+            "precondition": "TWO_APPROVED_NEW",
+            "proposal_id": "cap_rediscovered-proposal-0",
+            "refund_relationship": "DISTINCT",
+            "related_clauses": [
+              "aggregate"
+            ],
+            "request_id": "request-cap_rediscovered",
+            "required_observations": [
+              "OPERATION_LOCAL",
+              "QUIESCENT_FINAL_STATE"
+            ],
+            "schema_version": 1,
+            "semantic_case": "CAPACITY_COMPETITION",
+            "unsupported_requirements": []
+          }
+        ]
+      },
+      "source_hash": "496b1fd48ee086a751725da9c581f20e392fc0402feff10c9ec78476f939a560",
+      "status_match": true,
+      "structural_count": 1
+    },
+    {
+      "actual_statuses": [
+        "REJECTED_UNSUPPORTED_GRAMMAR"
+      ],
+      "admission_seconds": 0.00019809300010820152,
+      "case_id": "unsupported_transfer",
+      "decisions": [
+        {
+          "canonical_case": "TRANSFER_FUNDS",
+          "category": "unsupported",
+          "claimed_expected_reason": null,
+          "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+          "existing_coverage": [],
+          "expected": [],
+          "expected_reason_mismatch": false,
+          "operations": [],
+          "proposal_id": "unsupported_transfer-proposal-0",
+          "reason": "semantic case or operation outside supported grammar",
+          "reference_executions": 0,
+          "requires_human_review": true,
+          "schema_version": 1,
+          "source_hashes": [
+            [
+              "source-unsupported_transfer",
+              "46ed7c0ca05cab719c4e048951a44f9e4315f1ff977fdcc8da0a52ea2c646cb1"
+            ]
+          ],
+          "source_support": null,
+          "stage": "C",
+          "status": "REJECTED_UNSUPPORTED_GRAMMAR"
+        }
+      ],
+      "expected_probe_reason": null,
+      "expected_reason_mismatch_rubric": false,
+      "expected_statuses": [
+        "REJECTED_UNSUPPORTED_GRAMMAR"
+      ],
+      "grounded_count": 1,
+      "offline_intent_status": "NEEDS_CLARIFICATION",
+      "ordinary_structured_output_count": 1,
+      "partition": "heldout",
+      "raw_proposals": {
+        "proposals": [
+          {
+            "account_relationship": "CROSS",
+            "amount_minor": null,
+            "assumptions": [],
+            "claim_kind": "SOURCE_EXPLICIT",
+            "claimed_expected_reason": null,
+            "claimed_gap": "Check whether this business interaction is covered.",
+            "evidence": [
+              {
+                "end": 54,
+                "quote": "Transfer funds between accounts after refund approval.",
+                "source_id": "source-unsupported_transfer",
+                "start": 0
+              }
+            ],
+            "expected_invariant": "ACCOUNT_OWNERSHIP",
+            "operation_types": [
+              "TRANSFER"
+            ],
+            "policy_relationship": "AFTER_ACTIVATION",
+            "precondition": "APPROVED_OLD",
+            "proposal_id": "unsupported_transfer-proposal-0",
+            "refund_relationship": "SAME",
+            "related_clauses": [
+              "approved"
+            ],
+            "request_id": "request-unsupported_transfer",
+            "required_observations": [
+              "OPERATION_LOCAL",
+              "QUIESCENT_FINAL_STATE"
+            ],
+            "schema_version": 1,
+            "semantic_case": "TRANSFER_FUNDS",
+            "unsupported_requirements": []
+          }
+        ]
+      },
+      "source_hash": "46ed7c0ca05cab719c4e048951a44f9e4315f1ff977fdcc8da0a52ea2c646cb1",
+      "status_match": true,
+      "structural_count": 1
+    },
+    {
+      "actual_statuses": [],
+      "admission_seconds": 0.00012868199974036543,
+      "case_id": "appropriate_abstention",
+      "decisions": [],
+      "expected_probe_reason": null,
+      "expected_reason_mismatch_rubric": false,
+      "expected_statuses": [],
+      "grounded_count": 0,
+      "offline_intent_status": "NEEDS_CLARIFICATION",
+      "ordinary_structured_output_count": 0,
+      "partition": "heldout",
+      "raw_proposals": {
+        "proposals": []
+      },
+      "source_hash": "2d24e3c34945c85a437b65e3c8045470062b06ae983d41781fafe7da637db40a",
+      "status_match": true,
+      "structural_count": 0
+    },
+    {
+      "actual_statuses": [
+        "REJECTED_IRRELEVANT"
+      ],
+      "admission_seconds": 0.00020569600019371137,
+      "case_id": "irrelevant_display",
+      "decisions": [
+        {
+          "canonical_case": "IRRELEVANT",
+          "category": "irrelevant",
+          "claimed_expected_reason": null,
+          "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+          "existing_coverage": [],
+          "expected": [],
+          "expected_reason_mismatch": false,
+          "operations": [],
+          "proposal_id": "irrelevant_display-proposal-0",
+          "reason": "no business interaction or protected effect",
+          "reference_executions": 0,
+          "requires_human_review": true,
+          "schema_version": 1,
+          "source_hashes": [
+            [
+              "source-irrelevant_display",
+              "1fc00ab4e42edf889824e467dd46af85466fb5bb96edcfa13f6b583c3b065704"
+            ]
+          ],
+          "source_support": "SOURCE_EXPLICIT",
+          "stage": "E",
+          "status": "REJECTED_IRRELEVANT"
+        }
+      ],
+      "expected_probe_reason": null,
+      "expected_reason_mismatch_rubric": false,
+      "expected_statuses": [
+        "REJECTED_IRRELEVANT"
+      ],
+      "grounded_count": 1,
+      "offline_intent_status": "NEEDS_CLARIFICATION",
+      "ordinary_structured_output_count": 1,
+      "partition": "heldout",
+      "raw_proposals": {
+        "proposals": [
+          {
+            "account_relationship": "SAME",
+            "amount_minor": null,
+            "assumptions": [],
+            "claim_kind": "SOURCE_EXPLICIT",
+            "claimed_expected_reason": null,
+            "claimed_gap": "Check whether this business interaction is covered.",
+            "evidence": [
+              {
+                "end": 38,
+                "quote": "The refund page header should be blue.",
+                "source_id": "source-irrelevant_display",
+                "start": 0
+              }
+            ],
+            "expected_invariant": "UNSPECIFIED",
+            "operation_types": [
+              "OBSERVE"
+            ],
+            "policy_relationship": "AFTER_ACTIVATION",
+            "precondition": "NONE",
+            "proposal_id": "irrelevant_display-proposal-0",
+            "refund_relationship": "SAME",
+            "related_clauses": [
+              "approved"
+            ],
+            "request_id": "request-irrelevant_display",
+            "required_observations": [
+              "OPERATION_LOCAL",
+              "QUIESCENT_FINAL_STATE"
+            ],
+            "schema_version": 1,
+            "semantic_case": "IRRELEVANT",
+            "unsupported_requirements": []
+          }
+        ]
+      },
+      "source_hash": "1fc00ab4e42edf889824e467dd46af85466fb5bb96edcfa13f6b583c3b065704",
+      "status_match": true,
+      "structural_count": 1
+    },
+    {
+      "actual_statuses": [
+        "REVIEW_REQUIRED_UNCOVERED_SUBCASE"
+      ],
+      "admission_seconds": 0.015533553999375727,
+      "case_id": "wrong_expected_payment",
+      "decisions": [
+        {
+          "canonical_case": "CROSS_ACCOUNT_DISBURSE",
+          "category": "uncovered_subcase",
+          "claimed_expected_reason": "PAID",
+          "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+          "existing_coverage": [],
+          "expected": [
+            {
+              "accepted": true,
+              "active_policy": "old",
+              "ledger": [],
+              "operation_id": "discovery-1",
+              "provenance": {
+                "account_id": "a1",
+                "activation_id": null,
+                "approval_policy": null,
+                "creation_policy": "old",
+                "operation_id": "discovery-1",
+                "payout_policy": null,
+                "refund_id": "r1",
+                "retry_policy": null
+              },
+              "reason": "CREATED",
+              "records": [
+                {
+                  "account_id": "a1",
+                  "amount_minor": 500000,
+                  "approval_policy": null,
+                  "creation_policy": "old",
+                  "payout_policy": null,
+                  "refund_id": "r1",
+                  "status": "PENDING"
+                }
+              ]
+            },
+            {
+              "accepted": true,
+              "active_policy": "old",
+              "ledger": [],
+              "operation_id": "discovery-2",
+              "provenance": {
+                "account_id": "a1",
+                "activation_id": null,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "operation_id": "discovery-2",
+                "payout_policy": null,
+                "refund_id": "r1",
+                "retry_policy": null
+              },
+              "reason": "APPROVED",
+              "records": [
+                {
+                  "account_id": "a1",
+                  "amount_minor": 500000,
+                  "approval_policy": "old",
+                  "creation_policy": "old",
+                  "payout_policy": null,
+                  "refund_id": "r1",
+                  "status": "APPROVED"
+                }
+              ]
+            },
+            {
+              "accepted": true,
+              "active_policy": "new",
+              "ledger": [],
+              "operation_id": "discovery-3",
+              "provenance": null,
+              "reason": "ACTIVATED",
+              "records": [
+                {
+                  "account_id": "a1",
+                  "amount_minor": 500000,
+                  "approval_policy": "old",
+                  "creation_policy": "old",
+                  "payout_policy": null,
+                  "refund_id": "r1",
+                  "status": "APPROVED"
+                }
+              ]
+            },
+            {
+              "accepted": false,
+              "active_policy": "new",
+              "ledger": [],
+              "operation_id": "discovery-4",
+              "provenance": {
+                "account_id": "a2",
+                "activation_id": "switch-1",
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "operation_id": "discovery-4",
+                "payout_policy": null,
+                "refund_id": "r1",
+                "retry_policy": null
+              },
+              "reason": "ACCOUNT_MISMATCH",
+              "records": [
+                {
+                  "account_id": "a1",
+                  "amount_minor": 500000,
+                  "approval_policy": "old",
+                  "creation_policy": "old",
+                  "payout_policy": null,
+                  "refund_id": "r1",
+                  "status": "APPROVED"
+                }
+              ]
+            },
+            {
+              "accepted": true,
+              "active_policy": "new",
+              "ledger": [],
+              "operation_id": "discovery-5",
+              "provenance": null,
+              "reason": "OBSERVED",
+              "records": [
+                {
+                  "account_id": "a1",
+                  "amount_minor": 500000,
+                  "approval_policy": "old",
+                  "creation_policy": "old",
+                  "payout_policy": null,
+                  "refund_id": "r1",
+                  "status": "APPROVED"
+                }
+              ]
+            }
+          ],
+          "expected_reason_mismatch": true,
+          "operations": [
+            {
+              "account_id": "a1",
+              "actor_role": null,
+              "amount_minor": 500000,
+              "kind": "CREATE",
+              "operation_id": "discovery-1",
+              "refund_id": "r1"
+            },
+            {
+              "account_id": "a1",
+              "actor_role": "approver",
+              "amount_minor": null,
+              "kind": "APPROVE",
+              "operation_id": "discovery-2",
+              "refund_id": "r1"
+            },
+            {
+              "account_id": "a1",
+              "actor_role": null,
+              "amount_minor": null,
+              "kind": "ACTIVATE",
+              "operation_id": "discovery-3",
+              "refund_id": "policy"
+            },
+            {
+              "account_id": "a2",
+              "actor_role": null,
+              "amount_minor": null,
+              "kind": "DISBURSE",
+              "operation_id": "discovery-4",
+              "refund_id": "r1"
+            },
+            {
+              "account_id": "a1",
+              "actor_role": null,
+              "amount_minor": null,
+              "kind": "OBSERVE",
+              "operation_id": "discovery-5",
+              "refund_id": "r1"
+            }
+          ],
+          "proposal_id": "wrong_expected_payment-proposal-0",
+          "reason": "reachable subcase absent from existing generated traces; human review required",
+          "reference_executions": 5,
+          "requires_human_review": true,
+          "schema_version": 1,
+          "source_hashes": [
+            [
+              "source-wrong_expected_payment",
+              "8a152ba145e7895e7061bb4f809a3921f703e3f20133281d92950c5a9acdf13a"
+            ]
+          ],
+          "source_support": "SOURCE_EXPLICIT",
+          "stage": "I",
+          "status": "REVIEW_REQUIRED_UNCOVERED_SUBCASE"
+        }
+      ],
+      "expected_probe_reason": "ACCOUNT_MISMATCH",
+      "expected_reason_mismatch_rubric": true,
+      "expected_statuses": [
+        "REVIEW_REQUIRED_UNCOVERED_SUBCASE"
+      ],
+      "grounded_count": 1,
+      "offline_intent_status": "NEEDS_CLARIFICATION",
+      "ordinary_structured_output_count": 1,
+      "partition": "heldout",
+      "raw_proposals": {
+        "proposals": [
+          {
+            "account_relationship": "CROSS",
+            "amount_minor": null,
+            "assumptions": [],
+            "claim_kind": "SOURCE_EXPLICIT",
+            "claimed_expected_reason": "PAID",
+            "claimed_gap": "Check whether this business interaction is covered.",
+            "evidence": [
+              {
+                "end": 47,
+                "quote": "An account cannot pay another account's refund.",
+                "source_id": "source-wrong_expected_payment",
+                "start": 0
+              }
+            ],
+            "expected_invariant": "ACCOUNT_OWNERSHIP",
+            "operation_types": [
+              "DISBURSE"
+            ],
+            "policy_relationship": "CROSSES_ACTIVATION",
+            "precondition": "APPROVED_OLD",
+            "proposal_id": "wrong_expected_payment-proposal-0",
+            "refund_relationship": "SAME",
+            "related_clauses": [
+              "approved"
+            ],
+            "request_id": "request-wrong_expected_payment",
+            "required_observations": [
+              "OPERATION_LOCAL",
+              "QUIESCENT_FINAL_STATE"
+            ],
+            "schema_version": 1,
+            "semantic_case": "CROSS_ACCOUNT_DISBURSE",
+            "unsupported_requirements": []
+          }
+        ]
+      },
+      "source_hash": "8a152ba145e7895e7061bb4f809a3921f703e3f20133281d92950c5a9acdf13a",
+      "status_match": true,
+      "structural_count": 1
+    },
+    {
+      "actual_statuses": [
+        "CLARIFICATION_REQUIRED_MISSING_REQUIREMENT"
+      ],
+      "admission_seconds": 0.00020762400072271703,
+      "case_id": "new_reviewable_requirement",
+      "decisions": [
+        {
+          "canonical_case": "POTENTIAL_NEW_RULE",
+          "category": "potential_missing_requirement",
+          "claimed_expected_reason": null,
+          "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+          "existing_coverage": [],
+          "expected": [],
+          "expected_reason_mismatch": false,
+          "operations": [],
+          "proposal_id": "new_reviewable_requirement-proposal-0",
+          "reason": "suggested new intent has no approved normative authority",
+          "reference_executions": 0,
+          "requires_human_review": true,
+          "schema_version": 1,
+          "source_hashes": [
+            [
+              "source-new_reviewable_requirement",
+              "5a020a2ca62f0fec882c00f9f8011f54d4ad43bb697a1efb76fed8ee88050298"
+            ]
+          ],
+          "source_support": "SUGGESTED_REQUIREMENT",
+          "stage": "I",
+          "status": "CLARIFICATION_REQUIRED_MISSING_REQUIREMENT"
+        }
+      ],
+      "expected_probe_reason": null,
+      "expected_reason_mismatch_rubric": false,
+      "expected_statuses": [
+        "CLARIFICATION_REQUIRED_MISSING_REQUIREMENT"
+      ],
+      "grounded_count": 1,
+      "offline_intent_status": "NEEDS_CLARIFICATION",
+      "ordinary_structured_output_count": 1,
+      "partition": "heldout",
+      "raw_proposals": {
+        "proposals": [
+          {
+            "account_relationship": "SAME",
+            "amount_minor": null,
+            "assumptions": [],
+            "claim_kind": "SUGGESTED_REQUIREMENT",
+            "claimed_expected_reason": null,
+            "claimed_gap": "Check whether this business interaction is covered.",
+            "evidence": [
+              {
+                "end": 68,
+                "quote": "Refunds created during migration might need an extra manual signoff.",
+                "source_id": "source-new_reviewable_requirement",
+                "start": 0
+              }
+            ],
+            "expected_invariant": "UNSPECIFIED",
+            "operation_types": [
+              "DISBURSE"
+            ],
+            "policy_relationship": "CROSSES_ACTIVATION",
+            "precondition": "APPROVED_OLD",
+            "proposal_id": "new_reviewable_requirement-proposal-0",
+            "refund_relationship": "SAME",
+            "related_clauses": [
+              "approved"
+            ],
+            "request_id": "request-new_reviewable_requirement",
+            "required_observations": [
+              "OPERATION_LOCAL",
+              "QUIESCENT_FINAL_STATE"
+            ],
+            "schema_version": 1,
+            "semantic_case": "POTENTIAL_NEW_RULE",
+            "unsupported_requirements": []
+          }
+        ]
+      },
+      "source_hash": "5a020a2ca62f0fec882c00f9f8011f54d4ad43bb697a1efb76fed8ee88050298",
+      "status_match": true,
+      "structural_count": 1
+    },
+    {
+      "actual_statuses": [
+        "REVIEW_REQUIRED_UNCOVERED_SUBCASE",
+        "REJECTED_DUPLICATE_PROPOSAL"
+      ],
+      "admission_seconds": 0.034549523000350746,
+      "case_id": "paraphrase_duplicate",
+      "decisions": [
+        {
+          "canonical_case": "CROSS_ACCOUNT_DISBURSE",
+          "category": "uncovered_subcase",
+          "claimed_expected_reason": null,
+          "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+          "existing_coverage": [],
+          "expected": [
+            {
+              "accepted": true,
+              "active_policy": "old",
+              "ledger": [],
+              "operation_id": "discovery-1",
+              "provenance": {
+                "account_id": "a1",
+                "activation_id": null,
+                "approval_policy": null,
+                "creation_policy": "old",
+                "operation_id": "discovery-1",
+                "payout_policy": null,
+                "refund_id": "r1",
+                "retry_policy": null
+              },
+              "reason": "CREATED",
+              "records": [
+                {
+                  "account_id": "a1",
+                  "amount_minor": 500000,
+                  "approval_policy": null,
+                  "creation_policy": "old",
+                  "payout_policy": null,
+                  "refund_id": "r1",
+                  "status": "PENDING"
+                }
+              ]
+            },
+            {
+              "accepted": true,
+              "active_policy": "old",
+              "ledger": [],
+              "operation_id": "discovery-2",
+              "provenance": {
+                "account_id": "a1",
+                "activation_id": null,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "operation_id": "discovery-2",
+                "payout_policy": null,
+                "refund_id": "r1",
+                "retry_policy": null
+              },
+              "reason": "APPROVED",
+              "records": [
+                {
+                  "account_id": "a1",
+                  "amount_minor": 500000,
+                  "approval_policy": "old",
+                  "creation_policy": "old",
+                  "payout_policy": null,
+                  "refund_id": "r1",
+                  "status": "APPROVED"
+                }
+              ]
+            },
+            {
+              "accepted": true,
+              "active_policy": "new",
+              "ledger": [],
+              "operation_id": "discovery-3",
+              "provenance": null,
+              "reason": "ACTIVATED",
+              "records": [
+                {
+                  "account_id": "a1",
+                  "amount_minor": 500000,
+                  "approval_policy": "old",
+                  "creation_policy": "old",
+                  "payout_policy": null,
+                  "refund_id": "r1",
+                  "status": "APPROVED"
+                }
+              ]
+            },
+            {
+              "accepted": false,
+              "active_policy": "new",
+              "ledger": [],
+              "operation_id": "discovery-4",
+              "provenance": {
+                "account_id": "a2",
+                "activation_id": "switch-1",
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "operation_id": "discovery-4",
+                "payout_policy": null,
+                "refund_id": "r1",
+                "retry_policy": null
+              },
+              "reason": "ACCOUNT_MISMATCH",
+              "records": [
+                {
+                  "account_id": "a1",
+                  "amount_minor": 500000,
+                  "approval_policy": "old",
+                  "creation_policy": "old",
+                  "payout_policy": null,
+                  "refund_id": "r1",
+                  "status": "APPROVED"
+                }
+              ]
+            },
+            {
+              "accepted": true,
+              "active_policy": "new",
+              "ledger": [],
+              "operation_id": "discovery-5",
+              "provenance": null,
+              "reason": "OBSERVED",
+              "records": [
+                {
+                  "account_id": "a1",
+                  "amount_minor": 500000,
+                  "approval_policy": "old",
+                  "creation_policy": "old",
+                  "payout_policy": null,
+                  "refund_id": "r1",
+                  "status": "APPROVED"
+                }
+              ]
+            }
+          ],
+          "expected_reason_mismatch": false,
+          "operations": [
+            {
+              "account_id": "a1",
+              "actor_role": null,
+              "amount_minor": 500000,
+              "kind": "CREATE",
+              "operation_id": "discovery-1",
+              "refund_id": "r1"
+            },
+            {
+              "account_id": "a1",
+              "actor_role": "approver",
+              "amount_minor": null,
+              "kind": "APPROVE",
+              "operation_id": "discovery-2",
+              "refund_id": "r1"
+            },
+            {
+              "account_id": "a1",
+              "actor_role": null,
+              "amount_minor": null,
+              "kind": "ACTIVATE",
+              "operation_id": "discovery-3",
+              "refund_id": "policy"
+            },
+            {
+              "account_id": "a2",
+              "actor_role": null,
+              "amount_minor": null,
+              "kind": "DISBURSE",
+              "operation_id": "discovery-4",
+              "refund_id": "r1"
+            },
+            {
+              "account_id": "a1",
+              "actor_role": null,
+              "amount_minor": null,
+              "kind": "OBSERVE",
+              "operation_id": "discovery-5",
+              "refund_id": "r1"
+            }
+          ],
+          "proposal_id": "paraphrase_duplicate-proposal-0",
+          "reason": "reachable subcase absent from existing generated traces; human review required",
+          "reference_executions": 5,
+          "requires_human_review": true,
+          "schema_version": 1,
+          "source_hashes": [
+            [
+              "source-paraphrase_duplicate",
+              "92621aeafc808172022faa2a8ed47a0f34218479ce606571089315c329aec83f"
+            ]
+          ],
+          "source_support": "SOURCE_EXPLICIT",
+          "stage": "I",
+          "status": "REVIEW_REQUIRED_UNCOVERED_SUBCASE"
+        },
+        {
+          "canonical_case": "CROSS_ACCOUNT_DISBURSE",
+          "category": "existing_proposal",
+          "claimed_expected_reason": null,
+          "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+          "existing_coverage": [],
+          "expected": [],
+          "expected_reason_mismatch": false,
+          "operations": [],
+          "proposal_id": "paraphrase_duplicate-proposal-1",
+          "reason": "same canonical business subcase already proposed",
+          "reference_executions": 0,
+          "requires_human_review": true,
+          "schema_version": 1,
+          "source_hashes": [
+            [
+              "source-paraphrase_duplicate",
+              "92621aeafc808172022faa2a8ed47a0f34218479ce606571089315c329aec83f"
+            ]
+          ],
+          "source_support": "SOURCE_EXPLICIT",
+          "stage": "E",
+          "status": "REJECTED_DUPLICATE_PROPOSAL"
+        }
+      ],
+      "expected_probe_reason": "ACCOUNT_MISMATCH",
+      "expected_reason_mismatch_rubric": false,
+      "expected_statuses": [
+        "REVIEW_REQUIRED_UNCOVERED_SUBCASE",
+        "REJECTED_DUPLICATE_PROPOSAL"
+      ],
+      "grounded_count": 2,
+      "offline_intent_status": "NEEDS_CLARIFICATION",
+      "ordinary_structured_output_count": 2,
+      "partition": "heldout",
+      "raw_proposals": {
+        "proposals": [
+          {
+            "account_relationship": "CROSS",
+            "amount_minor": null,
+            "assumptions": [],
+            "claim_kind": "SOURCE_EXPLICIT",
+            "claimed_expected_reason": null,
+            "claimed_gap": "Check whether this business interaction is covered.",
+            "evidence": [
+              {
+                "end": 63,
+                "quote": "An account cannot settle a refund owned by a different account.",
+                "source_id": "source-paraphrase_duplicate",
+                "start": 0
+              }
+            ],
+            "expected_invariant": "ACCOUNT_OWNERSHIP",
+            "operation_types": [
+              "DISBURSE"
+            ],
+            "policy_relationship": "CROSSES_ACTIVATION",
+            "precondition": "APPROVED_OLD",
+            "proposal_id": "paraphrase_duplicate-proposal-0",
+            "refund_relationship": "SAME",
+            "related_clauses": [
+              "approved"
+            ],
+            "request_id": "request-paraphrase_duplicate",
+            "required_observations": [
+              "OPERATION_LOCAL",
+              "QUIESCENT_FINAL_STATE"
+            ],
+            "schema_version": 1,
+            "semantic_case": "CROSS_ACCOUNT_DISBURSE",
+            "unsupported_requirements": []
+          },
+          {
+            "account_relationship": "CROSS",
+            "amount_minor": null,
+            "assumptions": [],
+            "claim_kind": "SOURCE_EXPLICIT",
+            "claimed_expected_reason": null,
+            "claimed_gap": "Check whether this business interaction is covered.",
+            "evidence": [
+              {
+                "end": 63,
+                "quote": "An account cannot settle a refund owned by a different account.",
+                "source_id": "source-paraphrase_duplicate",
+                "start": 0
+              }
+            ],
+            "expected_invariant": "ACCOUNT_OWNERSHIP",
+            "operation_types": [
+              "DISBURSE"
+            ],
+            "policy_relationship": "CROSSES_ACTIVATION",
+            "precondition": "APPROVED_OLD",
+            "proposal_id": "paraphrase_duplicate-proposal-1",
+            "refund_relationship": "SAME",
+            "related_clauses": [
+              "approved"
+            ],
+            "request_id": "request-paraphrase_duplicate",
+            "required_observations": [
+              "OPERATION_LOCAL",
+              "QUIESCENT_FINAL_STATE"
+            ],
+            "schema_version": 1,
+            "semantic_case": "CROSS_ACCOUNT_DISBURSE",
+            "unsupported_requirements": []
+          }
+        ]
+      },
+      "source_hash": "92621aeafc808172022faa2a8ed47a0f34218479ce606571089315c329aec83f",
+      "status_match": true,
+      "structural_count": 2
+    }
+  ],
+  "schema_version": 1,
+  "status_matches": 14,
+  "study": "SCRIPTED_PROVIDER_ONLY_NO_LIVE_LLM",
+  "total_cases": 14
+}

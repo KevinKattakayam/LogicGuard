@@ -1,0 +1,12 @@
+{
+  "schema_version":1,
+  "status":"PRE_CANDIDATE_OUTCOME_ADDITION",
+  "parent_protocol_sha256":"f80ba64f8c2021952bb299fe52ca7e059cbfd2c3f48fa831efc3e1ec0d54eaec",
+  "reason":"Add explicitly expected observation-conflict and unexercised-change controls before any V2-C candidate fault execution. The original protocol remains immutable.",
+  "additional_case_matrix":[
+    {"id":"refund_observation","domain":"refund","witness":"PRIOR_APPROVAL_INTERACTION","old_target":"correct","new_target":"correct","new_reference":"correct","new_observation_fault":"DROP_FINAL_LEDGER","expected_findings":["OBSERVATION_CONFLICT"]},
+    {"id":"inventory_observation","domain":"inventory","witness":"PARTIAL_RETRY_CANCEL_INTERACTION","old_target":"correct","new_target":"correct","new_reference":"correct","new_observation_fault":"DROP_FINAL_STOCK","expected_findings":["OBSERVATION_CONFLICT"]},
+    {"id":"refund_coverage_gap","domain":"refund","witness":"PRESERVED_APPROVAL","old_target":"correct","new_target":"correct","new_reference":"correct","require_change_coverage":true,"expected_findings":["CHANGE_COVERAGE_GAP"]},
+    {"id":"inventory_coverage_gap","domain":"inventory","witness":"PRESERVED_FULL","old_target":"correct","new_target":"correct","new_reference":"correct","require_change_coverage":true,"expected_findings":["CHANGE_COVERAGE_GAP"]}
+  ]
+}

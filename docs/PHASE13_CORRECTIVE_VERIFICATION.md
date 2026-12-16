@@ -1,0 +1,23 @@
+# Phase 13: evidence-backed corrective-hypothesis validation
+
+## Supported research question
+
+Can approved-contract witnesses and nearby transition obligations distinguish a correction that only passes its original counterexample from a correction that preserves the tested business semantics? The experiment validates **predeclared, reviewable local target variants**. It does not synthesize patches, execute model-generated code, prove a root cause, or grant release authority.
+
+Automated program repair and generate-and-validate testing are established, as illustrated by [GenProg](https://web.eecs.umich.edu/~weimerw/p/weimer-tse2012-genprog.pdf) and [SemFix](https://dblp1.uni-trier.de/rec/conf/icse/NguyenQRC13.html). Counterexample-guided synthesis and specification-guided repair are also established approaches. Independent validation matters because patches can overfit their construction tests, as studied in [Smith et al., *Is the Cure Worse Than the Disease?*](https://squareslab.github.io/papers-repo/pdfs/smith15fse.pdf). LogicGuard's bounded experiment combines an approved evolving business contract, a replayed transition witness, explicit nearby policy/ledger cases, independent reference effects, and an inspection-only recommendation. The combination's wider effectiveness and novelty remain research questions.
+
+## Boundaries and typed records
+
+`CorrectionHypothesis` binds contract hash, original fault and candidate identities, target-source digest, obligation and witness IDs, affected operation, old/new policy relationship, actual and expected reason, correction category, assumptions, potentially affected obligations and required evidence. Candidate identity hashes the contract, measured local target source and a trusted harness-selected mode. That hash is reproducible local identity, not attestation of an external runtime. A hypothesis is not a diagnosis of source-code cause.
+
+`validate_candidate` uses the unchanged Phase 12 strict adapter and independent reference model. Each trace begins with a verified empty fixture, compares every operation response and quiescent state, and records its obligation, mismatch and ledger effects. The original witness is executed and repeated twice from fresh resets for every candidate/method pair. A required transport, mapping or observation failure yields `UNRESOLVED`. Any discrepancy yields `REJECTED`. `BOUNDED_PASS` requires the original witness and both repeats to match, all selected traces to match, and no unresolved evidence. It means only that the candidate passed that **declared finite suite**.
+
+The fixed suite draws five existing directed plans. The broad suite adds four reachable contract-derived nearby cases to the original 13 plans: pending amount `new_limit+2`, aggregate crossing `new_cap+2`, paid retry on another refund, and approved refund paid through `RETRY` after activation. The contract-directed ordering places the original and relevant nearby cases before executable interaction plans and unaffected directed plans. It uses the known violated obligation, not the hidden variant mode. All selection methods receive the same ceiling and target. Initial and replay operations are counted separately.
+
+`CorrectionRecommendation` is built from retained evidence and rejects a stored positive label if its supporting original replay, tested trace statuses or unresolved list contradicts it. It records original approved and observed effects, candidate identity, corrective hypothesis, checked traces/obligations, discrepancies, residual uncertainty and mandatory human review. It is unsigned and inspection-only. Neither `BASE_TRANSITION_V1` nor `ENHANCED_INTERACTION_V2` consumes it.
+
+## Candidate provenance and safety
+
+The independently implemented Phase 12 in-memory target gained a finite set of constructor-only synthetic modes: amount-specific pending guard, universal post-activation approval denial, cap-crossing-specific guard, universal post-activation payment denial, refund-ID-specific retry guard, and universal RETRY denial. The original fault modes and correct mode remain. No REST route selects a variant. `correct` is a separately implemented conforming replacement, not an automatically generated patch. `duplicate_retry` reused as a stale-approval correction demonstrates an introduced unrelated regression. All modes are authored, not discovered automatically.
+
+The experiment uses synthetic data, bounded ASGI in-process calls and no external services or credentials. The candidate target and adapter remain trusted local components; an implementation that lies consistently about every observation can evade this validation. A finite passing suite cannot establish semantic equivalence, complete security or production readiness.

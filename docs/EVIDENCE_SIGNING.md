@@ -1,0 +1,9 @@
+# Signed release evidence
+
+A completed approved run may carry an Ed25519 attestation envelope. Version 1 signs the domain-separated canonical JSON payload (`logicguard.release-attestation.v1` prefix). The payload binds the existing validated bundle, authenticated approval digest, policy and contract hashes, candidate manifest digest, reference and adapter identity, fixture, scope, budget, verdict, execution ID, issuer and key ID. The private key never enters a browser response or candidate worker environment.
+
+`GET /api/runs/{id}/attestation` downloads a stored signed envelope when a key was configured at execution. `POST /api/evidence/verify` checks a configured trusted public key, signature, schema, content digest and all supported bundle semantics. It is inspection-only and always reports `trusted_release_eligible: false` through the web API. The local `scripts.ci_assurance --require-trusted` command can determine eligibility only when the expected contract and candidate manifest match, the latest revision has authenticated approval audit binding, and the stored PASS evidence is complete. An unsigned or untrusted envelope cannot pass that policy.
+
+The signature authenticates origin relative to the trusted key and protects signed bytes. It does not prove that the server ran correctly, that the key owner is a particular person, or that the local host was uncompromised. Old v1/v2 unsigned bundles remain inspectable and do not gain authenticated origin from their self-computed hashes.
+
+For a retained-envelope check without starting the web server or rerunning a candidate, use the [offline verification procedure](DEVELOPER_ADOPTION.md#offline-retained-evidence-verification). Supply the trusted public key and expected contract, candidate manifest and scope through an independent release record. A browser-imported or unsigned review summary remains inspection-only.

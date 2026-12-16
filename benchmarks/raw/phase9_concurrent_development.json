@@ -1,0 +1,2120 @@
+{
+  "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+  "environment": {
+    "platform": "Linux-6.8.0-64-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "limitations": "one author-created fault, one numerical contract; not independent or held-out evaluation",
+  "phase": "9-development",
+  "planning_seconds": 0.0008158780001394916,
+  "rows": [
+    {
+      "candidate": "correct",
+      "candidate_execution_seconds": 0.1708901909969427,
+      "candidate_operations": 42,
+      "checker_states": 9,
+      "checking_seconds": 0.00234831699890492,
+      "complete_orders": 3,
+      "conforming": 3,
+      "detected": 0,
+      "histories": 3,
+      "method": "sequential_control",
+      "replay_seconds": 0.0,
+      "selected_schedules": [
+        "serial",
+        "serial",
+        "serial"
+      ],
+      "statuses": [
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND"
+      ],
+      "unresolved": 0
+    },
+    {
+      "candidate": "correct",
+      "candidate_execution_seconds": 0.572597708000103,
+      "candidate_operations": 126,
+      "checker_states": 28,
+      "checking_seconds": 0.009919767997416784,
+      "complete_orders": 9,
+      "conforming": 9,
+      "detected": 0,
+      "histories": 9,
+      "method": "seeded_random",
+      "replay_seconds": 0.0,
+      "selected_schedules": [
+        "serial-reverse",
+        "serial-reverse",
+        "serial",
+        "serial",
+        "overlap",
+        "serial",
+        "serial",
+        "serial",
+        "serial"
+      ],
+      "statuses": [
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND"
+      ],
+      "unresolved": 0
+    },
+    {
+      "candidate": "correct",
+      "candidate_execution_seconds": 0.5109311279975373,
+      "candidate_operations": 126,
+      "checker_states": 30,
+      "checking_seconds": 0.00832600599824218,
+      "complete_orders": 9,
+      "conforming": 9,
+      "detected": 0,
+      "histories": 9,
+      "method": "bounded_exhaustive",
+      "replay_seconds": 0.0,
+      "selected_schedules": [
+        "serial",
+        "serial-reverse",
+        "overlap",
+        "serial",
+        "serial-reverse",
+        "overlap",
+        "serial",
+        "serial-reverse",
+        "overlap"
+      ],
+      "statuses": [
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND"
+      ],
+      "unresolved": 0
+    },
+    {
+      "candidate": "correct",
+      "candidate_execution_seconds": 0.188215191998097,
+      "candidate_operations": 42,
+      "checker_states": 12,
+      "checking_seconds": 0.0027379930015740683,
+      "complete_orders": 3,
+      "conforming": 3,
+      "detected": 0,
+      "histories": 3,
+      "method": "contract_directed",
+      "replay_seconds": 0.0,
+      "selected_schedules": [
+        "overlap",
+        "overlap",
+        "overlap"
+      ],
+      "statuses": [
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND"
+      ],
+      "unresolved": 0
+    },
+    {
+      "candidate": "split_check_write_fault",
+      "candidate_execution_seconds": 0.15946124699985376,
+      "candidate_operations": 42,
+      "checker_states": 9,
+      "checking_seconds": 0.002367230999880121,
+      "complete_orders": 3,
+      "conforming": 3,
+      "detected": 0,
+      "histories": 3,
+      "method": "sequential_control",
+      "replay_seconds": 0.0,
+      "selected_schedules": [
+        "serial",
+        "serial",
+        "serial"
+      ],
+      "statuses": [
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND"
+      ],
+      "unresolved": 0
+    },
+    {
+      "candidate": "split_check_write_fault",
+      "candidate_execution_seconds": 0.5013913919992774,
+      "candidate_operations": 126,
+      "checker_states": 28,
+      "checking_seconds": 0.007774223000524216,
+      "complete_orders": 8,
+      "conforming": 8,
+      "detected": 1,
+      "histories": 9,
+      "method": "seeded_random",
+      "replay_record": {
+        "controlled_sync_reproduced": true,
+        "original_history_id": "seeded_random-split_check_write_fault-4",
+        "reason": "fresh-fixture application barrier and business effects reproduced",
+        "replay_history_id": "seeded_random-split_check_write_fault-4-replay",
+        "result_reproduced": true
+      },
+      "replay_reproduced": true,
+      "replay_seconds": 0.05982013200082292,
+      "selected_schedules": [
+        "serial-reverse",
+        "serial-reverse",
+        "serial",
+        "serial",
+        "overlap",
+        "serial",
+        "serial",
+        "serial",
+        "serial"
+      ],
+      "statuses": [
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "NO_VALID_EXPLANATION_WITHIN_COMPLETE_DECLARED_SEARCH",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND"
+      ],
+      "unresolved": 0
+    },
+    {
+      "candidate": "split_check_write_fault",
+      "candidate_execution_seconds": 0.5049215759991057,
+      "candidate_operations": 126,
+      "checker_states": 30,
+      "checking_seconds": 0.007653778999156202,
+      "complete_orders": 6,
+      "conforming": 6,
+      "detected": 3,
+      "histories": 9,
+      "method": "bounded_exhaustive",
+      "replay_record": {
+        "controlled_sync_reproduced": true,
+        "original_history_id": "bounded_exhaustive-split_check_write_fault-2",
+        "reason": "fresh-fixture application barrier and business effects reproduced",
+        "replay_history_id": "bounded_exhaustive-split_check_write_fault-2-replay",
+        "result_reproduced": true
+      },
+      "replay_reproduced": true,
+      "replay_seconds": 0.06103887799872609,
+      "selected_schedules": [
+        "serial",
+        "serial-reverse",
+        "overlap",
+        "serial",
+        "serial-reverse",
+        "overlap",
+        "serial",
+        "serial-reverse",
+        "overlap"
+      ],
+      "statuses": [
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "NO_VALID_EXPLANATION_WITHIN_COMPLETE_DECLARED_SEARCH",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "NO_VALID_EXPLANATION_WITHIN_COMPLETE_DECLARED_SEARCH",
+        "VALID_EXPLANATION_FOUND",
+        "VALID_EXPLANATION_FOUND",
+        "NO_VALID_EXPLANATION_WITHIN_COMPLETE_DECLARED_SEARCH"
+      ],
+      "unresolved": 0
+    },
+    {
+      "candidate": "split_check_write_fault",
+      "candidate_execution_seconds": 0.17839752700092504,
+      "candidate_operations": 42,
+      "checker_states": 12,
+      "checking_seconds": 0.003193900000042049,
+      "complete_orders": 0,
+      "conforming": 0,
+      "detected": 3,
+      "histories": 3,
+      "method": "contract_directed",
+      "replay_record": {
+        "controlled_sync_reproduced": true,
+        "original_history_id": "contract_directed-split_check_write_fault-0",
+        "reason": "fresh-fixture application barrier and business effects reproduced",
+        "replay_history_id": "contract_directed-split_check_write_fault-0-replay",
+        "result_reproduced": true
+      },
+      "replay_reproduced": true,
+      "replay_seconds": 0.05651017800119007,
+      "selected_schedules": [
+        "overlap",
+        "overlap",
+        "overlap"
+      ],
+      "statuses": [
+        "NO_VALID_EXPLANATION_WITHIN_COMPLETE_DECLARED_SEARCH",
+        "NO_VALID_EXPLANATION_WITHIN_COMPLETE_DECLARED_SEARCH",
+        "NO_VALID_EXPLANATION_WITHIN_COMPLETE_DECLARED_SEARCH"
+      ],
+      "unresolved": 0
+    }
+  ],
+  "sample_histories": {
+    "correct": {
+      "checker": {
+        "complete_orders_considered": 1,
+        "explanation": [
+          "pay-c1",
+          "pay-c0"
+        ],
+        "reason": "observed operations and final effects match one permitted order",
+        "states_explored": 4,
+        "status": "VALID_EXPLANATION_FOUND"
+      },
+      "history": {
+        "activation": {
+          "activation_id": "switch-1",
+          "from_version": "old",
+          "operation_id": "activate",
+          "to_version": "new"
+        },
+        "candidate_identity": "refund-service-v1",
+        "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+        "final_observation": {
+          "accepted": true,
+          "active_policy": "new",
+          "ledger": [
+            [
+              "compete-1",
+              "account-a",
+              1
+            ],
+            [
+              "historical-0",
+              "account-a",
+              1000000
+            ],
+            [
+              "historical-1",
+              "account-a",
+              500000
+            ]
+          ],
+          "operation_id": "final-observe",
+          "provenance": null,
+          "reason": "OBSERVED",
+          "records": [
+            {
+              "account_id": "account-a",
+              "amount_minor": 500000,
+              "approval_policy": "new",
+              "creation_policy": "new",
+              "payout_policy": null,
+              "refund_id": "compete-0",
+              "status": "APPROVED"
+            },
+            {
+              "account_id": "account-a",
+              "amount_minor": 1,
+              "approval_policy": "new",
+              "creation_policy": "new",
+              "payout_policy": "new",
+              "refund_id": "compete-1",
+              "status": "PAID"
+            },
+            {
+              "account_id": "account-a",
+              "amount_minor": 1000000,
+              "approval_policy": "old",
+              "creation_policy": "old",
+              "payout_policy": "old",
+              "refund_id": "historical-0",
+              "status": "PAID"
+            },
+            {
+              "account_id": "account-a",
+              "amount_minor": 500000,
+              "approval_policy": "old",
+              "creation_policy": "old",
+              "payout_policy": "old",
+              "refund_id": "historical-1",
+              "status": "PAID"
+            }
+          ]
+        },
+        "final_operation": {
+          "account_id": "account-a",
+          "actor_role": null,
+          "amount_minor": null,
+          "kind": "OBSERVE",
+          "operation_id": "final-observe",
+          "refund_id": "compete-0"
+        },
+        "fixture_id": "empty-v1",
+        "history_id": "seeded_random-correct-4",
+        "operations": [
+          {
+            "client": {
+              "client_id": "client-0"
+            },
+            "completion": {
+              "error": null,
+              "event_index": 6,
+              "observation": {
+                "accepted": false,
+                "active_policy": "new",
+                "ledger": [
+                  [
+                    "compete-1",
+                    "account-a",
+                    1
+                  ],
+                  [
+                    "historical-0",
+                    "account-a",
+                    1000000
+                  ],
+                  [
+                    "historical-1",
+                    "account-a",
+                    500000
+                  ]
+                ],
+                "operation_id": "pay-c0",
+                "provenance": {
+                  "account_id": "account-a",
+                  "activation_id": "switch-1",
+                  "approval_policy": "new",
+                  "creation_policy": "new",
+                  "operation_id": "pay-c0",
+                  "payout_policy": null,
+                  "refund_id": "compete-0",
+                  "retry_policy": null
+                },
+                "reason": "AGGREGATE_CAP",
+                "records": [
+                  {
+                    "account_id": "account-a",
+                    "amount_minor": 500000,
+                    "approval_policy": "new",
+                    "creation_policy": "new",
+                    "payout_policy": null,
+                    "refund_id": "compete-0",
+                    "status": "APPROVED"
+                  },
+                  {
+                    "account_id": "account-a",
+                    "amount_minor": 1,
+                    "approval_policy": "new",
+                    "creation_policy": "new",
+                    "payout_policy": "new",
+                    "refund_id": "compete-1",
+                    "status": "PAID"
+                  },
+                  {
+                    "account_id": "account-a",
+                    "amount_minor": 1000000,
+                    "approval_policy": "old",
+                    "creation_policy": "old",
+                    "payout_policy": "old",
+                    "refund_id": "historical-0",
+                    "status": "PAID"
+                  },
+                  {
+                    "account_id": "account-a",
+                    "amount_minor": 500000,
+                    "approval_policy": "old",
+                    "creation_policy": "old",
+                    "payout_policy": "old",
+                    "refund_id": "historical-1",
+                    "status": "PAID"
+                  }
+                ]
+              },
+              "operation_id": "pay-c0",
+              "status": "RETURNED"
+            },
+            "invocation": {
+              "client_id": "client-0",
+              "event_index": 1,
+              "operation_id": "pay-c0"
+            },
+            "operation": {
+              "account_id": "account-a",
+              "actor_role": null,
+              "amount_minor": null,
+              "kind": "DISBURSE",
+              "operation_id": "pay-c0",
+              "refund_id": "compete-0"
+            }
+          },
+          {
+            "client": {
+              "client_id": "client-1"
+            },
+            "completion": {
+              "error": null,
+              "event_index": 5,
+              "observation": {
+                "accepted": true,
+                "active_policy": "new",
+                "ledger": [
+                  [
+                    "compete-1",
+                    "account-a",
+                    1
+                  ],
+                  [
+                    "historical-0",
+                    "account-a",
+                    1000000
+                  ],
+                  [
+                    "historical-1",
+                    "account-a",
+                    500000
+                  ]
+                ],
+                "operation_id": "pay-c1",
+                "provenance": {
+                  "account_id": "account-a",
+                  "activation_id": "switch-1",
+                  "approval_policy": "new",
+                  "creation_policy": "new",
+                  "operation_id": "pay-c1",
+                  "payout_policy": "new",
+                  "refund_id": "compete-1",
+                  "retry_policy": null
+                },
+                "reason": "PAID",
+                "records": [
+                  {
+                    "account_id": "account-a",
+                    "amount_minor": 500000,
+                    "approval_policy": "new",
+                    "creation_policy": "new",
+                    "payout_policy": null,
+                    "refund_id": "compete-0",
+                    "status": "APPROVED"
+                  },
+                  {
+                    "account_id": "account-a",
+                    "amount_minor": 1,
+                    "approval_policy": "new",
+                    "creation_policy": "new",
+                    "payout_policy": "new",
+                    "refund_id": "compete-1",
+                    "status": "PAID"
+                  },
+                  {
+                    "account_id": "account-a",
+                    "amount_minor": 1000000,
+                    "approval_policy": "old",
+                    "creation_policy": "old",
+                    "payout_policy": "old",
+                    "refund_id": "historical-0",
+                    "status": "PAID"
+                  },
+                  {
+                    "account_id": "account-a",
+                    "amount_minor": 500000,
+                    "approval_policy": "old",
+                    "creation_policy": "old",
+                    "payout_policy": "old",
+                    "refund_id": "historical-1",
+                    "status": "PAID"
+                  }
+                ]
+              },
+              "operation_id": "pay-c1",
+              "status": "RETURNED"
+            },
+            "invocation": {
+              "client_id": "client-1",
+              "event_index": 3,
+              "operation_id": "pay-c1"
+            },
+            "operation": {
+              "account_id": "account-a",
+              "actor_role": null,
+              "amount_minor": null,
+              "kind": "DISBURSE",
+              "operation_id": "pay-c1",
+              "refund_id": "compete-1"
+            }
+          }
+        ],
+        "schedule": {
+          "client_ids": [
+            "client-0",
+            "client-1"
+          ],
+          "controlled": true,
+          "schedule_id": "seeded_random-correct-4-barrier",
+          "schema_version": 1,
+          "synchronization": [
+            {
+              "client_id": "client-0",
+              "event_index": 2,
+              "label": "ready"
+            },
+            {
+              "client_id": "client-1",
+              "event_index": 4,
+              "label": "ready"
+            }
+          ]
+        },
+        "schema_version": 1,
+        "setup": [
+          {
+            "account_id": "account-a",
+            "actor_role": null,
+            "amount_minor": 1000000,
+            "kind": "CREATE",
+            "operation_id": "create-h0",
+            "refund_id": "historical-0"
+          },
+          {
+            "account_id": "account-a",
+            "actor_role": "approver",
+            "amount_minor": null,
+            "kind": "APPROVE",
+            "operation_id": "approve-h0",
+            "refund_id": "historical-0"
+          },
+          {
+            "account_id": "account-a",
+            "actor_role": null,
+            "amount_minor": null,
+            "kind": "DISBURSE",
+            "operation_id": "pay-h0",
+            "refund_id": "historical-0"
+          },
+          {
+            "account_id": "account-a",
+            "actor_role": null,
+            "amount_minor": 500000,
+            "kind": "CREATE",
+            "operation_id": "create-h1",
+            "refund_id": "historical-1"
+          },
+          {
+            "account_id": "account-a",
+            "actor_role": "approver",
+            "amount_minor": null,
+            "kind": "APPROVE",
+            "operation_id": "approve-h1",
+            "refund_id": "historical-1"
+          },
+          {
+            "account_id": "account-a",
+            "actor_role": null,
+            "amount_minor": null,
+            "kind": "DISBURSE",
+            "operation_id": "pay-h1",
+            "refund_id": "historical-1"
+          },
+          {
+            "account_id": "account-a",
+            "actor_role": null,
+            "amount_minor": null,
+            "kind": "ACTIVATE",
+            "operation_id": "activate",
+            "refund_id": "policy"
+          },
+          {
+            "account_id": "account-a",
+            "actor_role": null,
+            "amount_minor": 500000,
+            "kind": "CREATE",
+            "operation_id": "create-c0",
+            "refund_id": "compete-0"
+          },
+          {
+            "account_id": "account-a",
+            "actor_role": "approver",
+            "amount_minor": null,
+            "kind": "APPROVE",
+            "operation_id": "approve-c0",
+            "refund_id": "compete-0"
+          },
+          {
+            "account_id": "account-a",
+            "actor_role": null,
+            "amount_minor": 1,
+            "kind": "CREATE",
+            "operation_id": "create-c1",
+            "refund_id": "compete-1"
+          },
+          {
+            "account_id": "account-a",
+            "actor_role": "approver",
+            "amount_minor": null,
+            "kind": "APPROVE",
+            "operation_id": "approve-c1",
+            "refund_id": "compete-1"
+          }
+        ],
+        "setup_observations": [
+          {
+            "accepted": true,
+            "active_policy": "old",
+            "ledger": [],
+            "operation_id": "create-h0",
+            "provenance": {
+              "account_id": "account-a",
+              "activation_id": null,
+              "approval_policy": null,
+              "creation_policy": "old",
+              "operation_id": "create-h0",
+              "payout_policy": null,
+              "refund_id": "historical-0",
+              "retry_policy": null
+            },
+            "reason": "CREATED",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": null,
+                "creation_policy": "old",
+                "payout_policy": null,
+                "refund_id": "historical-0",
+                "status": "PENDING"
+              }
+            ]
+          },
+          {
+            "accepted": true,
+            "active_policy": "old",
+            "ledger": [],
+            "operation_id": "approve-h0",
+            "provenance": {
+              "account_id": "account-a",
+              "activation_id": null,
+              "approval_policy": "old",
+              "creation_policy": "old",
+              "operation_id": "approve-h0",
+              "payout_policy": null,
+              "refund_id": "historical-0",
+              "retry_policy": null
+            },
+            "reason": "APPROVED",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": null,
+                "refund_id": "historical-0",
+                "status": "APPROVED"
+              }
+            ]
+          },
+          {
+            "accepted": true,
+            "active_policy": "old",
+            "ledger": [
+              [
+                "historical-0",
+                "account-a",
+                1000000
+              ]
+            ],
+            "operation_id": "pay-h0",
+            "provenance": {
+              "account_id": "account-a",
+              "activation_id": null,
+              "approval_policy": "old",
+              "creation_policy": "old",
+              "operation_id": "pay-h0",
+              "payout_policy": "old",
+              "refund_id": "historical-0",
+              "retry_policy": null
+            },
+            "reason": "PAID",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-0",
+                "status": "PAID"
+              }
+            ]
+          },
+          {
+            "accepted": true,
+            "active_policy": "old",
+            "ledger": [
+              [
+                "historical-0",
+                "account-a",
+                1000000
+              ]
+            ],
+            "operation_id": "create-h1",
+            "provenance": {
+              "account_id": "account-a",
+              "activation_id": null,
+              "approval_policy": null,
+              "creation_policy": "old",
+              "operation_id": "create-h1",
+              "payout_policy": null,
+              "refund_id": "historical-1",
+              "retry_policy": null
+            },
+            "reason": "CREATED",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-0",
+                "status": "PAID"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": null,
+                "creation_policy": "old",
+                "payout_policy": null,
+                "refund_id": "historical-1",
+                "status": "PENDING"
+              }
+            ]
+          },
+          {
+            "accepted": true,
+            "active_policy": "old",
+            "ledger": [
+              [
+                "historical-0",
+                "account-a",
+                1000000
+              ]
+            ],
+            "operation_id": "approve-h1",
+            "provenance": {
+              "account_id": "account-a",
+              "activation_id": null,
+              "approval_policy": "old",
+              "creation_policy": "old",
+              "operation_id": "approve-h1",
+              "payout_policy": null,
+              "refund_id": "historical-1",
+              "retry_policy": null
+            },
+            "reason": "APPROVED",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-0",
+                "status": "PAID"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": null,
+                "refund_id": "historical-1",
+                "status": "APPROVED"
+              }
+            ]
+          },
+          {
+            "accepted": true,
+            "active_policy": "old",
+            "ledger": [
+              [
+                "historical-0",
+                "account-a",
+                1000000
+              ],
+              [
+                "historical-1",
+                "account-a",
+                500000
+              ]
+            ],
+            "operation_id": "pay-h1",
+            "provenance": {
+              "account_id": "account-a",
+              "activation_id": null,
+              "approval_policy": "old",
+              "creation_policy": "old",
+              "operation_id": "pay-h1",
+              "payout_policy": "old",
+              "refund_id": "historical-1",
+              "retry_policy": null
+            },
+            "reason": "PAID",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-0",
+                "status": "PAID"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-1",
+                "status": "PAID"
+              }
+            ]
+          },
+          {
+            "accepted": true,
+            "active_policy": "new",
+            "ledger": [
+              [
+                "historical-0",
+                "account-a",
+                1000000
+              ],
+              [
+                "historical-1",
+                "account-a",
+                500000
+              ]
+            ],
+            "operation_id": "activate",
+            "provenance": null,
+            "reason": "ACTIVATED",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-0",
+                "status": "PAID"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-1",
+                "status": "PAID"
+              }
+            ]
+          },
+          {
+            "accepted": true,
+            "active_policy": "new",
+            "ledger": [
+              [
+                "historical-0",
+                "account-a",
+                1000000
+              ],
+              [
+                "historical-1",
+                "account-a",
+                500000
+              ]
+            ],
+            "operation_id": "create-c0",
+            "provenance": {
+              "account_id": "account-a",
+              "activation_id": "switch-1",
+              "approval_policy": null,
+              "creation_policy": "new",
+              "operation_id": "create-c0",
+              "payout_policy": null,
+              "refund_id": "compete-0",
+              "retry_policy": null
+            },
+            "reason": "CREATED",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": null,
+                "creation_policy": "new",
+                "payout_policy": null,
+                "refund_id": "compete-0",
+                "status": "PENDING"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-0",
+                "status": "PAID"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-1",
+                "status": "PAID"
+              }
+            ]
+          },
+          {
+            "accepted": true,
+            "active_policy": "new",
+            "ledger": [
+              [
+                "historical-0",
+                "account-a",
+                1000000
+              ],
+              [
+                "historical-1",
+                "account-a",
+                500000
+              ]
+            ],
+            "operation_id": "approve-c0",
+            "provenance": {
+              "account_id": "account-a",
+              "activation_id": "switch-1",
+              "approval_policy": "new",
+              "creation_policy": "new",
+              "operation_id": "approve-c0",
+              "payout_policy": null,
+              "refund_id": "compete-0",
+              "retry_policy": null
+            },
+            "reason": "APPROVED",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": "new",
+                "creation_policy": "new",
+                "payout_policy": null,
+                "refund_id": "compete-0",
+                "status": "APPROVED"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-0",
+                "status": "PAID"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-1",
+                "status": "PAID"
+              }
+            ]
+          },
+          {
+            "accepted": true,
+            "active_policy": "new",
+            "ledger": [
+              [
+                "historical-0",
+                "account-a",
+                1000000
+              ],
+              [
+                "historical-1",
+                "account-a",
+                500000
+              ]
+            ],
+            "operation_id": "create-c1",
+            "provenance": {
+              "account_id": "account-a",
+              "activation_id": "switch-1",
+              "approval_policy": null,
+              "creation_policy": "new",
+              "operation_id": "create-c1",
+              "payout_policy": null,
+              "refund_id": "compete-1",
+              "retry_policy": null
+            },
+            "reason": "CREATED",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": "new",
+                "creation_policy": "new",
+                "payout_policy": null,
+                "refund_id": "compete-0",
+                "status": "APPROVED"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 1,
+                "approval_policy": null,
+                "creation_policy": "new",
+                "payout_policy": null,
+                "refund_id": "compete-1",
+                "status": "PENDING"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-0",
+                "status": "PAID"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-1",
+                "status": "PAID"
+              }
+            ]
+          },
+          {
+            "accepted": true,
+            "active_policy": "new",
+            "ledger": [
+              [
+                "historical-0",
+                "account-a",
+                1000000
+              ],
+              [
+                "historical-1",
+                "account-a",
+                500000
+              ]
+            ],
+            "operation_id": "approve-c1",
+            "provenance": {
+              "account_id": "account-a",
+              "activation_id": "switch-1",
+              "approval_policy": "new",
+              "creation_policy": "new",
+              "operation_id": "approve-c1",
+              "payout_policy": null,
+              "refund_id": "compete-1",
+              "retry_policy": null
+            },
+            "reason": "APPROVED",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": "new",
+                "creation_policy": "new",
+                "payout_policy": null,
+                "refund_id": "compete-0",
+                "status": "APPROVED"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 1,
+                "approval_policy": "new",
+                "creation_policy": "new",
+                "payout_policy": null,
+                "refund_id": "compete-1",
+                "status": "APPROVED"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-0",
+                "status": "PAID"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-1",
+                "status": "PAID"
+              }
+            ]
+          }
+        ],
+        "visibility": {
+          "model": "ATOMIC_LINEARIZABLE",
+          "overlapping_activation": "EITHER_LINEARIZATION_ORDER",
+          "schema_version": 1
+        }
+      }
+    },
+    "split_check_write_fault": {
+      "checker": {
+        "complete_orders_considered": 0,
+        "explanation": [],
+        "reason": "no real-time-consistent order explains responses and final effects",
+        "states_explored": 4,
+        "status": "NO_VALID_EXPLANATION_WITHIN_COMPLETE_DECLARED_SEARCH"
+      },
+      "history": {
+        "activation": {
+          "activation_id": "switch-1",
+          "from_version": "old",
+          "operation_id": "activate",
+          "to_version": "new"
+        },
+        "candidate_identity": "test-only-split-capacity-v1",
+        "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+        "final_observation": {
+          "accepted": true,
+          "active_policy": "new",
+          "ledger": [
+            [
+              "compete-0",
+              "account-a",
+              500000
+            ],
+            [
+              "compete-1",
+              "account-a",
+              1
+            ],
+            [
+              "historical-0",
+              "account-a",
+              1000000
+            ],
+            [
+              "historical-1",
+              "account-a",
+              500000
+            ]
+          ],
+          "operation_id": "final-observe",
+          "provenance": null,
+          "reason": "OBSERVED",
+          "records": [
+            {
+              "account_id": "account-a",
+              "amount_minor": 500000,
+              "approval_policy": "new",
+              "creation_policy": "new",
+              "payout_policy": "new",
+              "refund_id": "compete-0",
+              "status": "PAID"
+            },
+            {
+              "account_id": "account-a",
+              "amount_minor": 1,
+              "approval_policy": "new",
+              "creation_policy": "new",
+              "payout_policy": "new",
+              "refund_id": "compete-1",
+              "status": "PAID"
+            },
+            {
+              "account_id": "account-a",
+              "amount_minor": 1000000,
+              "approval_policy": "old",
+              "creation_policy": "old",
+              "payout_policy": "old",
+              "refund_id": "historical-0",
+              "status": "PAID"
+            },
+            {
+              "account_id": "account-a",
+              "amount_minor": 500000,
+              "approval_policy": "old",
+              "creation_policy": "old",
+              "payout_policy": "old",
+              "refund_id": "historical-1",
+              "status": "PAID"
+            }
+          ]
+        },
+        "final_operation": {
+          "account_id": "account-a",
+          "actor_role": null,
+          "amount_minor": null,
+          "kind": "OBSERVE",
+          "operation_id": "final-observe",
+          "refund_id": "compete-0"
+        },
+        "fixture_id": "empty-v1",
+        "history_id": "seeded_random-split_check_write_fault-4",
+        "operations": [
+          {
+            "client": {
+              "client_id": "client-0"
+            },
+            "completion": {
+              "error": null,
+              "event_index": 5,
+              "observation": {
+                "accepted": true,
+                "active_policy": "new",
+                "ledger": [
+                  [
+                    "compete-0",
+                    "account-a",
+                    500000
+                  ],
+                  [
+                    "historical-0",
+                    "account-a",
+                    1000000
+                  ],
+                  [
+                    "historical-1",
+                    "account-a",
+                    500000
+                  ]
+                ],
+                "operation_id": "pay-c0",
+                "provenance": {
+                  "account_id": "account-a",
+                  "activation_id": "switch-1",
+                  "approval_policy": "new",
+                  "creation_policy": "new",
+                  "operation_id": "pay-c0",
+                  "payout_policy": "new",
+                  "refund_id": "compete-0",
+                  "retry_policy": null
+                },
+                "reason": "PAID",
+                "records": [
+                  {
+                    "account_id": "account-a",
+                    "amount_minor": 500000,
+                    "approval_policy": "new",
+                    "creation_policy": "new",
+                    "payout_policy": "new",
+                    "refund_id": "compete-0",
+                    "status": "PAID"
+                  },
+                  {
+                    "account_id": "account-a",
+                    "amount_minor": 1,
+                    "approval_policy": "new",
+                    "creation_policy": "new",
+                    "payout_policy": null,
+                    "refund_id": "compete-1",
+                    "status": "APPROVED"
+                  },
+                  {
+                    "account_id": "account-a",
+                    "amount_minor": 1000000,
+                    "approval_policy": "old",
+                    "creation_policy": "old",
+                    "payout_policy": "old",
+                    "refund_id": "historical-0",
+                    "status": "PAID"
+                  },
+                  {
+                    "account_id": "account-a",
+                    "amount_minor": 500000,
+                    "approval_policy": "old",
+                    "creation_policy": "old",
+                    "payout_policy": "old",
+                    "refund_id": "historical-1",
+                    "status": "PAID"
+                  }
+                ]
+              },
+              "operation_id": "pay-c0",
+              "status": "RETURNED"
+            },
+            "invocation": {
+              "client_id": "client-0",
+              "event_index": 1,
+              "operation_id": "pay-c0"
+            },
+            "operation": {
+              "account_id": "account-a",
+              "actor_role": null,
+              "amount_minor": null,
+              "kind": "DISBURSE",
+              "operation_id": "pay-c0",
+              "refund_id": "compete-0"
+            }
+          },
+          {
+            "client": {
+              "client_id": "client-1"
+            },
+            "completion": {
+              "error": null,
+              "event_index": 6,
+              "observation": {
+                "accepted": true,
+                "active_policy": "new",
+                "ledger": [
+                  [
+                    "compete-0",
+                    "account-a",
+                    500000
+                  ],
+                  [
+                    "compete-1",
+                    "account-a",
+                    1
+                  ],
+                  [
+                    "historical-0",
+                    "account-a",
+                    1000000
+                  ],
+                  [
+                    "historical-1",
+                    "account-a",
+                    500000
+                  ]
+                ],
+                "operation_id": "pay-c1",
+                "provenance": {
+                  "account_id": "account-a",
+                  "activation_id": "switch-1",
+                  "approval_policy": "new",
+                  "creation_policy": "new",
+                  "operation_id": "pay-c1",
+                  "payout_policy": "new",
+                  "refund_id": "compete-1",
+                  "retry_policy": null
+                },
+                "reason": "PAID",
+                "records": [
+                  {
+                    "account_id": "account-a",
+                    "amount_minor": 500000,
+                    "approval_policy": "new",
+                    "creation_policy": "new",
+                    "payout_policy": "new",
+                    "refund_id": "compete-0",
+                    "status": "PAID"
+                  },
+                  {
+                    "account_id": "account-a",
+                    "amount_minor": 1,
+                    "approval_policy": "new",
+                    "creation_policy": "new",
+                    "payout_policy": "new",
+                    "refund_id": "compete-1",
+                    "status": "PAID"
+                  },
+                  {
+                    "account_id": "account-a",
+                    "amount_minor": 1000000,
+                    "approval_policy": "old",
+                    "creation_policy": "old",
+                    "payout_policy": "old",
+                    "refund_id": "historical-0",
+                    "status": "PAID"
+                  },
+                  {
+                    "account_id": "account-a",
+                    "amount_minor": 500000,
+                    "approval_policy": "old",
+                    "creation_policy": "old",
+                    "payout_policy": "old",
+                    "refund_id": "historical-1",
+                    "status": "PAID"
+                  }
+                ]
+              },
+              "operation_id": "pay-c1",
+              "status": "RETURNED"
+            },
+            "invocation": {
+              "client_id": "client-1",
+              "event_index": 2,
+              "operation_id": "pay-c1"
+            },
+            "operation": {
+              "account_id": "account-a",
+              "actor_role": null,
+              "amount_minor": null,
+              "kind": "DISBURSE",
+              "operation_id": "pay-c1",
+              "refund_id": "compete-1"
+            }
+          }
+        ],
+        "schedule": {
+          "client_ids": [
+            "client-0",
+            "client-1"
+          ],
+          "controlled": true,
+          "schedule_id": "seeded_random-split_check_write_fault-4-barrier",
+          "schema_version": 1,
+          "synchronization": [
+            {
+              "client_id": "pay-c0",
+              "event_index": 3,
+              "label": "preflight-read"
+            },
+            {
+              "client_id": "pay-c1",
+              "event_index": 4,
+              "label": "preflight-read"
+            }
+          ]
+        },
+        "schema_version": 1,
+        "setup": [
+          {
+            "account_id": "account-a",
+            "actor_role": null,
+            "amount_minor": 1000000,
+            "kind": "CREATE",
+            "operation_id": "create-h0",
+            "refund_id": "historical-0"
+          },
+          {
+            "account_id": "account-a",
+            "actor_role": "approver",
+            "amount_minor": null,
+            "kind": "APPROVE",
+            "operation_id": "approve-h0",
+            "refund_id": "historical-0"
+          },
+          {
+            "account_id": "account-a",
+            "actor_role": null,
+            "amount_minor": null,
+            "kind": "DISBURSE",
+            "operation_id": "pay-h0",
+            "refund_id": "historical-0"
+          },
+          {
+            "account_id": "account-a",
+            "actor_role": null,
+            "amount_minor": 500000,
+            "kind": "CREATE",
+            "operation_id": "create-h1",
+            "refund_id": "historical-1"
+          },
+          {
+            "account_id": "account-a",
+            "actor_role": "approver",
+            "amount_minor": null,
+            "kind": "APPROVE",
+            "operation_id": "approve-h1",
+            "refund_id": "historical-1"
+          },
+          {
+            "account_id": "account-a",
+            "actor_role": null,
+            "amount_minor": null,
+            "kind": "DISBURSE",
+            "operation_id": "pay-h1",
+            "refund_id": "historical-1"
+          },
+          {
+            "account_id": "account-a",
+            "actor_role": null,
+            "amount_minor": null,
+            "kind": "ACTIVATE",
+            "operation_id": "activate",
+            "refund_id": "policy"
+          },
+          {
+            "account_id": "account-a",
+            "actor_role": null,
+            "amount_minor": 500000,
+            "kind": "CREATE",
+            "operation_id": "create-c0",
+            "refund_id": "compete-0"
+          },
+          {
+            "account_id": "account-a",
+            "actor_role": "approver",
+            "amount_minor": null,
+            "kind": "APPROVE",
+            "operation_id": "approve-c0",
+            "refund_id": "compete-0"
+          },
+          {
+            "account_id": "account-a",
+            "actor_role": null,
+            "amount_minor": 1,
+            "kind": "CREATE",
+            "operation_id": "create-c1",
+            "refund_id": "compete-1"
+          },
+          {
+            "account_id": "account-a",
+            "actor_role": "approver",
+            "amount_minor": null,
+            "kind": "APPROVE",
+            "operation_id": "approve-c1",
+            "refund_id": "compete-1"
+          }
+        ],
+        "setup_observations": [
+          {
+            "accepted": true,
+            "active_policy": "old",
+            "ledger": [],
+            "operation_id": "create-h0",
+            "provenance": {
+              "account_id": "account-a",
+              "activation_id": null,
+              "approval_policy": null,
+              "creation_policy": "old",
+              "operation_id": "create-h0",
+              "payout_policy": null,
+              "refund_id": "historical-0",
+              "retry_policy": null
+            },
+            "reason": "CREATED",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": null,
+                "creation_policy": "old",
+                "payout_policy": null,
+                "refund_id": "historical-0",
+                "status": "PENDING"
+              }
+            ]
+          },
+          {
+            "accepted": true,
+            "active_policy": "old",
+            "ledger": [],
+            "operation_id": "approve-h0",
+            "provenance": {
+              "account_id": "account-a",
+              "activation_id": null,
+              "approval_policy": "old",
+              "creation_policy": "old",
+              "operation_id": "approve-h0",
+              "payout_policy": null,
+              "refund_id": "historical-0",
+              "retry_policy": null
+            },
+            "reason": "APPROVED",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": null,
+                "refund_id": "historical-0",
+                "status": "APPROVED"
+              }
+            ]
+          },
+          {
+            "accepted": true,
+            "active_policy": "old",
+            "ledger": [
+              [
+                "historical-0",
+                "account-a",
+                1000000
+              ]
+            ],
+            "operation_id": "pay-h0",
+            "provenance": {
+              "account_id": "account-a",
+              "activation_id": null,
+              "approval_policy": "old",
+              "creation_policy": "old",
+              "operation_id": "pay-h0",
+              "payout_policy": "old",
+              "refund_id": "historical-0",
+              "retry_policy": null
+            },
+            "reason": "PAID",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-0",
+                "status": "PAID"
+              }
+            ]
+          },
+          {
+            "accepted": true,
+            "active_policy": "old",
+            "ledger": [
+              [
+                "historical-0",
+                "account-a",
+                1000000
+              ]
+            ],
+            "operation_id": "create-h1",
+            "provenance": {
+              "account_id": "account-a",
+              "activation_id": null,
+              "approval_policy": null,
+              "creation_policy": "old",
+              "operation_id": "create-h1",
+              "payout_policy": null,
+              "refund_id": "historical-1",
+              "retry_policy": null
+            },
+            "reason": "CREATED",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-0",
+                "status": "PAID"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": null,
+                "creation_policy": "old",
+                "payout_policy": null,
+                "refund_id": "historical-1",
+                "status": "PENDING"
+              }
+            ]
+          },
+          {
+            "accepted": true,
+            "active_policy": "old",
+            "ledger": [
+              [
+                "historical-0",
+                "account-a",
+                1000000
+              ]
+            ],
+            "operation_id": "approve-h1",
+            "provenance": {
+              "account_id": "account-a",
+              "activation_id": null,
+              "approval_policy": "old",
+              "creation_policy": "old",
+              "operation_id": "approve-h1",
+              "payout_policy": null,
+              "refund_id": "historical-1",
+              "retry_policy": null
+            },
+            "reason": "APPROVED",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-0",
+                "status": "PAID"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": null,
+                "refund_id": "historical-1",
+                "status": "APPROVED"
+              }
+            ]
+          },
+          {
+            "accepted": true,
+            "active_policy": "old",
+            "ledger": [
+              [
+                "historical-0",
+                "account-a",
+                1000000
+              ],
+              [
+                "historical-1",
+                "account-a",
+                500000
+              ]
+            ],
+            "operation_id": "pay-h1",
+            "provenance": {
+              "account_id": "account-a",
+              "activation_id": null,
+              "approval_policy": "old",
+              "creation_policy": "old",
+              "operation_id": "pay-h1",
+              "payout_policy": "old",
+              "refund_id": "historical-1",
+              "retry_policy": null
+            },
+            "reason": "PAID",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-0",
+                "status": "PAID"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-1",
+                "status": "PAID"
+              }
+            ]
+          },
+          {
+            "accepted": true,
+            "active_policy": "new",
+            "ledger": [
+              [
+                "historical-0",
+                "account-a",
+                1000000
+              ],
+              [
+                "historical-1",
+                "account-a",
+                500000
+              ]
+            ],
+            "operation_id": "activate",
+            "provenance": null,
+            "reason": "ACTIVATED",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-0",
+                "status": "PAID"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-1",
+                "status": "PAID"
+              }
+            ]
+          },
+          {
+            "accepted": true,
+            "active_policy": "new",
+            "ledger": [
+              [
+                "historical-0",
+                "account-a",
+                1000000
+              ],
+              [
+                "historical-1",
+                "account-a",
+                500000
+              ]
+            ],
+            "operation_id": "create-c0",
+            "provenance": {
+              "account_id": "account-a",
+              "activation_id": "switch-1",
+              "approval_policy": null,
+              "creation_policy": "new",
+              "operation_id": "create-c0",
+              "payout_policy": null,
+              "refund_id": "compete-0",
+              "retry_policy": null
+            },
+            "reason": "CREATED",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": null,
+                "creation_policy": "new",
+                "payout_policy": null,
+                "refund_id": "compete-0",
+                "status": "PENDING"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-0",
+                "status": "PAID"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-1",
+                "status": "PAID"
+              }
+            ]
+          },
+          {
+            "accepted": true,
+            "active_policy": "new",
+            "ledger": [
+              [
+                "historical-0",
+                "account-a",
+                1000000
+              ],
+              [
+                "historical-1",
+                "account-a",
+                500000
+              ]
+            ],
+            "operation_id": "approve-c0",
+            "provenance": {
+              "account_id": "account-a",
+              "activation_id": "switch-1",
+              "approval_policy": "new",
+              "creation_policy": "new",
+              "operation_id": "approve-c0",
+              "payout_policy": null,
+              "refund_id": "compete-0",
+              "retry_policy": null
+            },
+            "reason": "APPROVED",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": "new",
+                "creation_policy": "new",
+                "payout_policy": null,
+                "refund_id": "compete-0",
+                "status": "APPROVED"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-0",
+                "status": "PAID"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-1",
+                "status": "PAID"
+              }
+            ]
+          },
+          {
+            "accepted": true,
+            "active_policy": "new",
+            "ledger": [
+              [
+                "historical-0",
+                "account-a",
+                1000000
+              ],
+              [
+                "historical-1",
+                "account-a",
+                500000
+              ]
+            ],
+            "operation_id": "create-c1",
+            "provenance": {
+              "account_id": "account-a",
+              "activation_id": "switch-1",
+              "approval_policy": null,
+              "creation_policy": "new",
+              "operation_id": "create-c1",
+              "payout_policy": null,
+              "refund_id": "compete-1",
+              "retry_policy": null
+            },
+            "reason": "CREATED",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": "new",
+                "creation_policy": "new",
+                "payout_policy": null,
+                "refund_id": "compete-0",
+                "status": "APPROVED"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 1,
+                "approval_policy": null,
+                "creation_policy": "new",
+                "payout_policy": null,
+                "refund_id": "compete-1",
+                "status": "PENDING"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-0",
+                "status": "PAID"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-1",
+                "status": "PAID"
+              }
+            ]
+          },
+          {
+            "accepted": true,
+            "active_policy": "new",
+            "ledger": [
+              [
+                "historical-0",
+                "account-a",
+                1000000
+              ],
+              [
+                "historical-1",
+                "account-a",
+                500000
+              ]
+            ],
+            "operation_id": "approve-c1",
+            "provenance": {
+              "account_id": "account-a",
+              "activation_id": "switch-1",
+              "approval_policy": "new",
+              "creation_policy": "new",
+              "operation_id": "approve-c1",
+              "payout_policy": null,
+              "refund_id": "compete-1",
+              "retry_policy": null
+            },
+            "reason": "APPROVED",
+            "records": [
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": "new",
+                "creation_policy": "new",
+                "payout_policy": null,
+                "refund_id": "compete-0",
+                "status": "APPROVED"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 1,
+                "approval_policy": "new",
+                "creation_policy": "new",
+                "payout_policy": null,
+                "refund_id": "compete-1",
+                "status": "APPROVED"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 1000000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-0",
+                "status": "PAID"
+              },
+              {
+                "account_id": "account-a",
+                "amount_minor": 500000,
+                "approval_policy": "old",
+                "creation_policy": "old",
+                "payout_policy": "old",
+                "refund_id": "historical-1",
+                "status": "PAID"
+              }
+            ]
+          }
+        ],
+        "visibility": {
+          "model": "ATOMIC_LINEARIZABLE",
+          "overlapping_activation": "EITHER_LINEARIZATION_ORDER",
+          "schema_version": 1
+        }
+      }
+    }
+  },
+  "scenario": {
+    "obligation_id": "3d48862ba3ab:concurrent:capacity_competition",
+    "remaining_minor": 500000,
+    "settled_minor": 1500000,
+    "setup_operations": 11
+  },
+  "schema_version": 1
+}

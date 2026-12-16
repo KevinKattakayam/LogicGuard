@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "context": "local synthetic Chromium journey, \u20b910,000 to \u20b94,300 approval limit",
+  "runs": [
+    {
+      "id": "1e2eee1ffd714cbe9becc777379a03eb",
+      "change_id": "30de897535fc4a2fa5698dee67350aa0",
+      "revision": 1,
+      "candidate": "correct",
+      "state": "COMPLETED",
+      "stage": "COMPLETED",
+      "decision": "PASS",
+      "error_code": null,
+      "started_at": "2026-12-12 06:57:14",
+      "finished_at": "2026-12-12T06:57:14.656647+00:00",
+      "elapsed_seconds": 0.656647
+    },
+    {
+      "id": "ef9a15ff4e814f3e8093b3c9fbc15fce",
+      "change_id": "30de897535fc4a2fa5698dee67350aa0",
+      "revision": 1,
+      "candidate": "stale_pending",
+      "state": "COMPLETED",
+      "stage": "COMPLETED",
+      "decision": "BLOCK",
+      "error_code": null,
+      "started_at": "2026-12-12 06:57:15",
+      "finished_at": "2026-12-12T06:57:15.806605+00:00",
+      "elapsed_seconds": 0.806605
+    },
+    {
+      "id": "ab3e0aa5640b4435b1e1ae90cb2eb383",
+      "change_id": "30de897535fc4a2fa5698dee67350aa0",
+      "revision": 2,
+      "candidate": "correct",
+      "state": "COMPLETED",
+      "stage": "COMPLETED",
+      "decision": "HOLD",
+      "error_code": null,
+      "started_at": "2026-12-12 06:57:18",
+      "finished_at": "2026-12-12T06:57:18.422181+00:00",
+      "elapsed_seconds": 0.422181
+    }
+  ],
+  "evidence_download_bytes": 457109,
+  "browser": "Chromium via Playwright 1.57.0",
+  "live_llm_called": false
+}

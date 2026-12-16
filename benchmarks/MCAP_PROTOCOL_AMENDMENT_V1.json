@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "study_id": "logicguard-mcap-author-synthetic-v1",
+  "original_protocol_sha256": "ebedc67a7bc02998c745bd73c2a1f971261f807e3e2edbdb56e8f24f7020c1fe",
+  "correction": "The original maximum_reference_histories value of 9 was inconsistent with the registered domain catalogues: four refund interpretations times two histories plus two subscription interpretations times one history equals 10. The original and subsequent pre-amendment result files are retained as measured observations but do not satisfy that literal nine-execution bound.",
+  "amended_maximum_reference_histories": 10,
+  "amended_maximum_reference_business_operations": 34,
+  "case_register_changed": false,
+  "expected_classifications_changed": false,
+  "question_catalogue_changed": false,
+  "acceptance": "A new result must explicitly report the ten executions and 34 operations, retain all original results, and still agree with the nine authored controls. This is a post-result protocol correction, not a preregistered success."
+}

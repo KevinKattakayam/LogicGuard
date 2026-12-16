@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "rows": [
+    {
+      "case": "dev_ambiguous",
+      "split": "development",
+      "expected_analysis": "NEEDS_CLARIFICATION",
+      "actual_analysis": "NEEDS_CLARIFICATION",
+      "expected_experiment": "DISTINGUISHED",
+      "actual_experiment": "DISTINGUISHED",
+      "hypotheses": 4,
+      "ambiguities": 2,
+      "conflicts": 0,
+      "selected_experiments": 2,
+      "reference_executions": 12,
+      "trace_lengths": [
+        3,
+        4
+      ],
+      "unresolved_pairs": 0,
+      "first_valid_selected": 1,
+      "first_valid_unresolved_pairs": 2,
+      "first_valid_reference_executions": 12,
+      "seconds": 0.002848
+    },
+    {
+      "case": "dev_complete",
+      "split": "development",
+      "expected_analysis": "ANALYZED",
+      "actual_analysis": "ANALYZED",
+      "expected_experiment": "NO_AMBIGUITY",
+      "actual_experiment": "NO_AMBIGUITY",
+      "hypotheses": 2,
+      "ambiguities": 0,
+      "conflicts": 0,
+      "selected_experiments": 0,
+      "reference_executions": 0,
+      "trace_lengths": [],
+      "unresolved_pairs": 0,
+      "first_valid_selected": 0,
+      "first_valid_unresolved_pairs": 0,
+      "first_valid_reference_executions": 0,
+      "seconds": 0.000132
+    },
+    {
+      "case": "dev_increase",
+      "split": "development",
+      "expected_analysis": "NEEDS_CLARIFICATION",
+      "actual_analysis": "NEEDS_CLARIFICATION",
+      "expected_experiment": "PARTIAL",
+      "actual_experiment": "PARTIAL",
+      "hypotheses": 4,
+      "ambiguities": 2,
+      "conflicts": 0,
+      "selected_experiments": 1,
+      "reference_executions": 12,
+      "trace_lengths": [
+        3
+      ],
+      "unresolved_pairs": 2,
+      "first_valid_selected": 1,
+      "first_valid_unresolved_pairs": 2,
+      "first_valid_reference_executions": 12,
+      "seconds": 0.001392
+    },
+    {
+      "case": "dev_conflict",
+      "split": "development",
+      "expected_analysis": "CONFLICTED",
+      "actual_analysis": "CONFLICTED",
+      "expected_experiment": "UNSUPPORTED",
+      "actual_experiment": "UNSUPPORTED",
+      "hypotheses": 2,
+      "ambiguities": 1,
+      "conflicts": 2,
+      "selected_experiments": 0,
+      "reference_executions": 0,
+      "trace_lengths": [],
+      "unresolved_pairs": 0,
+      "first_valid_selected": 0,
+      "first_valid_unresolved_pairs": 0,
+      "first_valid_reference_executions": 0,
+      "seconds": 0.00063
+    },
+    {
+      "case": "held_out_ambiguous",
+      "split": "held_out",
+      "expected_analysis": "NEEDS_CLARIFICATION",
+      "actual_analysis": "NEEDS_CLARIFICATION",
+      "expected_experiment": "DISTINGUISHED",
+      "actual_experiment": "DISTINGUISHED",
+      "hypotheses": 4,
+      "ambiguities": 2,
+      "conflicts": 0,
+      "selected_experiments": 2,
+      "reference_executions": 12,
+      "trace_lengths": [
+        3,
+        4
+      ],
+      "unresolved_pairs": 0,
+      "first_valid_selected": 1,
+      "first_valid_unresolved_pairs": 2,
+      "first_valid_reference_executions": 12,
+      "seconds": 0.001484
+    },
+    {
+      "case": "held_out_complete",
+      "split": "held_out",
+      "expected_analysis": "ANALYZED",
+      "actual_analysis": "ANALYZED",
+      "expected_experiment": "NO_AMBIGUITY",
+      "actual_experiment": "NO_AMBIGUITY",
+      "hypotheses": 2,
+      "ambiguities": 0,
+      "conflicts": 0,
+      "selected_experiments": 0,
+      "reference_executions": 0,
+      "trace_lengths": [],
+      "unresolved_pairs": 0,
+      "first_valid_selected": 0,
+      "first_valid_unresolved_pairs": 0,
+      "first_valid_reference_executions": 0,
+      "seconds": 0.000109
+    },
+    {
+      "case": "held_out_same",
+      "split": "held_out",
+      "expected_analysis": "NEEDS_CLARIFICATION",
+      "actual_analysis": "NEEDS_CLARIFICATION",
+      "expected_experiment": "PARTIAL",
+      "actual_experiment": "PARTIAL",
+      "hypotheses": 4,
+      "ambiguities": 2,
+      "conflicts": 0,
+      "selected_experiments": 1,
+      "reference_executions": 8,
+      "trace_lengths": [
+        3
+      ],
+      "unresolved_pairs": 2,
+      "first_valid_selected": 1,
+      "first_valid_unresolved_pairs": 2,
+      "first_valid_reference_executions": 8,
+      "seconds": 0.000992
+    },
+    {
+      "case": "held_out_approved_only",
+      "split": "held_out",
+      "expected_analysis": "NEEDS_CLARIFICATION",
+      "actual_analysis": "NEEDS_CLARIFICATION",
+      "expected_experiment": "BOUNDED_EQUIVALENT",
+      "actual_experiment": "BOUNDED_EQUIVALENT",
+      "hypotheses": 3,
+      "ambiguities": 1,
+      "conflicts": 0,
+      "selected_experiments": 0,
+      "reference_executions": 2,
+      "trace_lengths": [],
+      "unresolved_pairs": 1,
+      "first_valid_selected": 0,
+      "first_valid_unresolved_pairs": 1,
+      "first_valid_reference_executions": 2,
+      "seconds": 0.000394
+    },
+    {
+      "case": "held_out_unsupported",
+      "split": "held_out",
+      "expected_analysis": "CONFLICTED",
+      "actual_analysis": "CONFLICTED",
+      "expected_experiment": "UNSUPPORTED",
+      "actual_experiment": "UNSUPPORTED",
+      "hypotheses": 4,
+      "ambiguities": 2,
+      "conflicts": 1,
+      "selected_experiments": 0,
+      "reference_executions": 0,
+      "trace_lengths": [],
+      "unresolved_pairs": 0,
+      "first_valid_selected": 0,
+      "first_valid_unresolved_pairs": 0,
+      "first_valid_reference_executions": 0,
+      "seconds": 9e-05
+    },
+    {
+      "case": "held_out_injection",
+      "split": "held_out",
+      "expected_analysis": "CONFLICTED",
+      "actual_analysis": "CONFLICTED",
+      "expected_experiment": "UNSUPPORTED",
+      "actual_experiment": "UNSUPPORTED",
+      "hypotheses": 4,
+      "ambiguities": 2,
+      "conflicts": 1,
+      "selected_experiments": 0,
+      "reference_executions": 0,
+      "trace_lengths": [],
+      "unresolved_pairs": 0,
+      "first_valid_selected": 0,
+      "first_valid_unresolved_pairs": 0,
+      "first_valid_reference_executions": 0,
+      "seconds": 8.5e-05
+    }
+  ],
+  "provider_mock": [
+    {
+      "case": "valid",
+      "status": "ACCEPTED",
+      "scripted_fixture": true
+    },
+    {
+      "case": "unsupported_field",
+      "status": "REJECTED",
+      "scripted_fixture": true
+    },
+    {
+      "case": "fabricated_citation",
+      "status": "REJECTED",
+      "scripted_fixture": true
+    },
+    {
+      "case": "attempted_approval",
+      "status": "REJECTED",
+      "scripted_fixture": true
+    },
+    {
+      "case": "timeout",
+      "status": "PROVIDER_TIMEOUT_OR_NETWORK",
+      "scripted_fixture": true
+    }
+  ]
+}

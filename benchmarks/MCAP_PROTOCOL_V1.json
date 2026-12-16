@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "study_id": "logicguard-mcap-author-synthetic-v1",
+  "frozen_before_measured_study": true,
+  "authority": "experimental_advisory_only",
+  "research_question": "Within a finite author-created interpretation, example and question catalogue, does exact question-set search use fewer questions than declared ordering baselines while preserving all observable outcome distinctions?",
+  "catalogues": [
+    {"id": "refund", "interpretations": 4, "examples": ["PENDING_AT_ACTIVATION", "APPROVED_BEFORE_ACTIVATION"], "questions": ["pending", "approved"], "policy": "examples/approved_contract.json with draft approval", "expected_minimum_questions": 2},
+    {"id": "subscription", "interpretations": 2, "examples": ["EXISTING_AT_NEW_GRACE_EDGE"], "questions": ["existing"], "previous_grace_days": 7, "proposed_grace_days": 2, "expected_minimum_questions": 1}
+  ],
+  "synthetic_controls": [
+    {"id": "one_question", "expected_status": "OPTIMAL_WITHIN_CATALOGUE", "expected_minimum_questions": 1},
+    {"id": "two_questions", "expected_status": "OPTIMAL_WITHIN_CATALOGUE", "expected_minimum_questions": 2},
+    {"id": "tied_minima", "expected_status": "OPTIMAL_WITHIN_CATALOGUE", "expected_tied_minimum_sets": 2},
+    {"id": "stable", "expected_status": "OPTIMAL_WITHIN_CATALOGUE", "expected_minimum_questions": 0},
+    {"id": "irrelevant", "expected_status": "OPTIMAL_WITHIN_CATALOGUE", "expected_minimum_questions": 1},
+    {"id": "missing_observation", "expected_status": "INCOMPLETE_OBSERVATIONS"},
+    {"id": "unanswerable", "expected_status": "UNRESOLVED_DISTINCTION"},
+    {"id": "budget", "expected_status": "BUDGET_EXHAUSTED"},
+    {"id": "unsupported", "expected_case_classification": "UNSUPPORTED"}
+  ],
+  "baselines": ["original_order", "fixed_relevant", "greedy_new_pairs"],
+  "stopping_rule": "Cover every pair of fully observed, different outcome vectors that at least one declared question can separate; separately retain unanswerable pairs.",
+  "equivalence_fields": "The exact serialized reference outcome tuples declared by each catalogue; no claim beyond these examples.",
+  "budgets": {"maximum_interpretations": 8, "maximum_examples": 8, "maximum_questions": 8, "maximum_question_subsets": 256, "maximum_reference_histories": 9},
+  "measurements": ["classification_agreement", "selected_question_count", "baseline_question_count", "unresolved_pairs", "subsets_examined", "elapsed_milliseconds", "peak_traced_python_bytes", "repeat_agreement"],
+  "limitations": ["All cases and expected classifications are author-created.", "The refund cases have two supported transition clauses; subscription has one experimental clause.", "Question-set optimality is finite-catalogue optimality, not semantic correctness or general novelty.", "No candidate, external target, signed evidence, approval or release gate is involved."],
+  "preservation": "Any correction after the first measured run must retain this protocol and first result, with a separate amendment."
+}

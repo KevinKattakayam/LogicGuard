@@ -1,0 +1,13 @@
+{
+  "schema_version":5,
+  "status":"POST_OUTCOME_EXPLORATORY_NEGATIVE_CONTROL",
+  "parent_protocol_sha256":"f80ba64f8c2021952bb299fe52ca7e059cbfd2c3f48fa831efc3e1ec0d54eaec",
+  "spec_discrimination_result_sha256":"7de1ba2e44d7b03447550b3003c71efc77d6f13e1980f7c7c2dcea6a83bcb86c",
+  "source_clause":"inventory-v1:TERMINAL_PRESERVATION",
+  "history":"receive; reserve; confirm; fulfil entire reservation; complete; complete again",
+  "controlled_fault":"An updated target response variant accepts the second COMPLETE without changing stock or reservation state; an independently coded reference variant accepts the same operation. The previous versions reject it. This is an authored output-level target variant, not a production target defect.",
+  "expected_current_property_result":"SATISFIED despite wrong repeated terminal acceptance; v2 property checks state preservation and confirmation history but not accepted terminal-operation responses",
+  "expected_four_world_observation":"old reference/target reject final COMPLETE; updated faulty reference/target accept final COMPLETE; updated differential agrees",
+  "replay_attempts":2,
+  "interpretation":"Post-outcome negative control, excluded from frozen case and selector rates. A positive finding must not be manufactured by changing the property set after observation."
+}

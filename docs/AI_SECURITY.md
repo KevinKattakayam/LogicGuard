@@ -1,0 +1,7 @@
+# AI trust boundary and security
+
+Requirement text and model output are untrusted. The provider has no shell, file, repository or gate tools. It receives only supplied source text and validated policy metadata. API keys come from environment configuration, are sent only as authorization headers, and are never stored in bundles or error messages. Live calls require an explicit user CLI flag. Normal tests make no external requests.
+
+Local validation rejects invented source spans, unsupported fields or rules, proposals claiming approval authority, excessive hypothesis sets, altered authoritative limits and malformed JSON. Offline analysis flags instruction-like content including approval, key disclosure, shell, file access and removal of duplicate-payment protection. These controls reduce prompt-injection impact through capability restriction and validation; delimiters or prompting alone are insufficient. A misleading but schema-valid suggestion can still reach a human reviewer, so approval remains mandatory.
+
+Bundle hashes identify content but are not authentication. Version 2 import rechecks source and approval bindings; stored PASS evidence is compared against the reference model and required executed subcases. A party able to rewrite all data and hashes can still forge a bundle absent signing or trusted storage. Candidate IDs and local reviewer IDs are unauthenticated labels. Signed attestations and user management are later security work.

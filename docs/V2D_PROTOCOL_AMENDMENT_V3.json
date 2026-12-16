@@ -1,0 +1,16 @@
+{
+  "affected_case_ids": [
+    "refund_dev_candidate",
+    "refund_heldout_candidate",
+    "refund_dev_reference",
+    "refund_heldout_reference",
+    "inventory_dev_reference",
+    "inventory_heldout_reference"
+  ],
+  "first_result_sha256": "fcdba2d8dbabdc8c5ce21449f8e18b722a08254e24fd971e3edaba9e171d5dbd",
+  "issue": "The V2 amendment specified one primary finding for each case. Six case/configuration pairs produce an additional orthogonal property or application discrepancy. All five methods agree with fresh recomputation; the preregistered single-label expectation was incomplete. Preserve original labels and first result. Any revised expectation table is exploratory.",
+  "original_result_preserved": true,
+  "parent_protocol_sha256": "7a5965968fa610194344a6cc42e9fbdd5042d77b8699b3fbfe79b96fd86fedee",
+  "schema_version": 3,
+  "status": "POST_OUTCOME_EXPECTATION_CORRECTION"
+}

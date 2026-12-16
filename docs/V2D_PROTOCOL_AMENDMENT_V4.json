@@ -1,0 +1,11 @@
+{
+  "correction": "Independently collect actual supported source and input identities for each revision and compare the supplied manifest; reject stale or incomplete manifests and execute fresh worlds. Preserve original result and mark rerun exploratory.",
+  "defect": "A structurally valid supplied manifest could misstate a changed candidate execution identity. The planner trusted its node digests and reused stale target observations, disagreeing with fresh recomputation.",
+  "evidence_format_note": "Captured pytest display whitespace was trimmed for Git whitespace validation; assertion, mismatch and test outcome are unchanged.",
+  "failing_regression_sha256": "a3b37ba5833fda4a87ec87ecc3b55b7a1c347410ee5efcc9ab8ab694790cb4fc",
+  "original_result_sha256": "fcdba2d8dbabdc8c5ce21449f8e18b722a08254e24fd971e3edaba9e171d5dbd",
+  "parent_protocol_sha256": "7a5965968fa610194344a6cc42e9fbdd5042d77b8699b3fbfe79b96fd86fedee",
+  "schema_version": 4,
+  "scope_note": "This does not detect arbitrary hidden dependencies outside the declared source inventory.",
+  "status": "POST_OUTCOME_CORRECTNESS_CORRECTION"
+}

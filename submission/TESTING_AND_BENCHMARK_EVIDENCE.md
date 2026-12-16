@@ -1,0 +1,5 @@
+# Testing and benchmark evidence
+
+Final repository validation and exact command/exit records are in [release readiness](../RELEASE_READINESS.md). The clean temporary checkout passed the complete backend suite, frontend tests, TypeScript check, production build, Chromium journey, and trusted signed enhanced CI. The browser recorded PASS, two BLOCKs, HOLD, cancellation, stale-revision rejection, evidence tamper rejection and post-logout denial. Screenshots are in `docs/screenshots/phase8b-*.png`.
+
+[Final results](../docs/FINAL_RESULTS.md) recomputes Phase 3 and 7 figures from preserved raw artifacts. The Phase 3 transition and Phase 7 interaction populations are separate. Their initial operation counts omit replay and diagnosis; [integrated Phase 8A measurements](../benchmarks/raw/phase8a_validation.json) include those overhead categories. Ten manually reasoned cases and both implementations' raw observations are in [the oracle worksheet](../docs/ORACLE_REVIEW_WORKSHEET.md). All defects are author-created; independent semantic review is pending.

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "kind": "AUTHOR_CREATED_V5_ENGINEERING_VALIDATION",
+  "frozen_before_v5_feature_measurement": true,
+  "scope": "Synthetic refund policy and retained local assurance records only",
+  "release_authority": false,
+  "cases": [
+    {"id": "B1", "class": "boundary", "old_limit_minor": 1000000, "new_limit_minor": 430000, "amounts_minor": [429999, 430000, 430001, 999999, 1000000, 1000001], "expectation": "below and exact thresholds follow inclusive approval; outcomes differ only above the lower and at or below the higher threshold for a fresh refund"},
+    {"id": "B2", "class": "boundary", "old_limit_minor": 430000, "new_limit_minor": 1000000, "amounts_minor": [429999, 430000, 430001, 999999, 1000000, 1000001], "expectation": "increase reverses the changed decision interval"},
+    {"id": "B3", "class": "boundary_control", "old_limit_minor": 430000, "new_limit_minor": 430000, "amounts_minor": [429999, 430000, 430001], "expectation": "fresh decisions remain equal"},
+    {"id": "E1", "class": "applicability", "expectation": "a completed report with matching current approved revision and contract identity is bound to current revision"},
+    {"id": "E2", "class": "applicability", "expectation": "a run from a prior revision remains prior-revision evidence even when policy values happen to match"},
+    {"id": "E3", "class": "applicability", "expectation": "missing report or candidate manifest gives evidence identity unavailable"},
+    {"id": "E4", "class": "observation", "expectation": "a missing actual step is missing observation, not satisfied evidence"},
+    {"id": "E5", "class": "correct_control", "expectation": "same revision, scope and contract may compare exact retained subcase identities without changing the gate verdict"},
+    {"id": "E6", "class": "comparison", "expectation": "different contract identities prevent semantic subcase equivalence claims"}
+  ],
+  "budget": {"max_boundary_amounts": 6, "max_cases_per_amount": 2, "max_reference_worlds_per_case": 2, "max_comparison_runs": 2},
+  "acceptance": ["all expected labels match", "no unsigned or simulated result gains release authority", "missing observations and prior revision evidence remain explicit", "correct control is not flagged as a defect"],
+  "limits": ["author-created labels", "bounded synthetic validation", "no external semantic review", "no statistical generalization"]
+}

@@ -1,0 +1,92 @@
+{
+  "interaction_lab": "controlled approval_bypasses_cap produced BLOCK with confirmed replay, separate from release gate",
+  "logout_mutation_status": 401,
+  "runs": [
+    {
+      "attestation_bytes": 102987,
+      "bundle_bytes": 155248,
+      "cancelled_at": null,
+      "candidate": "correct",
+      "decision": "PASS",
+      "error_code": null,
+      "finished_at": "2026-12-12T10:29:12.153570+00:00",
+      "metrics": {
+        "attestation_bytes": 102987,
+        "bundle_bytes": 155248,
+        "sign_seconds": 0.029214714999397984,
+        "worker_startup_seconds": 0.3865334987640381,
+        "worker_wall_seconds": 2.3097292430011294
+      },
+      "reason_codes": [
+        "BOUNDED_OBLIGATIONS_SATISFIED"
+      ],
+      "revision": 1,
+      "run_id": "6534765d645e404082c8326010032520",
+      "started_at": "2026-12-12 10:29:09",
+      "state": "COMPLETED"
+    },
+    {
+      "attestation_bytes": 279170,
+      "bundle_bytes": 457121,
+      "cancelled_at": null,
+      "candidate": "stale_pending",
+      "decision": "BLOCK",
+      "error_code": null,
+      "finished_at": "2026-12-12T10:29:15.802779+00:00",
+      "metrics": {
+        "attestation_bytes": 279170,
+        "bundle_bytes": 457121,
+        "sign_seconds": 0.05379356899902632,
+        "worker_startup_seconds": 0.4636566638946533,
+        "worker_wall_seconds": 2.487175717000355
+      },
+      "reason_codes": [
+        "CONFIRMED_SEMANTIC_VIOLATION"
+      ],
+      "revision": 1,
+      "run_id": "7442be2981824b62bce59686a852c923",
+      "started_at": "2026-12-12 10:29:13",
+      "state": "COMPLETED"
+    },
+    {
+      "attestation_bytes": 0,
+      "bundle_bytes": 0,
+      "cancelled_at": null,
+      "candidate": "correct",
+      "decision": "HOLD",
+      "error_code": null,
+      "finished_at": "2026-12-12T10:29:21.704722+00:00",
+      "metrics": {
+        "attestation_bytes": 0,
+        "bundle_bytes": 0,
+        "sign_seconds": 0.0,
+        "worker_startup_seconds": 0.5046474933624268,
+        "worker_wall_seconds": 2.3200426880011946
+      },
+      "reason_codes": [
+        "UNRESOLVED_INTENT"
+      ],
+      "revision": 2,
+      "run_id": "7815a544e088424da50e7d53fb449b16",
+      "started_at": "2026-12-12 10:29:19",
+      "state": "COMPLETED"
+    },
+    {
+      "attestation_bytes": 0,
+      "bundle_bytes": 0,
+      "cancelled_at": "2026-12-12 10:29:22",
+      "candidate": "correct",
+      "decision": null,
+      "error_code": null,
+      "finished_at": "2026-12-12 10:29:22",
+      "metrics": null,
+      "reason_codes": [],
+      "revision": 2,
+      "run_id": "09800789cfdd43a8a9501aeb15d5b723",
+      "started_at": "2026-12-12 10:29:22",
+      "state": "CANCELLED"
+    }
+  ],
+  "schema_version": 1,
+  "source": "final real local Chromium workflow and persisted SQLite run records"
+}

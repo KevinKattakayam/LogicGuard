@@ -1,0 +1,7 @@
+# Controlled counterfactual diagnosis
+
+The confirmed candidate transition is world F. The diagnostic engine next tests world E (old implementation on the same transition), then C (candidate fixed old), then D (candidate fixed new) when each is declared compatible and budget remains. Fixed new activates the approved new policy before all business operations; fixed old never activates. They are evaluated using the same approved oracle, not compared directly with transition expectations. The benchmark also runs old fixed worlds A and B for an exhaustive compatible-world comparison.
+
+Each experiment records implementation identity, selected world, reason, completion, discrepancy and raw observations. E distinguishes candidate-only association from failure seen in both implementations. C and D distinguish activation-boundary association from fixed-policy failure. A world that cannot execute remains INCOMPATIBLE and its associated hypothesis unresolved. The current implementation uses a correct demo service and injected variant as a controlled intervention, not independent production releases. It reports associations, not source-code root causes or numerical confidence.
+
+Historical-state, policy-value and provenance alternatives remain unresolved unless the available observations support a narrower claim. Application-reported provenance is compared with oracle provenance and ledger/record effects; a provenance mismatch alone is not described as financial loss.

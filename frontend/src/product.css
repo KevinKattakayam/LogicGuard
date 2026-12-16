@@ -1,0 +1,36 @@
+/* Shared workspace presentation. Semantic states retain their existing classes. */
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#17253a;background:#f4f6fa;line-height:1.5}
+.mono,code,pre{font-family:ui-monospace,"Cascadia Mono",monospace;overflow-wrap:anywhere}
+:where(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+.skip-link{position:fixed;top:8px;left:8px;z-index:20;padding:10px;background:white;color:#143e87;transform:translateY(-150%)}
+.skip-link:focus{transform:none}
+.sidebar{background:#152238;width:224px;flex-basis:224px;overflow:auto}
+.brand{padding:20px 16px}.brand-mark{border-color:#a6c5ff;color:#d6e4ff;letter-spacing:-.05em}.brand small,.sidebar-foot small{color:#b5c4d9}
+.nav-item{color:#d0daea;padding:8px 12px;min-height:38px}.nav-item:hover,.nav-item.active{background:#283d5d}.nav-item.active{box-shadow:inset 3px 0 #a5c6ff}.nav-icon{display:none}
+.topbar{height:auto;min-height:52px;padding:8px 24px;gap:12px}.crumb,.top-meta{color:#46566c;overflow-wrap:anywhere}.env-pill{background:#eef3fc;color:#294a7f;border-color:#d7e1f3}
+.content{padding:24px clamp(14px,3vw,36px) 56px;max-width:1400px}
+.heading{margin-bottom:20px}.heading h1{font-size:1.65rem;letter-spacing:-.03em}.heading p,.muted,.empty,.list-row small{color:#4a5b70}
+.eyebrow{color:#425c80;letter-spacing:.1em}.panel{border-color:#dce3ed;border-radius:8px;box-shadow:none;padding:clamp(14px,2vw,22px);margin-bottom:14px}
+.primary{background:#244fa5;border-color:#244fa5}.primary:hover:not(:disabled){background:#1a3e89}.secondary,.text-button{color:#234b91}.text-button{min-height:34px}
+.badge{white-space:normal;overflow-wrap:anywhere;letter-spacing:.03em}.badge.hold,.badge.unresolved,.badge.running{color:#754708}.badge.block,.badge.failed{color:#962d2b}
+th{color:#40536c}td,th{overflow-wrap:anywhere}.table-scroll{max-width:100%;overflow:auto}.table-scroll:focus-visible{outline-offset:-3px}
+.empty{text-align:left;padding:18px 0}.empty h3{margin:0 0 4px}.empty p{margin:0;max-width:55ch}
+.auth-screen{background:#eef2f8}.auth-card{box-shadow:none;border:1px solid #d2dceb;border-radius:10px}.auth-card .brand{padding:0 0 18px}
+.finding .comparison{margin:14px 0}.finding .comparison>div{border-radius:6px}.finding .expected,.finding .actual{background:#f5f7fb}
+.workspace-state{font-size:.85rem;color:#46566c;margin:0 0 14px}
+.public-main{max-width:970px;margin:auto;padding:32px 20px}.public-main input[type=range]{width:min(100%,32rem);display:block;margin:12px 0}.public-main .panel-title{flex-wrap:wrap}
+@media(max-width:900px){.sidebar{width:184px;flex-basis:184px}}
+@media(max-width:760px){.shell{display:block}.sidebar{width:100%;height:auto;min-height:0;position:static;overflow:visible}.sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px;padding-bottom:8px}.nav-group{grid-column:1/-1}.sidebar-foot{padding:8px 14px}.topbar{position:static;padding:8px 14px}.top-meta{display:none}.heading,.panel-title{flex-wrap:wrap}.heading{align-items:start}.form-grid,.two-col{grid-template-columns:minmax(0,1fr)}}
+.trust-records{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start;gap:12px;margin:12px 0}
+.trust-records>label{min-width:0}.trust-records .subpanel{margin:0}
+@media(max-width:900px){.trust-records{grid-template-columns:minmax(0,1fr)}}
+.diff .changed-value{background:#eef4ff;color:#234b91;font-weight:700}
+.nav-group{color:#b5c4d9}
+:where(.file-input,.run-controls,.form-grid) :where(input,select,textarea){min-width:0;max-width:100%}
+/* Keep interpretation columns readable and keyboard-scrollable on compact screens. */
+.mcap-panel .table-scroll table{min-width:740px}
+/* Keep account controls legible against the dark navigation surface. */
+.sidebar-foot .logout{color:#cedfff}
+.sidebar :focus-visible{outline-color:#b4d2ff}
+.auth-card .auth-brand{padding:10px 12px;margin-bottom:10px}
+@media(max-width:1000px){.v4-guide li{flex-wrap:wrap}}

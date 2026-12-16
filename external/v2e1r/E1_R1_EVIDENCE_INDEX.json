@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "case_id": "OSCAR_E1_R1_FRESH_ORDER",
+  "title": "Repeated cancellation against a shared Oscar stock record",
+  "status": "COMPLETED_UNSIGNED_RESEARCH",
+  "release_authority": false,
+  "origin": "Authentic Oscar source revisions; owner-run, retrospective, author-designed custom histories",
+  "evidence_root": "PRIVATE_EVIDENCE_UNAVAILABLE",
+  "frozen_protocol": "external/v2e1r/frozen-protocol.json",
+  "frozen_protocol_sha256": "11fdda19000bc51143e698e281555f80fadd3a1dbf4ea9988a98467f15c4a313",
+  "runner_sha256": "576b2d8fdcdf52f9369d6e81b40294d31681edf71afb0eac18f4713461ba39d5",
+  "admission_summary": "admission-summary.json",
+  "admission_summary_sha256": "552a7aded1a246dac5979ad86cede478d4cd4d930ea1a63d9af0f93402812295",
+  "execution_summary": "reproduction-validation.json",
+  "execution_summary_sha256": "fb126bc0feedbc642882995155a85d6e260d20462433b9345cc8bff299d205c8",
+  "post_execution_supplement": "external/v2e1r/E1_R1_POST_EXECUTION_SUPPLEMENT.sha256",
+  "supplement_status": "Created after execution; binds previously unhashed local logs and resource records. It is not execution-time attestation.",
+  "revision_roles": [
+    {
+      "label": "A",
+      "commit": "2ea0c35cfaa390d738858f13b7a32c9d46cea9d3",
+      "role": "pre-4260"
+    },
+    {
+      "label": "B",
+      "commit": "49206906267eaba5c216cd5756b0987605a71e50",
+      "role": "direct child, post-4260"
+    },
+    {
+      "label": "C0",
+      "commit": "9c6cc48e166f5bc68447242063a9577ee5ba2df0",
+      "role": "later fresh-order control; not #4315 isolation"
+    },
+    {
+      "label": "C",
+      "commit": "c818efbe5bee479ff1ea93667bcdfec6e7b7c547",
+      "role": "later fresh-order control; not #4315 isolation"
+    }
+  ],
+  "execution": {
+    "revision_commands_passed": 4,
+    "upstream_admission_tests_per_revision": 1,
+    "custom_django_tests_per_revision": 10,
+    "history_records": 40,
+    "fresh_replay_pairs": 20,
+    "agreeing_replay_pairs": 20,
+    "manifested_execution_json_files": 48,
+    "validation_errors": 0,
+    "unresolved_primary_histories": 0
+  },
+  "semantic_observation": {
+    "history": "H3",
+    "revision": "A",
+    "operation": "second direct cancel_stock_allocations(A)",
+    "shared_stock_record": true,
+    "orders": "A placed 3, B placed 4 against the same stock record",
+    "aggregate_sequence_observed": [
+      7,
+      4,
+      1
+    ],
+    "aggregate_sequence_expected": [
+      7,
+      4,
+      4
+    ],
+    "physical_stock_sequence": [
+      100,
+      100,
+      100
+    ],
+    "finding_records": 2,
+    "distinct_scenario_findings": 1,
+    "classification": "REPRODUCED_AUTHOR_DERIVED_SEMANTIC_VIOLATION_CANDIDATE"
+  },
+  "controls": [
+    {
+      "history": "H1",
+      "result": "conformed on A, B, C0 and C"
+    },
+    {
+      "history": "H2",
+      "result": "conformed on A, B, C0 and C"
+    },
+    {
+      "history": "H4_BASE_STATUS",
+      "result": "base status-handler control conformed; no merchant workflow claim"
+    },
+    {
+      "history": "H5",
+      "result": "partial-consumption control conformed on A, B, C0 and C"
+    },
+    {
+      "history": "H3",
+      "result": "B, C0 and C preserved four units for order B"
+    }
+  ],
+  "logicguard_attributable_detection_count": 0,
+  "limitations": [
+    "The two A/H3 records repeat one scenario, not independent defects.",
+    "H3 invokes the allocation API directly; the release-note paid-status merchant workflow was not reproduced.",
+    "Revision A has no per-line allocation field; B ownership is inferred from closed-fixture aggregate conservation.",
+    "The conservation requirement is author-derived from order-owned allocation, not independently approved merchant policy.",
+    "C0/C fresh-order controls do not evaluate #4315 historical migration; E1-R2/H6 remains pending.",
+    "Local hashes identify content but do not attest the Docker daemon, image execution or independent human review.",
+    "This custom harness did not run LogicGuard's CTDWS or oracle-audited relational engines."
+  ]
+}

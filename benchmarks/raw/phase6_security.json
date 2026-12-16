@@ -1,0 +1,89 @@
+{
+  "limitations": [
+    "Synthetic local fixtures",
+    "Subprocess worker shares host user; no container isolation",
+    "Signing key and trust root are local test files outside repository"
+  ],
+  "measured_at": "2026-12-12",
+  "runs": [
+    {
+      "candidate": "correct",
+      "candidate_manifest_digest": "b10479ad22931130e3ad553c096729f7012d8a5e1fca5bb54e33a9fa89031c17",
+      "decision": "PASS",
+      "metrics": {
+        "attestation_bytes": 102601,
+        "bundle_bytes": 155239,
+        "sign_seconds": 0.02591188899896224,
+        "worker_startup_seconds": 0.38641858100891113,
+        "worker_wall_seconds": 0.7239121210004669
+      },
+      "reason_codes": [
+        "BOUNDED_OBLIGATIONS_SATISFIED"
+      ],
+      "run_id": "df8eb53254604facbdc3be96697dc562",
+      "state": "COMPLETED",
+      "stored_attestation_bytes": 102601,
+      "stored_bundle_bytes": 155239,
+      "trusted_release_eligible_for_current_identity": true,
+      "trusted_release_eligible_for_measured_identity": true,
+      "verification_seconds": {
+        "median": 0.011090669999248348,
+        "samples": [
+          0.018557648998466902,
+          0.0108811539994349,
+          0.011090669999248348
+        ]
+      }
+    },
+    {
+      "candidate": "stale_pending",
+      "candidate_manifest_digest": "8210f0407500132c83c7d00081ee3a5a518844be77b878627765c17834744b3e",
+      "decision": "BLOCK",
+      "metrics": {
+        "attestation_bytes": 278788,
+        "bundle_bytes": 457116,
+        "sign_seconds": 0.025152650001473376,
+        "worker_startup_seconds": 0.2756643295288086,
+        "worker_wall_seconds": 0.6492678030008392
+      },
+      "reason_codes": [
+        "CONFIRMED_SEMANTIC_VIOLATION"
+      ],
+      "run_id": "b250d78d45394c8a945e640c3f0483fa",
+      "state": "COMPLETED",
+      "stored_attestation_bytes": 278788,
+      "stored_bundle_bytes": 457116,
+      "trusted_release_eligible_for_current_identity": false,
+      "trusted_release_eligible_for_measured_identity": false,
+      "verification_seconds": {
+        "median": 0.018265656000949093,
+        "samples": [
+          0.02020305800033384,
+          0.018142285000067204,
+          0.018265656000949093
+        ]
+      }
+    },
+    {
+      "candidate": "correct",
+      "candidate_manifest_digest": "b10479ad22931130e3ad553c096729f7012d8a5e1fca5bb54e33a9fa89031c17",
+      "decision": "HOLD",
+      "metrics": {
+        "attestation_bytes": 0,
+        "bundle_bytes": 0,
+        "sign_seconds": 0.0,
+        "worker_startup_seconds": 0.2756221294403076,
+        "worker_wall_seconds": 0.5627555500013841
+      },
+      "reason_codes": [
+        "UNRESOLVED_INTENT"
+      ],
+      "run_id": "5d12785e3d8a4bff8d5cc484322fd12b",
+      "state": "COMPLETED",
+      "stored_attestation_bytes": 0,
+      "stored_bundle_bytes": 0
+    }
+  ],
+  "schema_version": 1,
+  "source": "final local Chromium workflow and SQLite run records"
+}

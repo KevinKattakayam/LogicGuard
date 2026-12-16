@@ -1,0 +1,16 @@
+{
+  "schema_version":3,
+  "status":"POST_OUTCOME_EXPLORATORY_COMPOUND_HISTORY",
+  "parent_protocol_sha256":"21ad72d582655e17a16c8184ccf16aadca93a2ede77016ed008d9b60c19c8c57",
+  "enriched_result_sha256":"1455372c47e3a2bfdb002eef7e94389876dcaf7e83448f93900ddac8547a9b5e",
+  "methodological_disclosure":"The primary protocol froze mechanisms and rubric but did not explicitly list every expected fault classification. Primary comparative outcomes are exploratory, not confirmatory.",
+  "scenario":"receive q; reserve q; confirm; fulfil floor(q/2); retry same shipment; cancel remaining; observe",
+  "configurations":[{"id":"development","q":8},{"id":"same_author_heldout","q":13}],
+  "candidate_worlds":[
+    {"candidate":"correct","expected":"BOUNDED_AGREEMENT"},
+    {"candidate":"DUPLICATE_RETRY","expected":"APPLICATION_DISCREPANCY"},
+    {"candidate":"RELEASE_ORIGINAL","expected":"APPLICATION_DISCREPANCY"}
+  ],
+  "replay_attempts":2,
+  "interpretation":"Post-outcome exploratory follow-up; not pooled with primary frozen fault or selector rates."
+}

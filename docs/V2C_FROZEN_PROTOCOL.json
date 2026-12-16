@@ -1,0 +1,47 @@
+{
+  "schema_version":1,
+  "phase":"V2-C",
+  "freeze_status":"before_candidate_fault_outcomes",
+  "scope":"UNSIGNED_EXPERIMENTAL_ONLY",
+  "source_semantics":"docs/V2C_PREIMPLEMENTATION_ASSESSMENT.md",
+  "parent_v2b_commit":"848127f53d9330b4480227c974ad8e475f697612",
+  "refund_pairs":[
+    {"id":"refund_dev","partition":"development","previous_limit_minor":1000000,"updated_limit_minor":500000,"aggregate_cap_minor":2000000},
+    {"id":"refund_heldout","partition":"same_author_held_out","previous_limit_minor":900000,"updated_limit_minor":400000,"aggregate_cap_minor":2000000}
+  ],
+  "inventory_pairs":[
+    {"id":"inventory_dev","partition":"development","receipt":8,"old_rule":"FULL_ONLY","new_rule":"PARTIAL_ALLOWED"},
+    {"id":"inventory_heldout","partition":"same_author_held_out","receipt":13,"old_rule":"FULL_ONLY","new_rule":"PARTIAL_ALLOWED"}
+  ],
+  "refund_witnesses":["CHANGE_BOUNDARY","PRESERVED_APPROVAL","TERMINAL_COLLATERAL","OWNERSHIP_PRESERVED","PRIOR_APPROVAL_INTERACTION"],
+  "inventory_witnesses":["CHANGE_PARTIAL","PRESERVED_FULL","OWNER_PRESERVED","UNCONFIRMED_NEGATIVE","PARTIAL_RETRY_CANCEL_INTERACTION","CANCEL_PRESERVED"],
+  "case_matrix":[
+    {"id":"refund_expected","domain":"refund","witness":"CHANGE_BOUNDARY","old_target":"correct","new_target":"correct","new_reference":"correct","expected_findings":["EXPECTED_CHANGE"]},
+    {"id":"refund_missing","domain":"refund","witness":"CHANGE_BOUNDARY","old_target":"correct","new_target":"stale_pending","new_reference":"correct","expected_findings":["MISSING_CHANGE"]},
+    {"id":"refund_regression","domain":"refund","witness":"TERMINAL_COLLATERAL","old_target":"correct","new_target":"reopen_rejected","new_reference":"correct","expected_findings":["UNINTENDED_REGRESSION"]},
+    {"id":"refund_inherited","domain":"refund","witness":"TERMINAL_COLLATERAL","old_target":"reopen_rejected","new_target":"reopen_rejected","new_reference":"correct","expected_findings":["INHERITED_VIOLATION"]},
+    {"id":"refund_resolved","domain":"refund","witness":"TERMINAL_COLLATERAL","old_target":"reopen_rejected","new_target":"correct","new_reference":"correct","expected_findings":["RESOLVED_PRIOR_VIOLATION"]},
+    {"id":"refund_reference_output","domain":"refund","witness":"TERMINAL_COLLATERAL","old_target":"correct","new_target":"correct","new_reference":"REOPEN_REJECTED_OUTPUT","expected_findings":["ORACLE_CONFLICT"]},
+    {"id":"refund_shared","domain":"refund","witness":"TERMINAL_COLLATERAL","old_target":"correct","new_target":"reopen_rejected","new_reference":"REOPEN_REJECTED_OUTPUT","expected_findings":["SHARED_SEMANTIC_VIOLATION"]},
+    {"id":"refund_preserved","domain":"refund","witness":"PRESERVED_APPROVAL","old_target":"correct","new_target":"correct","new_reference":"correct","expected_findings":["BOUNDED_PRESERVATION"]},
+    {"id":"inventory_expected","domain":"inventory","witness":"CHANGE_PARTIAL","old_target":"correct","new_target":"correct","new_reference":"correct","expected_findings":["EXPECTED_CHANGE"]},
+    {"id":"inventory_missing","domain":"inventory","witness":"CHANGE_PARTIAL","old_target":"correct","new_target":"FULL_ONLY","new_reference":"correct","expected_findings":["MISSING_CHANGE"]},
+    {"id":"inventory_regression","domain":"inventory","witness":"OWNER_PRESERVED","old_target":"correct","new_target":"SKIP_OWNER","new_reference":"correct","expected_findings":["UNINTENDED_REGRESSION"]},
+    {"id":"inventory_inherited","domain":"inventory","witness":"OWNER_PRESERVED","old_target":"SKIP_OWNER","new_target":"SKIP_OWNER","new_reference":"correct","expected_findings":["INHERITED_VIOLATION"]},
+    {"id":"inventory_resolved","domain":"inventory","witness":"OWNER_PRESERVED","old_target":"SKIP_OWNER","new_target":"correct","new_reference":"correct","expected_findings":["RESOLVED_PRIOR_VIOLATION"]},
+    {"id":"inventory_reference","domain":"inventory","witness":"UNCONFIRMED_NEGATIVE","old_target":"correct","new_target":"correct","new_reference":"CONFIRM_BYPASS","expected_findings":["ORACLE_CONFLICT"]},
+    {"id":"inventory_shared","domain":"inventory","witness":"UNCONFIRMED_NEGATIVE","old_target":"correct","new_target":"CONFIRM_BYPASS","new_reference":"CONFIRM_BYPASS","expected_findings":["SHARED_SEMANTIC_VIOLATION"]},
+    {"id":"inventory_preserved","domain":"inventory","witness":"PRESERVED_FULL","old_target":"correct","new_target":"correct","new_reference":"correct","expected_findings":["BOUNDED_PRESERVATION"]}
+  ],
+  "expected_property_applicability":{"refund":"REJECTED_TERMINAL on terminal witness; other V2-A property checks where applicable","inventory":"TEMPORAL_CONFIRM_BEFORE_FULFIL on successful FULFILL; V2-B algebraic properties on every complete history"},
+  "specification_alternatives":["refund_pending_creation_policy","inventory_full_only_after_change","inventory_confirmation_bypass"],
+  "selectors":["fixed","seeded_random","bounded_exhaustive","obligation_directed","delta_directed"],
+  "seeds":[7,19,43],
+  "history_budgets":[1,3,6],
+  "max_operations_per_history":12,
+  "replay_attempts":2,
+  "stopping_rule":"Stop on first distinguishing complete history or budget exhaustion; retain unresolved/unsupported results.",
+  "evaluation_metrics":["expected_findings_match","correct_controls","common_mode_detected","common_mode_missed","histories","reference_operations","candidate_operations","first_discrepancy_cost","planning_seconds","execution_seconds","replay_seconds","peak_rss_bytes"],
+  "comparison_conditions":"Equal-information selectors receive public domain/delta/witness categories only; no hidden fault identity. Mutation-assisted selection is reported separately and may see mutated clause identity.",
+  "limits":"Author-created contracts, faults and same-author held-out values; no independent semantic review, release authority, concurrency or production system."
+}

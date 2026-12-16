@@ -1,0 +1,11 @@
+# Phase 4 evaluation
+
+Reproduce with `/tmp/logicguard-venv/bin/python -m benchmarks.phase4`. The raw results are in `benchmarks/raw/phase4.json`; earlier Phase 2 and Phase 3 benchmark files are unchanged.
+
+Ten synthetic requests were labelled manually for supported analyzer and experiment outcomes: four development cases and six held-out wording/configuration cases. Observed analysis labels matched 10/10 expected labels; experiment status labels matched 10/10. Six distinguishing experiments were selected using 46 reference executions. One increasing-limit case was PARTIAL because approved preservation and rechecking were not separated under its bound. One same-limit approved-only case was BOUNDED_EQUIVALENT after two reference executions. These are author-created synthetic cases, not production accuracy or independent AI evaluation.
+
+A scripted provider fixture was accepted; unsupported field, fabricated citation and attempted approval responses were rejected; a mock timeout returned `PROVIDER_TIMEOUT_OR_NETWORK`. All five provider cases were scripted transport and validation tests, not real LLM predictions. No live provider request occurred, so no live-model accuracy, latency or token-use claim is available. The first-valid comparison uses the same candidate evaluations and is recorded separately in the raw file; it can leave more hypothesis pairs unresolved when multiple ambiguity fields interact.
+
+Offline reviewed intent and explicit approved-contract mode both route to the same CTDWS gate. The sample offline review yields PASS for the correct demo service and BLOCK for the controlled stale-pending fault. Unreviewed intent yields HOLD. The reported outcomes are limited to the supported refund grammar and synthetic fixtures.
+
+Across the ten cases, greedy selection retained five unresolved hypothesis pairs and selected six experiments. First-valid selection retained nine unresolved pairs and selected four experiments. Both used 46 reference executions to evaluate candidate outcomes per run; this comparison shows partition coverage, not cheaper reference computation. Unresolved pairs include bounded semantic alternatives whose observable outcomes did not separate in the supported scenarios.

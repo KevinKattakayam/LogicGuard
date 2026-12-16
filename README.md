@@ -1,41 +1,121 @@
-# LogicGuard external evaluation — Oscar feasibility pilot
+# LogicGuard
 
-Private, standalone retrospective reproduction harness. **No LogicGuard implementation is included.** No external execution or defect finding is established by this commit.
+## V10.1 competition development candidate
 
-## Scope and provenance
+The local workspace keeps the existing assurance and evidence flow. The separate static judge demonstration provides one bounded approval-limit comparison and labeled retained V10 outcomes. See the [delivery guide](docs/V10_1_DELIVERY.md) for setup, deployment, the public/private capability matrix, acceptance and the presenter sequence. The V10 results below describe the accepted predecessor.
 
-The source is public Django Oscar, pinned to these exact commits:
+LogicGuard is a local workspace for reviewing a refund-policy change and checking how an application behaves while the policy switches. A reviewer approves a typed business contract; LogicGuard then executes bounded transition traces against an independent reference model and a separate SQLite candidate. The resulting scoped decision is **PASS**, **HOLD**, or **BLOCK**, with replayable evidence. It verifies supported business effects rather than scanning source code for generic vulnerabilities.
 
-| Label | Revision | Role |
-|---|---|---|
-| A | 2ea0c35cfaa390d738858f13b7a32c9d46cea9d3 | Parent of PR #4260 integration |
-| B | 49206906267eaba5c216cd5756b0987605a71e50 | PR #4260 per-line allocation tracking |
-| C | c818efbe5bee479ff1ea93667bcdfec6e7b7c547 | PR #4315 follow-up migration and non-null field |
+**In 30 seconds:** a team lowers a refund approval limit while some refunds are already pending. LogicGuard helps the reviewer choose the governing rule, approve its exact contract revision, exercise the transition against an allowlisted synthetic candidate, and inspect the resulting state, ledger, replay and signed evidence. Advisory policy simulations, clarification planning, trust links and research cannot issue a release decision. The current prototype targets local engineering, QA and policy review; no production customer or independent business-semantic approval is claimed.
 
-- [Release notes](https://docs.oscarcommerce.com/en/latest/releases/v3.2.5.html)
-- [PR #4260](https://github.com/django-oscar/django-oscar/pull/4260)
-- [PR #4315](https://github.com/django-oscar/django-oscar/pull/4315)
-- [Upstream integration test](https://github.com/django-oscar/django-oscar/blob/49206906267eaba5c216cd5756b0987605a71e50/tests/integration/order/test_event_handler.py)
+```mermaid
+flowchart LR
+    Reviewer[Authenticated reviewer] --> Intent[Intent and policy review]
+    Intent --> Contract[Approved typed revision]
+    Contract --> Run[Bounded reference and synthetic candidate run]
+    Run --> Gate[Existing scoped PASS / HOLD / BLOCK gate]
+    Gate --> Evidence[Retained bundle and optional signed envelope]
+    Evidence --> Review[Advisory trust links, inspector and unsigned dossier]
+    Research[Read-only Research Lab] --> Review
+```
 
-The integrated C is 37 commits ahead of B; changes between B and C are **not** isolated to #4315. C's actual first parent is 9c6cc48e166f5bc68447242063a9577ee5ba2df0. The comparison is a revision-chain observation, not causal attribution or proof of completeness. Upstream releases, patch descriptions and test code are external provenance; the specific projection expectation is locally authored and defect-informed.
+**Stack:** Python/FastAPI orchestration, typed contracts and deterministic reference semantics; SQLite persistence and synthetic candidate; React/TypeScript frontend; pytest, Vitest and Chromium Playwright validation. The local worker is a host-user subprocess, **not** a security sandbox. [Architecture and trust boundaries](docs/ARCHITECTURE.md) · [final V10 validation](docs/V10_RELEASE_STATUS.md) · [five-minute demonstration](docs/COMPETITION_DEMO_5_MIN.md).
 
-The common application operation is EventHandler.cancel_stock_allocations. Authentic upstream test factories place two orders sharing one stock record (3 and 4 units, physical stock 20). After initial placement allocated stock must be 7. Cancelling A should preserve B's 4 units; a second cancellation must not release B's allocation under the proposed conservation property. The old path may decrease the aggregate to 1, which still satisfies a trivial non-negativity check. This is an unexecuted hypothesis, not a result.
+For a judge's comparison of strengths, limits and likely questions, see the [V10 jury brief](submission/V10_JURY_BRIEF.md). The [AI and open-source disclosure](submission/AI_AND_OPEN_SOURCE_DISCLOSURE.md) describes tool use and dependency attribution; LogicGuard’s original project code is licensed under [Apache 2.0](LICENSE).
 
-The base status handler only calls order.set_status. A separate configured Paid/Cancelled pipeline permits reopening, and the composed status/cancellation history explicitly invokes the actual cancellation operation. It is **not** a claim to reproduce an unspecified production shop's dashboard customization. A status-only control checks that assumption. Native histories: single, both, repeat, status-only, reopen, partial consume then cancel. Legacy histories: place real orders in A, then migrate the actual SQLite fixture to B and C; no manufactured NULL field assignment. Two independently initialized order fixtures per revision; individual histories run on fresh copies. All snapshots identify observed line fields as available or unavailable.
+The V3 review path links the validated old and new policy fields to supported refund obligations, then shows each retained required subcase and its evidence status beside the existing gate decision. An offline evidence-gap summary explains missing approval or observations. A downloadable **unsigned** review JSON is useful in pull-request discussion; signed assurance evidence remains a separate artifact. See [V3 review workspace](docs/V3_REVIEW_WORKSPACE.md).
 
-## Manual admission and execution
+The V4 [Business Change Decision Studio](docs/V4_DECISION_STUDIO.md) adds bounded, reference-only policy comparison for synthetic refund amounts; a history of actual contract revisions; exact obligation-to-observation traceability; and a guided path through the existing release workflow. The Release Readiness Passport remains an unsigned review of the existing gate decision. Simulation, retained research and report presentation cannot approve a contract or authorize a release.
 
-1. Confirm the repository is private, Actions enabled, included allowance available, and a suitable spending restriction configured. No paid usage is authorized by this repository.
-2. Inspect the workflow and scripts. The workflow has **only workflow_dispatch**, with an explicit confirmation input defaulting to false. No push, schedule, pull-request or repository-dispatch trigger.
-3. If separately authorized, choose Actions > Oscar external revision-chain pilot > Run workflow, check the confirmation input, and run once on main. One standard hosted Ubuntu job, 20-minute job timeout, seven-day artifact retention. These limits are not a billing guarantee; verify allowance before dispatch.
-4. Download the evidence artifact even if the job fails. Verify SHA256SUMS, inspect summary.json and raw JSON/logs. A successful job means observations were collected consistently, **not** that a bug or research hypothesis was proven. Operation exceptions remain unresolved; setup failures and incomplete/unstable evidence must not become semantic detections.
+V5 adds a [decision boundary explorer and version-specific evidence review](docs/V5_EVIDENCE_REVIEW.md). It runs the existing reference evaluator immediately below, at and above each supported threshold, then distinguishes current approved-revision evidence from prior or incomplete records. The Passport can compare two stored runs and order advisory review tasks. These views do not execute a candidate or change the gate verdict.
 
-The first run is a compatibility and execution-admission attempt. The workflow, Python harness and dependency constraints have not yet been executed. Python 3.11 and Django 4.2.11 are chosen to match the inspected upstream test matrix. Other direct dependency constraints are based on upstream setup.py; actual resolved versions are captured in pip-freeze.txt, not a pre-validated complete hash lock. The runner installs dependencies once, imports each authentic pinned source checkout via PYTHONPATH, verifies imports and source identities, and uses the same environment for every revision. No upstream business logic is changed. A passing upstream control is required on each source revision. SQLite is sequential only; no concurrency or other database claims.
+V6 adds a [bounded subscription policy comparison](docs/V6_SUBSCRIPTION_EXPERIMENT.md) in Research Lab. It reuses typed validation, authenticated read-only API access and responsive evidence presentation for seven fixed membership histories. It is **reference-only and experimental**: there is no subscription candidate, approved contract or release verdict. The refund workflow remains the only authoritative domain; [independent semantic review](docs/INDEPENDENT_SEMANTICS_REVIEW_PACKET.md) remains pending for both synthetic domains.
 
-A GitHub-hosted disposable VM is the intended execution boundary, not per-process security sandboxing. The runner does not inject repository secrets or retain checkout credentials; child environments are allowlisted. Public source and dependency retrieval use network access, and this workflow does not establish egress isolation. Do not add secrets, private data, payment integrations or production credentials. Upstream code and historical packages should be treated as untrusted and reviewed before dispatch. No vendored third-party source is committed.
+V7 adds an **experimental clarification view** beside the existing refund simulator and subscription Research Lab case. It compares finite reference outcomes under supported interpretations and finds a minimum question set only within the declared catalogue and budget. The [author-controlled MCAP study](docs/MCAP_EXPERIMENT.md) retains its original protocol, a post-result budget amendment and all raw results. Its amended result found a benefit over an irrelevant-first question order but tied fixed relevant and greedy ordering on this tiny pool. It does not approve a contract, establish general question savings or change the release gate. The [accepted V7 guarded run](docs/V8_BASELINE.md) passed 249 backend and 30 frontend tests, build, both Chromium journeys and twelve responsive checks.
 
-## Scientific boundaries
+V8 adds an [advisory policy review](docs/V8_ADVISORY_REVIEW.md): compare two supported interpretations while changing one declared assumption, record revision-bound feedback under the authenticated local principal, and export an unsigned dossier for a retained run. Feedback is not contract approval or proof of independent human signoff. The existing signed evidence and refund release gate are unchanged. A separate frozen eight-case abstract MCAP study found one question saving against an irrelevant-first order and ties with fixed relevant and greedy schedules on all complete cases; it does not establish general superiority. The [accepted V8 guarded run](docs/V8_ACCEPTANCE.md) passed 255 backend tests, 32 frontend tests, build, both Chromium journeys and twelve responsive checks.
 
-This is assisted retrospective upstream reproduction (prior exposure to issues, patches and hypotheses). It is not a blinded test, independent human assessment, four-world contract-evolution experiment, LogicGuard detection result or selector comparison. A stable-contract bug fix is not an intended policy change. The observed projections are partial; exceptions, unavailable observations and semantic ambiguity require review. A corrected comparator is not a complete oracle. Evidence is unsigned and out of authoritative scopes. No claims of production readiness, general accuracy, novelty or superiority.
+A concrete case: the approval limit falls from ₹10,000 to ₹5,000. A refund created before activation may be approved under the old or active policy, depending on the reviewed clause. A prior approval may survive, yet a new payout must still obey the active account cap. LogicGuard constructs the activation boundary, checks the resulting records and ledger, and blocks a replay-confirmed violation.
 
-No adapter, baseline comparisons, CI integration into LogicGuard or subsequent phase is authorized. The protected local LogicGuard checkpoints remain outside this repository.
+For teams changing financial workflows, fixed-policy regression checks each snapshot but can miss the transition between them; schema tests check response shape without deciding the governing business rule. A standalone semantic property can expose a shared reference/candidate mistake, but it cannot choose an ambiguous policy interpretation for a reviewer. LogicGuard links reviewed intent, transition witnesses, independent observations, replay and a bounded release decision. Its four-world and oracle-audit studies provide additional unsigned research evidence, not release authority.
+
+## Four technical contributions
+
+1. **Contract-Directed Transition-Distinguishing Witness Synthesis (CTDWS)** constructs bounded traces around policy activation and checks lifecycle, ledger and policy-provenance effects against an independent reference model.
+2. **Executable Intent Disambiguation** turns supported requirement ambiguities into typed hypotheses and reference-derived experiments. An authenticated local reviewer chooses the interpretation and approves the exact revision.
+3. **Adaptive Counterfactual Diagnosis** uses confirmed replay, witness reduction and bounded alternative worlds to report supported associations for a semantic discrepancy.
+4. **Interaction-Directed Temporal Witness Synthesis** extends CTDWS with required compound probes for preserved approvals and active caps, cross-account capacity and payment-time rechecking.
+
+The contribution is the proposed mechanisms and their integration in a scoped release workflow. The implementation also provides one authoritative [PASS/HOLD/BLOCK gate](docs/RELEASE_ASSURANCE_GATE.md), version 3 Ed25519 evidence, a trusted semantic reader, an authenticated dashboard and local CI. These mechanisms build on established verification, testing and cryptographic techniques; no claim is made that every underlying technique is new.
+
+The optional external model can suggest intent hypotheses; it cannot approve contracts or set release verdicts. A separate, owner-authorized [Phase 11B live study](docs/PHASE11B_LIVE_EVALUATION.md) used one model on fourteen synthetic cases. It was exploratory, produced a false semantic admission, and has no V1 release authority.
+
+Later bounded research includes [concurrent histories](docs/PHASE10D_COMPARATIVE_EVALUATION.md), [source alignment](docs/PHASE11C_ALIGNMENT_RESEARCH.md), an [independent application adapter](docs/PHASE12_RESEARCH_REPORT.md), [corrective validation](docs/PHASE13_RESEARCH_RESULTS.md), and [multi-version policy rollback](docs/PHASE14_RESEARCH_RESULTS.md). The Phase 15 Research Lab presents reviewed summaries; these experiments do not change the V1 signed scopes.
+
+The working [oracle-audited relational contract-delta direction](docs/OARCDA_RESEARCH_CONSOLIDATION.md) consolidates existing four-world, independent-property and response-semantic research without adding release authority. The Research Lab displays four retained synthetic world/property comparisons. A read-only [authentic Oscar case study](docs/V2E1_R1_PUBLICATION_SUMMARY.md) records one direct API-level allocation violation candidate on pre-#4260 source, repeated twice. It is **not** a LogicGuard detection result; #4315 historical migration remains pending. The [five-minute presenter guide](docs/COMPETITION_DEMO_5_MIN.md) separates these research results from the approved refund release workflow.
+
+The [matched synthetic comparison](docs/OARCDA_MATCHED_COMPARISON.md) separates history selection from semantic-oracle effectiveness on author-created refund and inventory cases. At history budget three, fixed relevant plans recognized 8/8 authored target-fault runs with 144 candidate operations; delta-directed recognized 6/8 with 164. On 40 identical histories, reference comparison found 12/16 target-fault rows with eight false positives, while the oracle-audited ablation found 16/16 with zero false positives **and twelve unresolved target-correct rows**. These are bounded synthetic outcomes, not production detection rates. The frozen protocol, first result, correction amendment, corrected raw results and limitations are retained separately.
+
+The retained [V8 acceptance record](docs/V8_ACCEPTANCE.md) documents an earlier 255-backend/32-frontend-test candidate and both Chromium journeys. Its results and earlier failed attempts remain preserved; the [final V10 record](docs/V10_RELEASE_STATUS.md) is the current local validation source. These checks establish supported synthetic behavior, not production accuracy or independent semantic assurance. See the [developer adoption guide](docs/DEVELOPER_ADOPTION.md) and [pending independent semantics packet](docs/INDEPENDENT_SEMANTICS_REVIEW_PACKET.md).
+
+A narrow [V9 advisory association](docs/V9_INTENT_CONTRACT_ASSOCIATION.md) lets an authenticated operator explicitly connect matching clarification feedback to an approved refund clause, with exact revision and approval identities. It does not change the gate. V10 adds an [advisory Assurance Trust Graph and evidence inspector](docs/V10_RELEASE_STATUS.md) over actual revision, feedback, approval, run, signed-envelope and evidence identities. The final authorized host run passed **261 backend and 39 frontend tests**, strict TypeScript, production build, both Chromium journeys and **21 responsive measurements** without document overflow. Graph, inspector, dossier and research views remain advisory; only the existing scoped refund gate issues PASS, HOLD or BLOCK.
+
+## Application
+
+![Enhanced PASS for the approved synthetic refund transition](docs/screenshots/phase8c-pass-viewport.png)
+
+![Compound witness: reference cap denial and candidate payout after activation](docs/screenshots/phase8c-compound-observations.png)
+
+[Populated overview](docs/screenshots/phase8c-overview-populated.png) · [intent experiments](docs/screenshots/phase8c-experiments.png) · [reviewed approval](docs/screenshots/phase8c-approval.png) · [tablet layout](docs/screenshots/phase8b-enhanced-tablet.png) · [signed evidence](docs/screenshots/phase8b-enhanced-evidence.png) · [incomplete-evidence HOLD](docs/screenshots/phase8c-hold-viewport.png) · [cancellation](docs/screenshots/phase8b-cancelled.png)
+
+## Quick start on Linux
+
+Use Python 3.12+, Node 22.12+ and npm. From the repository root:
+
+```bash
+python3.12 -m venv /tmp/logicguard-judge-venv
+/tmp/logicguard-judge-venv/bin/python -m pip install --upgrade pip
+/tmp/logicguard-judge-venv/bin/python -m pip install -e '.[test]'
+cd frontend
+npm ci --no-bin-links
+npm run build
+cd ..
+/tmp/logicguard-judge-venv/bin/python -m scripts.bootstrap_token /tmp/logicguard-token
+/tmp/logicguard-judge-venv/bin/python -m scripts.security_keys --private /tmp/logicguard-signing.pem --public /tmp/logicguard-trusted.pem
+export LOGICGUARD_BOOTSTRAP_TOKEN_FILE=/tmp/logicguard-token
+export LOGICGUARD_SIGNING_KEY=/tmp/logicguard-signing.pem
+export LOGICGUARD_TRUSTED_PUBKEY=/tmp/logicguard-trusted.pem
+/tmp/logicguard-judge-venv/bin/python -m scripts.run_web --demo --db /tmp/logicguard-demo.db
+```
+
+Open <http://127.0.0.1:8000>, enter the token from `/tmp/logicguard-token`, and use the offline analysis option. Stop with Ctrl-C. `--demo` exposes only controlled synthetic fault variants. Keep token and private key files outside the repository. On a shared filesystem that rejects virtual-environment symlinks, keep the venv under `/tmp` as above; `--no-bin-links` avoids npm symlink creation. The [judge guide](docs/JUDGE_GUIDE.md) walks through the UI and CLI.
+
+## Scoped verification and CI
+
+`BASE_TRANSITION_V1` preserves the historical base obligations. `ENHANCED_INTERACTION_V2` additionally requires applicable compound-state evidence. The operator explicitly selects the scope. A base PASS does not meet an enhanced requirement. PASS is bounded assurance; BLOCK requires a replay-confirmed semantic violation; HOLD identifies required evidence that remains insufficient.
+
+```bash
+/tmp/logicguard-judge-venv/bin/python -m scripts.ci_assurance --contract examples/approved_contract.json --scope ENHANCED_INTERACTION_V2 --output-dir /tmp/lg-correct
+/tmp/logicguard-judge-venv/bin/python -m scripts.ci_assurance --contract examples/approved_contract.json --scope ENHANCED_INTERACTION_V2 --candidate stale_pending --demo-fault --output-dir /tmp/lg-transition
+/tmp/logicguard-judge-venv/bin/python -m scripts.ci_assurance --contract examples/approved_contract.json --scope ENHANCED_INTERACTION_V2 --candidate approval_bypasses_cap --demo-fault --output-dir /tmp/lg-compound
+/tmp/logicguard-judge-venv/bin/python -m scripts.ci_assurance --contract examples/approved_contract.json --scope ENHANCED_INTERACTION_V2 --interaction-trace-budget 0 --output-dir /tmp/lg-hold
+```
+
+Expected exits are **0, 3, 3, 2** respectively. The contract-file examples are unsigned semantic CI checks. Trusted signed release evidence additionally requires authenticated local approval, a private signing key and an independently configured trusted public key. Exit 4 means input/infrastructure error; exit 5 means a required trusted signature was unavailable.
+
+## Evidence and limits
+
+The [final results](docs/FINAL_RESULTS.md) keep transition and interaction fault populations separate. Phase 3 larger-budget CTDWS and all-cut each detected 54/54 applicable repeated cases, with 4,668 versus 14,892 initial operations. Phase 7 larger-budget interaction-directed and all-cut each detected 18/18, with 3,480 versus 15,696 initial operations. These author-created synthetic experiments exclude replay and diagnosis from those operation comparisons. Neither greedy scheduler showed an execution-count advantage. See the raw artifacts and the [oracle review worksheet](docs/ORACLE_REVIEW_WORKSHEET.md); independent semantic review is pending.
+
+The protected V1 local suite, clean-install procedure, Chromium journey, dependency audits and remaining gaps are recorded in [release readiness](RELEASE_READINESS.md). [Phase 16 readiness](docs/PHASE16_RELEASE_READINESS.md) records the owner-validated integrated candidate, including a clean host install, full Chromium journey, 173 backend tests and bounded local-socket adapter check. The experimental adapter remains unsigned and separate from release authority. Docker daemon access was unavailable, so restricted-container execution is not claimed. The normal subprocess shares the host user. No remote CI run, external oracle approval, push or deployment is claimed. Historical Round 1 artifacts were unavailable.
+
+## Testing and documentation
+
+```bash
+/tmp/logicguard-judge-venv/bin/python -m pytest -q
+cd frontend && npm test -- --run && npm run typecheck && npm run build
+```
+
+[Architecture](docs/ARCHITECTURE.md) · [Contract semantics](docs/CONTRACT_SEMANTICS.md) · [Intent and approval](docs/AI_INTENT_ANALYSIS.md) · [CTDWS](docs/CTDWS_ALGORITHM.md) · [Interaction extension](docs/INTERACTION_DIRECTED_VERIFICATION.md) · [Evidence signing](docs/EVIDENCE_SIGNING.md) · [Developer adoption](docs/DEVELOPER_ADOPTION.md) · [Independent review packet](docs/INDEPENDENT_SEMANTICS_REVIEW_PACKET.md) · [Security review](docs/FINAL_SECURITY_REVIEW.md) · [Judge guide](docs/JUDGE_GUIDE.md) · [optional live-provider setup](docs/AI_LIVE_VALIDATION_SETUP.md) · [future publication procedure](submission/PUBLICATION_INSTRUCTIONS.md)
+
+ChatGPT assisted planning and technical refinement; Codex CLI assisted implementation, testing and documentation. Runtime verification remains deterministic and human approval controls contract authority. Major open-source dependencies and verified license metadata are listed in [the disclosure](submission/AI_AND_OPEN_SOURCE_DISCLOSURE.md). See the [project license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md) for their respective terms.

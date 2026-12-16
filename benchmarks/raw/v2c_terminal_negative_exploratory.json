@@ -1,0 +1,909 @@
+{
+  "amendment_sha256": "1d18e0325f532311ad571ba30802f343486bada7396ff5e7ffc49425f4921610",
+  "original": {
+    "contract_hash": "50ab679759a8b7c6806c5f3f31249e242108431d48500c69101f149d7f5f31c4",
+    "limitation": "authored output-level shared fault; property v2 cannot prove terminal response semantics",
+    "new_final_accepted": true,
+    "new_reference_target_agree": true,
+    "new_version": "b905fc3ad5c6f2a0d81508ab26be05c73aadfefd622acb395e8638364de09069",
+    "old_final_accepted": false,
+    "old_version": "fd2c38f4334a3489f80e5f718067c5a279da15445f5e7d87cd30418cd33a86b4",
+    "operations": [
+      {
+        "kind": "RECEIVE",
+        "operation_id": "o1",
+        "owner": null,
+        "product": "p1",
+        "quantity": 8,
+        "reservation": null,
+        "shipment": null
+      },
+      {
+        "kind": "RESERVE",
+        "operation_id": "o2",
+        "owner": "a1",
+        "product": "p1",
+        "quantity": 8,
+        "reservation": "r1",
+        "shipment": null
+      },
+      {
+        "kind": "CONFIRM",
+        "operation_id": "o3",
+        "owner": "a1",
+        "product": null,
+        "quantity": null,
+        "reservation": "r1",
+        "shipment": null
+      },
+      {
+        "kind": "FULFILL",
+        "operation_id": "o4",
+        "owner": "a1",
+        "product": null,
+        "quantity": 8,
+        "reservation": "r1",
+        "shipment": "s1"
+      },
+      {
+        "kind": "COMPLETE",
+        "operation_id": "o5",
+        "owner": "a1",
+        "product": null,
+        "quantity": null,
+        "reservation": "r1",
+        "shipment": null
+      },
+      {
+        "kind": "COMPLETE",
+        "operation_id": "o6",
+        "owner": "a1",
+        "product": null,
+        "quantity": null,
+        "reservation": "r1",
+        "shipment": null
+      }
+    ],
+    "properties": {
+      "previous_reference": {
+        "status": "SATISFIED",
+        "violations": []
+      },
+      "previous_target": {
+        "status": "SATISFIED",
+        "violations": []
+      },
+      "updated_reference": {
+        "status": "SATISFIED",
+        "violations": []
+      },
+      "updated_target": {
+        "status": "SATISFIED",
+        "violations": []
+      }
+    },
+    "scope": "UNSIGNED_V2C_EXPLORATORY",
+    "source_hash": "3f461d4a34795d4560f362fb736b20e5e1990b81b927e81ae12b8869b4889900",
+    "witness_id": "4579501f66c4f521",
+    "worlds": {
+      "previous_reference": [
+        {
+          "accepted": true,
+          "operation_id": "o1",
+          "reason": "RECEIVED",
+          "reservations": [],
+          "shipments": [],
+          "stock": [
+            {
+              "available": 8,
+              "on_hand": 8,
+              "product": "p1",
+              "received": 8,
+              "shipped": 0
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        },
+        {
+          "accepted": true,
+          "operation_id": "o2",
+          "reason": "RESERVED",
+          "reservations": [
+            {
+              "fulfilled": 0,
+              "owner": "a1",
+              "product": "p1",
+              "quantity": 8,
+              "reservation": "r1",
+              "status": "PENDING"
+            }
+          ],
+          "shipments": [],
+          "stock": [
+            {
+              "available": 0,
+              "on_hand": 8,
+              "product": "p1",
+              "received": 8,
+              "shipped": 0
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        },
+        {
+          "accepted": true,
+          "operation_id": "o3",
+          "reason": "CONFIRMED",
+          "reservations": [
+            {
+              "fulfilled": 0,
+              "owner": "a1",
+              "product": "p1",
+              "quantity": 8,
+              "reservation": "r1",
+              "status": "CONFIRMED"
+            }
+          ],
+          "shipments": [],
+          "stock": [
+            {
+              "available": 0,
+              "on_hand": 8,
+              "product": "p1",
+              "received": 8,
+              "shipped": 0
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        },
+        {
+          "accepted": true,
+          "operation_id": "o4",
+          "reason": "FULFILLED",
+          "reservations": [
+            {
+              "fulfilled": 8,
+              "owner": "a1",
+              "product": "p1",
+              "quantity": 8,
+              "reservation": "r1",
+              "status": "PARTIAL"
+            }
+          ],
+          "shipments": [
+            {
+              "quantity": 8,
+              "reservation": "r1",
+              "shipment": "s1"
+            }
+          ],
+          "stock": [
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p1",
+              "received": 8,
+              "shipped": 8
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        },
+        {
+          "accepted": true,
+          "operation_id": "o5",
+          "reason": "COMPLETED",
+          "reservations": [
+            {
+              "fulfilled": 8,
+              "owner": "a1",
+              "product": "p1",
+              "quantity": 8,
+              "reservation": "r1",
+              "status": "COMPLETED"
+            }
+          ],
+          "shipments": [
+            {
+              "quantity": 8,
+              "reservation": "r1",
+              "shipment": "s1"
+            }
+          ],
+          "stock": [
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p1",
+              "received": 8,
+              "shipped": 8
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        },
+        {
+          "accepted": false,
+          "operation_id": "o6",
+          "reason": "INVALID_STATE",
+          "reservations": [
+            {
+              "fulfilled": 8,
+              "owner": "a1",
+              "product": "p1",
+              "quantity": 8,
+              "reservation": "r1",
+              "status": "COMPLETED"
+            }
+          ],
+          "shipments": [
+            {
+              "quantity": 8,
+              "reservation": "r1",
+              "shipment": "s1"
+            }
+          ],
+          "stock": [
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p1",
+              "received": 8,
+              "shipped": 8
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        }
+      ],
+      "previous_target": [
+        {
+          "accepted": true,
+          "operation_id": "o1",
+          "reason": "RECEIVED",
+          "reservations": [],
+          "shipments": [],
+          "stock": [
+            {
+              "available": 8,
+              "on_hand": 8,
+              "product": "p1",
+              "received": 8,
+              "shipped": 0
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        },
+        {
+          "accepted": true,
+          "operation_id": "o2",
+          "reason": "RESERVED",
+          "reservations": [
+            {
+              "fulfilled": 0,
+              "owner": "a1",
+              "product": "p1",
+              "quantity": 8,
+              "reservation": "r1",
+              "status": "PENDING"
+            }
+          ],
+          "shipments": [],
+          "stock": [
+            {
+              "available": 0,
+              "on_hand": 8,
+              "product": "p1",
+              "received": 8,
+              "shipped": 0
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        },
+        {
+          "accepted": true,
+          "operation_id": "o3",
+          "reason": "CONFIRMED",
+          "reservations": [
+            {
+              "fulfilled": 0,
+              "owner": "a1",
+              "product": "p1",
+              "quantity": 8,
+              "reservation": "r1",
+              "status": "CONFIRMED"
+            }
+          ],
+          "shipments": [],
+          "stock": [
+            {
+              "available": 0,
+              "on_hand": 8,
+              "product": "p1",
+              "received": 8,
+              "shipped": 0
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        },
+        {
+          "accepted": true,
+          "operation_id": "o4",
+          "reason": "FULFILLED",
+          "reservations": [
+            {
+              "fulfilled": 8,
+              "owner": "a1",
+              "product": "p1",
+              "quantity": 8,
+              "reservation": "r1",
+              "status": "PARTIAL"
+            }
+          ],
+          "shipments": [
+            {
+              "quantity": 8,
+              "reservation": "r1",
+              "shipment": "s1"
+            }
+          ],
+          "stock": [
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p1",
+              "received": 8,
+              "shipped": 8
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        },
+        {
+          "accepted": true,
+          "operation_id": "o5",
+          "reason": "COMPLETED",
+          "reservations": [
+            {
+              "fulfilled": 8,
+              "owner": "a1",
+              "product": "p1",
+              "quantity": 8,
+              "reservation": "r1",
+              "status": "COMPLETED"
+            }
+          ],
+          "shipments": [
+            {
+              "quantity": 8,
+              "reservation": "r1",
+              "shipment": "s1"
+            }
+          ],
+          "stock": [
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p1",
+              "received": 8,
+              "shipped": 8
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        },
+        {
+          "accepted": false,
+          "operation_id": "o6",
+          "reason": "INVALID_STATE",
+          "reservations": [
+            {
+              "fulfilled": 8,
+              "owner": "a1",
+              "product": "p1",
+              "quantity": 8,
+              "reservation": "r1",
+              "status": "COMPLETED"
+            }
+          ],
+          "shipments": [
+            {
+              "quantity": 8,
+              "reservation": "r1",
+              "shipment": "s1"
+            }
+          ],
+          "stock": [
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p1",
+              "received": 8,
+              "shipped": 8
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        }
+      ],
+      "updated_reference": [
+        {
+          "accepted": true,
+          "operation_id": "o1",
+          "reason": "RECEIVED",
+          "reservations": [],
+          "shipments": [],
+          "stock": [
+            {
+              "available": 8,
+              "on_hand": 8,
+              "product": "p1",
+              "received": 8,
+              "shipped": 0
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        },
+        {
+          "accepted": true,
+          "operation_id": "o2",
+          "reason": "RESERVED",
+          "reservations": [
+            {
+              "fulfilled": 0,
+              "owner": "a1",
+              "product": "p1",
+              "quantity": 8,
+              "reservation": "r1",
+              "status": "PENDING"
+            }
+          ],
+          "shipments": [],
+          "stock": [
+            {
+              "available": 0,
+              "on_hand": 8,
+              "product": "p1",
+              "received": 8,
+              "shipped": 0
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        },
+        {
+          "accepted": true,
+          "operation_id": "o3",
+          "reason": "CONFIRMED",
+          "reservations": [
+            {
+              "fulfilled": 0,
+              "owner": "a1",
+              "product": "p1",
+              "quantity": 8,
+              "reservation": "r1",
+              "status": "CONFIRMED"
+            }
+          ],
+          "shipments": [],
+          "stock": [
+            {
+              "available": 0,
+              "on_hand": 8,
+              "product": "p1",
+              "received": 8,
+              "shipped": 0
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        },
+        {
+          "accepted": true,
+          "operation_id": "o4",
+          "reason": "FULFILLED",
+          "reservations": [
+            {
+              "fulfilled": 8,
+              "owner": "a1",
+              "product": "p1",
+              "quantity": 8,
+              "reservation": "r1",
+              "status": "PARTIAL"
+            }
+          ],
+          "shipments": [
+            {
+              "quantity": 8,
+              "reservation": "r1",
+              "shipment": "s1"
+            }
+          ],
+          "stock": [
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p1",
+              "received": 8,
+              "shipped": 8
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        },
+        {
+          "accepted": true,
+          "operation_id": "o5",
+          "reason": "COMPLETED",
+          "reservations": [
+            {
+              "fulfilled": 8,
+              "owner": "a1",
+              "product": "p1",
+              "quantity": 8,
+              "reservation": "r1",
+              "status": "COMPLETED"
+            }
+          ],
+          "shipments": [
+            {
+              "quantity": 8,
+              "reservation": "r1",
+              "shipment": "s1"
+            }
+          ],
+          "stock": [
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p1",
+              "received": 8,
+              "shipped": 8
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        },
+        {
+          "accepted": true,
+          "operation_id": "o6",
+          "reason": "COMPLETED",
+          "reservations": [
+            {
+              "fulfilled": 8,
+              "owner": "a1",
+              "product": "p1",
+              "quantity": 8,
+              "reservation": "r1",
+              "status": "COMPLETED"
+            }
+          ],
+          "shipments": [
+            {
+              "quantity": 8,
+              "reservation": "r1",
+              "shipment": "s1"
+            }
+          ],
+          "stock": [
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p1",
+              "received": 8,
+              "shipped": 8
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        }
+      ],
+      "updated_target": [
+        {
+          "accepted": true,
+          "operation_id": "o1",
+          "reason": "RECEIVED",
+          "reservations": [],
+          "shipments": [],
+          "stock": [
+            {
+              "available": 8,
+              "on_hand": 8,
+              "product": "p1",
+              "received": 8,
+              "shipped": 0
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        },
+        {
+          "accepted": true,
+          "operation_id": "o2",
+          "reason": "RESERVED",
+          "reservations": [
+            {
+              "fulfilled": 0,
+              "owner": "a1",
+              "product": "p1",
+              "quantity": 8,
+              "reservation": "r1",
+              "status": "PENDING"
+            }
+          ],
+          "shipments": [],
+          "stock": [
+            {
+              "available": 0,
+              "on_hand": 8,
+              "product": "p1",
+              "received": 8,
+              "shipped": 0
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        },
+        {
+          "accepted": true,
+          "operation_id": "o3",
+          "reason": "CONFIRMED",
+          "reservations": [
+            {
+              "fulfilled": 0,
+              "owner": "a1",
+              "product": "p1",
+              "quantity": 8,
+              "reservation": "r1",
+              "status": "CONFIRMED"
+            }
+          ],
+          "shipments": [],
+          "stock": [
+            {
+              "available": 0,
+              "on_hand": 8,
+              "product": "p1",
+              "received": 8,
+              "shipped": 0
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        },
+        {
+          "accepted": true,
+          "operation_id": "o4",
+          "reason": "FULFILLED",
+          "reservations": [
+            {
+              "fulfilled": 8,
+              "owner": "a1",
+              "product": "p1",
+              "quantity": 8,
+              "reservation": "r1",
+              "status": "PARTIAL"
+            }
+          ],
+          "shipments": [
+            {
+              "quantity": 8,
+              "reservation": "r1",
+              "shipment": "s1"
+            }
+          ],
+          "stock": [
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p1",
+              "received": 8,
+              "shipped": 8
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        },
+        {
+          "accepted": true,
+          "operation_id": "o5",
+          "reason": "COMPLETED",
+          "reservations": [
+            {
+              "fulfilled": 8,
+              "owner": "a1",
+              "product": "p1",
+              "quantity": 8,
+              "reservation": "r1",
+              "status": "COMPLETED"
+            }
+          ],
+          "shipments": [
+            {
+              "quantity": 8,
+              "reservation": "r1",
+              "shipment": "s1"
+            }
+          ],
+          "stock": [
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p1",
+              "received": 8,
+              "shipped": 8
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        },
+        {
+          "accepted": true,
+          "operation_id": "o6",
+          "reason": "COMPLETED",
+          "reservations": [
+            {
+              "fulfilled": 8,
+              "owner": "a1",
+              "product": "p1",
+              "quantity": 8,
+              "reservation": "r1",
+              "status": "COMPLETED"
+            }
+          ],
+          "shipments": [
+            {
+              "quantity": 8,
+              "reservation": "r1",
+              "shipment": "s1"
+            }
+          ],
+          "stock": [
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p1",
+              "received": 8,
+              "shipped": 8
+            },
+            {
+              "available": 0,
+              "on_hand": 0,
+              "product": "p2",
+              "received": 0,
+              "shipped": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "peak_rss_bytes_linux": 33423360,
+  "replay_attempts": 2,
+  "replay_confirmed": true,
+  "schema_version": 1,
+  "status": "POST_OUTCOME_EXPLORATORY",
+  "total_seconds": 0.017031795003276784
+}

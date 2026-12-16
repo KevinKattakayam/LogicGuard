@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "study_id": "logicguard-mcap-author-synthetic-v1",
+  "frozen_protocol_sha256": "ebedc67a7bc02998c745bd73c2a1f971261f807e3e2edbdb56e8f24f7020c1fe",
+  "first_result_sha256": "0a6c87d77eccf261c24d4e62c12c58728d4d55b79ee23cd2becdbe0f0fcf7611",
+  "postfix_result_sha256": "8319126c1d0a2edca7cc093e91b1c00f32738e59b9d47370275f97cb7a1794ee",
+  "correction": "The initial catalogue identity covered outcome vectors and question mappings but omitted the exact policy revision and reference-source digest. The output identity now binds the refund contract hash and revision, or both subscription policy hashes, plus the corresponding reference evaluator source digest.",
+  "unchanged": ["frozen protocol", "authored case register", "question-set algorithm", "all nine case classifications", "baseline selections", "first raw result"],
+  "effect": "Catalogue identities changed. The two measured runtimes and peak traced-memory values are separate small local observations, not a performance comparison.",
+  "authority": "experimental_advisory_only"
+}

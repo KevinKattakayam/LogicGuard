@@ -1,0 +1,18 @@
+{
+  "schema_version":4,
+  "status":"PRE_SPECIFICATION_DISCRIMINATION_OUTCOME",
+  "parent_protocol_sha256":"f80ba64f8c2021952bb299fe52ca7e059cbfd2c3f48fa831efc3e1ec0d54eaec",
+  "corrected_four_world_result_sha256":"57d03e93d3eda5d047ca66e345c60bf05ee325b2c27fa1755532ad689366ce02",
+  "alternatives":[
+    {"id":"refund_pending_creation_policy","domain":"refund","source_clause":"pending","expected_distinguishing_witness":"CHANGE_BOUNDARY","construction":"V2-A draft PENDING_POLICY_SUBSTITUTION"},
+    {"id":"inventory_full_only_after_change","domain":"inventory","source_clause":"PARTIAL_FULFILMENT_ELIGIBILITY","expected_distinguishing_witness":"CHANGE_PARTIAL","construction":"old FULL_ONLY reference variant"},
+    {"id":"inventory_confirmation_bypass","domain":"inventory","source_clause":"TEMPORAL_CONFIRM_BEFORE_FULFIL","expected_distinguishing_witness":"UNCONFIRMED_NEGATIVE","construction":"controlled CONFIRM_BYPASS reference variant"}
+  ],
+  "unassisted_methods":["fixed","seeded_random","bounded_exhaustive","obligation_directed","delta_directed"],
+  "assisted_method":"mutation_assisted: prioritize the explicitly supplied mutated-clause witness; report separately",
+  "history_budgets":[1,3,6],
+  "seeds":[7,19,43],
+  "operation_budget":"12 reference operations per selected history in each of two reference worlds",
+  "stopping_rule":"first differing typed observation or declared budget; no candidate target calls; survival is not global equivalence",
+  "interpretation":"Post-four-world exploratory amendment; mutation-assisted information is unavailable to unassisted selectors and cannot be merged with equal-information detection rates."
+}

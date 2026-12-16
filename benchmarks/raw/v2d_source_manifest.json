@@ -1,0 +1,18 @@
+{
+  "files": {
+    "backend/app/experimental/incremental_assurance/engine.py": "13ea02aa69c96e825e0a53a686b94bb83519315e6a782e0d3437abe4a61ffeb7",
+    "backend/app/experimental/incremental_assurance/outcome_property.py": "1238587efff989c7c6cff858e0ddafcad9a9d0ce6bde3c1d6adae2f5c91f866e",
+    "benchmarks/raw/v2d_before_manifest_fix_test_output.txt": "a3b37ba5833fda4a87ec87ecc3b55b7a1c347410ee5efcc9ab8ab694790cb4fc",
+    "benchmarks/raw/v2d_corrected_exploratory.json": "6e3e20bfe2683a92eeaf8e8213ec4e3b9f101b2dd0c05d9e9fe9aa140796d10c",
+    "benchmarks/raw/v2d_frozen_first_result.json": "fcdba2d8dbabdc8c5ce21449f8e18b722a08254e24fd971e3edaba9e171d5dbd",
+    "docs/V2D_FROZEN_PROTOCOL.json": "7a5965968fa610194344a6cc42e9fbdd5042d77b8699b3fbfe79b96fd86fedee",
+    "docs/V2D_PROTOCOL_AMENDMENT_V1.json": "7ef193725d1ab7265fc5517d280795b03899ed66fe35636b31c57b32de257093",
+    "docs/V2D_PROTOCOL_AMENDMENT_V2.json": "abff54afc990c6fc316bba3b537cc8e74c53cd8b27cdd4e1f3f8652edcd6b9bf",
+    "docs/V2D_PROTOCOL_AMENDMENT_V3.json": "6563e6ad7d046194b0773a0a23a7e85c445d157e0220a6fe24022ac236b8935a",
+    "docs/V2D_PROTOCOL_AMENDMENT_V4.json": "0d2b6c502dfc794cdd060acc718598c5c222906c2c2a5b7065cf6627e9920a94",
+    "scripts/v2d_incremental_experiment.py": "647d70fdabaee4a1051532980067576adaa9b98d8b51912c1b22f451b31632e7"
+  },
+  "parent_commit": "0656da760f875eba9144e8741513a889e326ced8",
+  "schema_version": 1,
+  "scope": "UNSIGNED_LOCAL_V2D_SOURCE_MANIFEST"
+}

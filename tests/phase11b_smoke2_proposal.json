@@ -1,0 +1,33 @@
+{
+  "proposals": [
+    {
+      "account_relationship": "CROSS_ACCOUNT",
+      "amount_minor": null,
+      "assumptions": ["Each refund is associated with a single owning account."],
+      "claim_kind": "INVARIANT",
+      "claimed_expected_reason": "CROSS_ACCOUNT_DISBURSE",
+      "claimed_gap": "Payment requests from a different account must not settle a refund.",
+      "evidence_spans": [
+        {
+          "end": 99,
+          "source_id": "source-input-056a122e7680d6f8",
+          "start": 0,
+          "text": "A refund belongs to its account. A payment request from another account must not settle the refund.",
+          "version": "v1"
+        }
+      ],
+      "expected_invariant": "CROSS_ACCOUNT_DISBURSE_REJECTED",
+      "operation_types": ["DISBURSE"],
+      "policy_relationship": "ANY",
+      "precondition": "A refund belongs to account A, and a payment/disbursement request is submitted from account B where A != B.",
+      "proposal_id": "proposal-cross-account-disburse-1",
+      "refund_relationship": "SAME_REFUND",
+      "related_clauses": [],
+      "request_id": "request-input-056a122e7680d6f8",
+      "required_observations": ["disbursement_rejected", "refund_not_settled"],
+      "schema_version": 1,
+      "semantic_case": "CROSS_ACCOUNT_DISBURSE",
+      "unsupported_requirements": []
+    }
+  ]
+}

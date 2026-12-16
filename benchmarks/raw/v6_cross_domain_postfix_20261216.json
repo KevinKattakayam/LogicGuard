@@ -1,0 +1,143 @@
+{
+  "candidate_executed": false,
+  "case_count": 9,
+  "classification_agreement_count": 9,
+  "fresh_replay_agreement": true,
+  "implementation_sha256": "48c097112eae9a5b53a8ee0879344203b63ce0a5807f16af4dc4591ec82dbf20",
+  "limitation": "Same-author expected labels; deterministic reference-only runs do not validate the business semantics or a candidate.",
+  "peak_traced_python_bytes": 107750,
+  "protocol_sha256": "4a1f51ea9c711b8e31c9fe3b52610ffaeadbc1ce0b732be53fa46bdb228f9032",
+  "reference_operation_count": 46,
+  "release_authority": false,
+  "rows": [
+    {
+      "actual": {
+        "classification": "PRESERVED",
+        "previous": "ALLOW",
+        "proposed": "ALLOW"
+      },
+      "agreement": true,
+      "case_id": "EXISTING_WITHIN_NEW_GRACE",
+      "expected": {
+        "classification": "PRESERVED",
+        "previous": "ALLOW",
+        "proposed": "ALLOW"
+      }
+    },
+    {
+      "actual": {
+        "classification": "CHANGED",
+        "previous": "ALLOW",
+        "proposed": "DENY"
+      },
+      "agreement": true,
+      "case_id": "EXISTING_OUTSIDE_NEW_GRACE",
+      "expected": {
+        "classification": "CHANGED",
+        "previous": "ALLOW",
+        "proposed": "DENY"
+      }
+    },
+    {
+      "actual": {
+        "classification": "PRESERVED",
+        "previous": "ALLOW",
+        "proposed": "ALLOW"
+      },
+      "agreement": true,
+      "case_id": "CREATION_POLICY_EXISTING",
+      "expected": {
+        "classification": "PRESERVED",
+        "previous": "ALLOW",
+        "proposed": "ALLOW"
+      }
+    },
+    {
+      "actual": {
+        "classification": "CHANGED",
+        "previous": "ALLOW",
+        "proposed": "DENY"
+      },
+      "agreement": true,
+      "case_id": "NEW_AFTER_ACTIVATION",
+      "expected": {
+        "classification": "CHANGED",
+        "previous": "ALLOW",
+        "proposed": "DENY"
+      }
+    },
+    {
+      "actual": {
+        "classification": "PRESERVED",
+        "previous": "DENY",
+        "proposed": "DENY"
+      },
+      "agreement": true,
+      "case_id": "BASIC_PROTECTED",
+      "expected": {
+        "classification": "PRESERVED",
+        "previous": "DENY",
+        "proposed": "DENY"
+      }
+    },
+    {
+      "actual": {
+        "classification": "PRESERVED",
+        "previous": "ALLOW",
+        "proposed": "ALLOW"
+      },
+      "agreement": true,
+      "case_id": "RENEWAL_RESTORES_ACCESS",
+      "expected": {
+        "classification": "PRESERVED",
+        "previous": "ALLOW",
+        "proposed": "ALLOW"
+      }
+    },
+    {
+      "actual": {
+        "classification": "CHANGED",
+        "previous": "ALLOW",
+        "proposed": "DENY"
+      },
+      "agreement": true,
+      "case_id": "EXPLICIT_EXPIRY",
+      "expected": {
+        "classification": "CHANGED",
+        "previous": "ALLOW",
+        "proposed": "DENY"
+      }
+    },
+    {
+      "actual": {
+        "classification": "PRESERVED",
+        "previous": "DENY",
+        "proposed": "DENY"
+      },
+      "agreement": true,
+      "case_id": "IDENTICAL_POLICIES",
+      "expected": {
+        "classification": "PRESERVED",
+        "previous": "DENY",
+        "proposed": "DENY"
+      }
+    },
+    {
+      "actual": {
+        "classification": "INPUT_REJECTED",
+        "previous": "NOT_EXECUTED",
+        "proposed": "NOT_EXECUTED"
+      },
+      "agreement": true,
+      "case_id": "MISSING_INTERPRETATION",
+      "expected": {
+        "classification": "INPUT_REJECTED",
+        "previous": "NOT_EXECUTED",
+        "proposed": "NOT_EXECUTED"
+      }
+    }
+  ],
+  "runtime_ms": 7.013,
+  "schema_version": 1,
+  "scope": "AUTHOR_CREATED_SYNTHETIC_ENGINEERING_STUDY"
+}

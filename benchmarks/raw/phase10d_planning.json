@@ -1,0 +1,514 @@
+{
+  "environment": {
+    "maxrss_kib": 305636,
+    "platform": "Linux-6.8.0-64-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "rows": [
+    {
+      "configuration": "development_checked_in",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 0,
+      "seconds": 0.0007746830001451599
+    },
+    {
+      "configuration": "development_checked_in",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 1,
+      "seconds": 0.0007635959996150632
+    },
+    {
+      "configuration": "development_checked_in",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 2,
+      "seconds": 0.0007953919998726633
+    },
+    {
+      "configuration": "development_checked_in",
+      "items": 13,
+      "method": "sequential_ctdws",
+      "repetition": 0,
+      "seconds": 0.009031342000071163
+    },
+    {
+      "configuration": "development_checked_in",
+      "items": 13,
+      "method": "sequential_ctdws",
+      "repetition": 1,
+      "seconds": 0.00964557200040872
+    },
+    {
+      "configuration": "development_checked_in",
+      "items": 13,
+      "method": "sequential_ctdws",
+      "repetition": 2,
+      "seconds": 0.009742655000081868
+    },
+    {
+      "configuration": "development_decreased_preserve",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 0,
+      "seconds": 0.0007637629996679607
+    },
+    {
+      "configuration": "development_decreased_preserve",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 1,
+      "seconds": 0.0007582399998682376
+    },
+    {
+      "configuration": "development_decreased_preserve",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 2,
+      "seconds": 0.0007615129998157499
+    },
+    {
+      "configuration": "development_decreased_preserve",
+      "items": 13,
+      "method": "sequential_ctdws",
+      "repetition": 0,
+      "seconds": 0.009443686999929923
+    },
+    {
+      "configuration": "development_decreased_preserve",
+      "items": 13,
+      "method": "sequential_ctdws",
+      "repetition": 1,
+      "seconds": 0.009929702999670553
+    },
+    {
+      "configuration": "development_decreased_preserve",
+      "items": 13,
+      "method": "sequential_ctdws",
+      "repetition": 2,
+      "seconds": 0.00905234699985158
+    },
+    {
+      "configuration": "development_increased_preserve",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 0,
+      "seconds": 0.0006527149998873938
+    },
+    {
+      "configuration": "development_increased_preserve",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 1,
+      "seconds": 0.0006198220003170718
+    },
+    {
+      "configuration": "development_increased_preserve",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 2,
+      "seconds": 0.0005956380000498029
+    },
+    {
+      "configuration": "development_increased_preserve",
+      "items": 14,
+      "method": "sequential_ctdws",
+      "repetition": 0,
+      "seconds": 0.011312714999803575
+    },
+    {
+      "configuration": "development_increased_preserve",
+      "items": 14,
+      "method": "sequential_ctdws",
+      "repetition": 1,
+      "seconds": 0.010206257999925583
+    },
+    {
+      "configuration": "development_increased_preserve",
+      "items": 14,
+      "method": "sequential_ctdws",
+      "repetition": 2,
+      "seconds": 0.011631389999820385
+    },
+    {
+      "configuration": "development_creation_recheck",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 0,
+      "seconds": 0.0008222520000344957
+    },
+    {
+      "configuration": "development_creation_recheck",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 1,
+      "seconds": 0.0007508879998567863
+    },
+    {
+      "configuration": "development_creation_recheck",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 2,
+      "seconds": 0.0007489730000997952
+    },
+    {
+      "configuration": "development_creation_recheck",
+      "items": 14,
+      "method": "sequential_ctdws",
+      "repetition": 0,
+      "seconds": 0.013265401999888127
+    },
+    {
+      "configuration": "development_creation_recheck",
+      "items": 14,
+      "method": "sequential_ctdws",
+      "repetition": 1,
+      "seconds": 0.010238905999813142
+    },
+    {
+      "configuration": "development_creation_recheck",
+      "items": 14,
+      "method": "sequential_ctdws",
+      "repetition": 2,
+      "seconds": 0.010879982000005839
+    },
+    {
+      "configuration": "heldout_0_ACTIVE_POLICY_PRESERVE_APPROVAL",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 0,
+      "seconds": 0.0008356439998351561
+    },
+    {
+      "configuration": "heldout_0_ACTIVE_POLICY_PRESERVE_APPROVAL",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 1,
+      "seconds": 0.000809248000223306
+    },
+    {
+      "configuration": "heldout_0_ACTIVE_POLICY_PRESERVE_APPROVAL",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 2,
+      "seconds": 0.0008906379998734337
+    },
+    {
+      "configuration": "heldout_0_ACTIVE_POLICY_PRESERVE_APPROVAL",
+      "items": 13,
+      "method": "sequential_ctdws",
+      "repetition": 0,
+      "seconds": 0.009485507999670517
+    },
+    {
+      "configuration": "heldout_0_ACTIVE_POLICY_PRESERVE_APPROVAL",
+      "items": 13,
+      "method": "sequential_ctdws",
+      "repetition": 1,
+      "seconds": 0.01047941400020136
+    },
+    {
+      "configuration": "heldout_0_ACTIVE_POLICY_PRESERVE_APPROVAL",
+      "items": 13,
+      "method": "sequential_ctdws",
+      "repetition": 2,
+      "seconds": 0.010933912999917084
+    },
+    {
+      "configuration": "heldout_0_ACTIVE_POLICY_RECHECK_ON_PAYMENT",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 0,
+      "seconds": 0.000914506999833975
+    },
+    {
+      "configuration": "heldout_0_ACTIVE_POLICY_RECHECK_ON_PAYMENT",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 1,
+      "seconds": 0.0008707969996066822
+    },
+    {
+      "configuration": "heldout_0_ACTIVE_POLICY_RECHECK_ON_PAYMENT",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 2,
+      "seconds": 0.000991784999769152
+    },
+    {
+      "configuration": "heldout_0_ACTIVE_POLICY_RECHECK_ON_PAYMENT",
+      "items": 13,
+      "method": "sequential_ctdws",
+      "repetition": 0,
+      "seconds": 0.009722452999994857
+    },
+    {
+      "configuration": "heldout_0_ACTIVE_POLICY_RECHECK_ON_PAYMENT",
+      "items": 13,
+      "method": "sequential_ctdws",
+      "repetition": 1,
+      "seconds": 0.011577980000311072
+    },
+    {
+      "configuration": "heldout_0_ACTIVE_POLICY_RECHECK_ON_PAYMENT",
+      "items": 13,
+      "method": "sequential_ctdws",
+      "repetition": 2,
+      "seconds": 0.009182029999919905
+    },
+    {
+      "configuration": "heldout_0_CREATION_POLICY_PRESERVE_APPROVAL",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 0,
+      "seconds": 0.0008469439999316819
+    },
+    {
+      "configuration": "heldout_0_CREATION_POLICY_PRESERVE_APPROVAL",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 1,
+      "seconds": 0.0007690270003877231
+    },
+    {
+      "configuration": "heldout_0_CREATION_POLICY_PRESERVE_APPROVAL",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 2,
+      "seconds": 0.0009082390001822205
+    },
+    {
+      "configuration": "heldout_0_CREATION_POLICY_PRESERVE_APPROVAL",
+      "items": 14,
+      "method": "sequential_ctdws",
+      "repetition": 0,
+      "seconds": 0.010096111000166275
+    },
+    {
+      "configuration": "heldout_0_CREATION_POLICY_PRESERVE_APPROVAL",
+      "items": 14,
+      "method": "sequential_ctdws",
+      "repetition": 1,
+      "seconds": 0.013634119000016653
+    },
+    {
+      "configuration": "heldout_0_CREATION_POLICY_PRESERVE_APPROVAL",
+      "items": 14,
+      "method": "sequential_ctdws",
+      "repetition": 2,
+      "seconds": 0.011289675000170973
+    },
+    {
+      "configuration": "heldout_0_CREATION_POLICY_RECHECK_ON_PAYMENT",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 0,
+      "seconds": 0.0009768340000846365
+    },
+    {
+      "configuration": "heldout_0_CREATION_POLICY_RECHECK_ON_PAYMENT",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 1,
+      "seconds": 0.0010566360001575958
+    },
+    {
+      "configuration": "heldout_0_CREATION_POLICY_RECHECK_ON_PAYMENT",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 2,
+      "seconds": 0.0011030319997189508
+    },
+    {
+      "configuration": "heldout_0_CREATION_POLICY_RECHECK_ON_PAYMENT",
+      "items": 14,
+      "method": "sequential_ctdws",
+      "repetition": 0,
+      "seconds": 0.01058869999997114
+    },
+    {
+      "configuration": "heldout_0_CREATION_POLICY_RECHECK_ON_PAYMENT",
+      "items": 14,
+      "method": "sequential_ctdws",
+      "repetition": 1,
+      "seconds": 0.010961077000047226
+    },
+    {
+      "configuration": "heldout_0_CREATION_POLICY_RECHECK_ON_PAYMENT",
+      "items": 14,
+      "method": "sequential_ctdws",
+      "repetition": 2,
+      "seconds": 0.010441824000281485
+    },
+    {
+      "configuration": "heldout_1_ACTIVE_POLICY_PRESERVE_APPROVAL",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 0,
+      "seconds": 0.0011104390000582498
+    },
+    {
+      "configuration": "heldout_1_ACTIVE_POLICY_PRESERVE_APPROVAL",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 1,
+      "seconds": 0.0008228239998970821
+    },
+    {
+      "configuration": "heldout_1_ACTIVE_POLICY_PRESERVE_APPROVAL",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 2,
+      "seconds": 0.0008557269998163974
+    },
+    {
+      "configuration": "heldout_1_ACTIVE_POLICY_PRESERVE_APPROVAL",
+      "items": 14,
+      "method": "sequential_ctdws",
+      "repetition": 0,
+      "seconds": 0.010575122999853193
+    },
+    {
+      "configuration": "heldout_1_ACTIVE_POLICY_PRESERVE_APPROVAL",
+      "items": 14,
+      "method": "sequential_ctdws",
+      "repetition": 1,
+      "seconds": 0.010663291000128083
+    },
+    {
+      "configuration": "heldout_1_ACTIVE_POLICY_PRESERVE_APPROVAL",
+      "items": 14,
+      "method": "sequential_ctdws",
+      "repetition": 2,
+      "seconds": 0.010495802999685111
+    },
+    {
+      "configuration": "heldout_1_ACTIVE_POLICY_RECHECK_ON_PAYMENT",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 0,
+      "seconds": 0.0009251799997400667
+    },
+    {
+      "configuration": "heldout_1_ACTIVE_POLICY_RECHECK_ON_PAYMENT",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 1,
+      "seconds": 0.0008418550000897085
+    },
+    {
+      "configuration": "heldout_1_ACTIVE_POLICY_RECHECK_ON_PAYMENT",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 2,
+      "seconds": 0.0008026779996725963
+    },
+    {
+      "configuration": "heldout_1_ACTIVE_POLICY_RECHECK_ON_PAYMENT",
+      "items": 14,
+      "method": "sequential_ctdws",
+      "repetition": 0,
+      "seconds": 0.010159789000226738
+    },
+    {
+      "configuration": "heldout_1_ACTIVE_POLICY_RECHECK_ON_PAYMENT",
+      "items": 14,
+      "method": "sequential_ctdws",
+      "repetition": 1,
+      "seconds": 0.01024619600002552
+    },
+    {
+      "configuration": "heldout_1_ACTIVE_POLICY_RECHECK_ON_PAYMENT",
+      "items": 14,
+      "method": "sequential_ctdws",
+      "repetition": 2,
+      "seconds": 0.010697201999846584
+    },
+    {
+      "configuration": "heldout_1_CREATION_POLICY_PRESERVE_APPROVAL",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 0,
+      "seconds": 0.0009394929998052248
+    },
+    {
+      "configuration": "heldout_1_CREATION_POLICY_PRESERVE_APPROVAL",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 1,
+      "seconds": 0.0008165549998011556
+    },
+    {
+      "configuration": "heldout_1_CREATION_POLICY_PRESERVE_APPROVAL",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 2,
+      "seconds": 0.0008040570000957814
+    },
+    {
+      "configuration": "heldout_1_CREATION_POLICY_PRESERVE_APPROVAL",
+      "items": 13,
+      "method": "sequential_ctdws",
+      "repetition": 0,
+      "seconds": 0.009513627999695018
+    },
+    {
+      "configuration": "heldout_1_CREATION_POLICY_PRESERVE_APPROVAL",
+      "items": 13,
+      "method": "sequential_ctdws",
+      "repetition": 1,
+      "seconds": 0.010316712000076222
+    },
+    {
+      "configuration": "heldout_1_CREATION_POLICY_PRESERVE_APPROVAL",
+      "items": 13,
+      "method": "sequential_ctdws",
+      "repetition": 2,
+      "seconds": 0.009393643999828782
+    },
+    {
+      "configuration": "heldout_1_CREATION_POLICY_RECHECK_ON_PAYMENT",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 0,
+      "seconds": 0.0008575449996897078
+    },
+    {
+      "configuration": "heldout_1_CREATION_POLICY_RECHECK_ON_PAYMENT",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 1,
+      "seconds": 0.000809179000043514
+    },
+    {
+      "configuration": "heldout_1_CREATION_POLICY_RECHECK_ON_PAYMENT",
+      "items": 6,
+      "method": "concurrent_witness_pool",
+      "repetition": 2,
+      "seconds": 0.0008020020000003569
+    },
+    {
+      "configuration": "heldout_1_CREATION_POLICY_RECHECK_ON_PAYMENT",
+      "items": 13,
+      "method": "sequential_ctdws",
+      "repetition": 0,
+      "seconds": 0.009336535999864282
+    },
+    {
+      "configuration": "heldout_1_CREATION_POLICY_RECHECK_ON_PAYMENT",
+      "items": 13,
+      "method": "sequential_ctdws",
+      "repetition": 1,
+      "seconds": 0.010339310999825102
+    },
+    {
+      "configuration": "heldout_1_CREATION_POLICY_RECHECK_ON_PAYMENT",
+      "items": 13,
+      "method": "sequential_ctdws",
+      "repetition": 2,
+      "seconds": 0.010155161000056978
+    }
+  ],
+  "schema_version": 1
+}

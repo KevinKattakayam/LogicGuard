@@ -1,0 +1,73 @@
+{
+  "schema": "OSCAR_V2E1R_PROTOCOL_V1",
+  "scope": "E1-R1",
+  "status": "FROZEN_BEFORE_PRIMARY_EXECUTION",
+  "secondary_scope": {"id": "E1-R2", "status": "PENDING", "history": "H6"},
+  "research_questions": [
+    "Does cancelling order A twice reduce an independent order B's outstanding allocation on the same stock record?",
+    "Does the direct A-to-B source change address that cross-order conservation defect under fresh order placement?",
+    "Do legitimate cancellation and partial-consumption controls behave consistently?"
+  ],
+  "revisions": {
+    "A": {"commit": "2ea0c35cfaa390d738858f13b7a32c9d46cea9d3", "tree": "56ab0bd1b63473ebef7d872c67aaa517e08b048f"},
+    "B": {"commit": "49206906267eaba5c216cd5756b0987605a71e50", "tree": "38530921e65493b922aac16fcee703cc9bf09704"},
+    "C0": {"commit": "9c6cc48e166f5bc68447242063a9577ee5ba2df0", "tree": "a0922e975a28a5b90aad4f4d91536bda13279a1b"},
+    "C": {"commit": "c818efbe5bee479ff1ea93667bcdfec6e7b7c547", "tree": "6bbba57b6fc6405497898af1eefd0b4f7e3e7dda"}
+  },
+  "source_bundle_sha256": "28523bcef36b1bb6c9b4490c98412ebe6ae114818215c5e59f29c8188713d9f8",
+  "dependency_lock_sha256": "82f78919915d506be614062a2a01cb98f4a7bdc741e5d5d0dede4a30d8d042e9",
+  "container_image": "python@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1",
+  "file_hashes": {
+    "run-oscar-reproduction.sh": "576b2d8fdcdf52f9369d6e81b40294d31681edf71afb0eac18f4713461ba39d5",
+    "oscar_harness.py": "3c3beecd39e72ab70cfbf946a60f90adafa2a34879662811d27992f7ad065f8b",
+    "oscar_repro_tests.py": "29298789609a2996f49e5e27437a0b585933bc63949b46aaa4299b49d6dfea89",
+    "oscar_settings.py": "c54572f63c39a5c85cefaa34acd367bf2908b7e6e0313d9be40cf7ad82cfe67c",
+    "oscar_admission_urls.py": "2d647289c564bda31a5fb3da96a1cbe7426710eb585602aae278c392f980775c",
+    "oscar_evidence.py": "56ac4716f6d4b7ef27b591b834174d0fc9565262d6db7f20ceea8a5673ff3840"
+  },
+  "semantic_provenance": [
+    {"source": "Oscar 3.2.5 release notes, docs/source/releases/v3.2.5.rst, Stock allocation section", "kind": "UPSTREAM_DOCUMENTED", "claim": "Repeated order cancellation after a manual paid-status change could return stock allocation again; line-level tracking was introduced to prevent it."},
+    {"source": "Oscar order processing and stock-record APIs at the pinned source revisions", "kind": "AUTHOR_DERIVED", "claim": "An allocation owned by independent order B remains outstanding when only order A is cancelled, and aggregate allocated stock equals the sum of outstanding order allocations in this closed fixture."},
+    {"source": "Oscar ProductFactory and StockRecordFactory in the pinned source", "kind": "FIXTURE_IDENTITY", "claim": "A fresh tracked-stock product has one stock record with 100 physical units before order placement."}
+  ],
+  "custom_shop_configuration": "Authentic Oscar tests.settings uses tests._site application overrides; the harness adds django.contrib.messages and an empty URLconf solely for Django 4.2 model-test compatibility. No merchant paid-status cancellation workflow is configured.",
+  "initial_fixture": {"stock_records": 1, "product_classes": 1, "track_stock": true, "physical_stock": 100, "aggregate_allocated_before_placement": 0, "order_placement": "authentic create_order invoking OrderCreator.place_order", "each_order_has_one_line": true, "shared_stock_record_required": true},
+  "conservation": {
+    "equation": "stock_record.num_allocated = sum(outstanding allocation for the placed lines sharing that stock record)",
+    "physical_stock_rule": "Cancellation does not restore physically consumed units; consuming 2 units reduces physical stock by 2.",
+    "ownership_rule": "Cancelling A cannot reduce B's outstanding allocation. B and later revisions expose per-line num_allocated; A does not, so A is evaluated through the closed-fixture aggregate equation.",
+    "zero_vs_missing": "An available numeric zero is distinct from an unavailable or absent observation."
+  },
+  "observation_availability": {
+    "A": {"line_num_allocated": false, "line_allocation_cancelled": false},
+    "B": {"line_num_allocated": true, "line_allocation_cancelled": true},
+    "C0": {"line_num_allocated": true, "line_allocation_cancelled": true},
+    "C": {"line_num_allocated": true, "line_allocation_cancelled": true}
+  },
+  "replays": 2,
+  "replay_agreement": "Two independently created Django TestCase fixtures per history and revision must have the same operation outcomes and semantic stock/order/line observations; database-generated IDs are checked within each history but not compared across replays.",
+  "histories": {
+    "H1": {"role": "LEGITIMATE_CONTROL", "quantities": [3], "operations": ["cancel_stock_allocations"], "arguments": [{"order": "A"}], "aggregate": [3, 0], "physical_delta": [0, 0], "outstanding": [[3], [0]], "allocation_cancelled": [[false], [true]], "interpretation": "One valid cancellation releases A's three outstanding units."},
+    "H2": {"role": "LEGITIMATE_CONTROL", "quantities": [3, 4], "operations": ["cancel_stock_allocations", "cancel_stock_allocations"], "arguments": [{"order": "A"}, {"order": "B"}], "aggregate": [7, 4, 0], "physical_delta": [0, 0, 0], "outstanding": [[3, 4], [0, 4], [0, 0]], "allocation_cancelled": [[false, false], [true, false], [true, true]], "interpretation": "Each order releases only its own outstanding allocation."},
+    "H3": {"role": "PRIMARY_REPEATED_CANCELLATION", "quantities": [3, 4], "operations": ["cancel_stock_allocations", "cancel_stock_allocations"], "arguments": [{"order": "A", "attempt": 1}, {"order": "A", "attempt": 2}], "aggregate": [7, 4, 4], "physical_delta": [0, 0, 0], "outstanding": [[3, 4], [0, 4], [0, 4]], "allocation_cancelled": [[false, false], [true, false], [true, false]], "interpretation": "The second cancellation may be an idempotent no-op; it may not release B's four outstanding units. An unexpected exception is unresolved, not automatically a semantic defect."},
+    "H4_BASE_STATUS": {"role": "BASE_HANDLER_CONTROL", "quantities": [3], "operations": ["handle_order_status_change"], "arguments": [{"order": "A", "new_status": "B"}], "aggregate": [3, 3], "physical_delta": [0, 0], "outstanding": [[3], [3]], "allocation_cancelled": [[false], [false]], "interpretation": "The base handler sets order status B without cancelling allocation. This is not the full merchant cancellation/paid-status workflow."},
+    "H5": {"role": "PARTIAL_CONSUMPTION_CONTROL", "quantities": [5], "operations": ["consume_stock_allocations", "cancel_stock_allocations"], "arguments": [{"order": "A", "quantity": 2}, {"order": "A", "quantity": 3}], "aggregate": [5, 3, 0], "physical_delta": [0, -2, -2], "outstanding": [[5], [3], [0]], "allocation_cancelled": [[false], [false], [true]], "interpretation": "Two units are physically consumed and three remaining allocated units are cancelled; cancellation does not restore consumed stock."}
+  },
+  "prediction_not_observation": {
+    "A": "H3 may violate shared-stock conservation after the second cancellation; H1, H2, H4_BASE_STATUS and H5 are predicted controls.",
+    "B": "H1-H5 are predicted to satisfy the stated equations and return without exception.",
+    "C0": "Fresh-order control only; H1-H5 are predicted to behave like B. No #4315 isolation is claimed.",
+    "C": "Fresh-order control only; H1-H5 are predicted to behave like B. No #4315 isolation is claimed."
+  },
+  "applicability": "H1-H5 require valid tracked-stock order placement, exactly one line per order, a shared stock-record identity for H2/H3, initial physical stock 100, initial aggregate allocation equal to placed quantity, and all mandatory observations. Failure to establish these preconditions is an invalid fixture, not evidence of a business defect.",
+  "classification": {
+    "execution": ["COMPLETE", "UNRESOLVED"],
+    "semantic": ["CONSISTENT_WITH_AUTHOR_DERIVED_REQUIREMENT", "SEMANTIC_VIOLATION_CANDIDATE", "UNRESOLVED_SEMANTICS"],
+    "unresolved_conditions": ["missing or duplicate record", "identity or hash mismatch", "invalid fixture", "missing mandatory observation", "unexpected exception", "replay disagreement", "resource or infrastructure failure"],
+    "legitimate_rejection": "No planned operation has an approved rejection outcome; an observed exception requires review, not automatic defect classification.",
+    "idempotency": "H3's second cancellation may return successfully as a no-op. The recorded state, not its HTTP or Python success alone, determines conservation."
+  },
+  "limits": {"histories_per_revision": 5, "replays_per_history": 2, "expected_django_tests_per_revision": 10, "container_timeout_seconds": 900, "container_memory_gib": 2, "container_cpus": 2, "container_pid_limit": 128, "host_available_ram_min_gib": 4, "host_disk_free_min_gib": 15, "host_swap_used_percent_max_exclusive": 70},
+  "restrictions": ["owner-run only", "pinned Python image", "offline dependency lock and wheelhouse", "network none", "non-root UID", "read-only source and dependencies", "read-only container root", "tmpfs for temporary writes", "all capabilities dropped", "no-new-privileges", "seccomp and AppArmor admission", "no Docker socket mount", "no production credentials", "synthetic orders only", "no V1 release authority"],
+  "limitations": ["Retrospective author-designed reproduction, not blind or independently authored evaluation.", "The release-note paid-status workflow needs a separately identified shop-specific handler and is not exercised by H3 or H4.", "E1-R2/H6 historical migration fixture is pending and excluded from E1-R1 execution and findings.", "C0/C fresh-order observations cannot isolate PR #4315.", "Passing controls do not prove general Oscar correctness; Docker shares the host kernel and evidence is unsigned research."]
+}

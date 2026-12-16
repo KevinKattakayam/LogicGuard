@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.222" timestamp="2026-12-14T11:41:52.638859+05:30" hostname="Wraithbane"><testcase classname="tests.test_phase11b" name="test_length_terminated_envelope_without_content_preserves_usage_and_abstains" time="0.002"><failure message="AssertionError: assert 'MALFORMED_RESPONSE' == 'OUTPUT_BUDGET_EXHAUSTED'&#10;  &#10;  - OUTPUT_BUDGET_EXHAUSTED&#10;  + MALFORMED_RESPONSE">def test_length_terminated_envelope_without_content_preserves_usage_and_abstains():
+        cases, contract = load_inputs()
+        fixture = Path('tests/phase11b_length_no_content.json').read_bytes()
+        row = evaluate_one(cases[0], contract, key='synthetic-unit-test-key',
+                           transport=lambda req, timeout: (200, fixture))
+        assert row['http_status'] == 200 and row['finish_reason'] == 'length'
+        assert row['returned_model'] == MODEL
+&gt;       assert row['error_code'] == 'OUTPUT_BUDGET_EXHAUSTED'
+E       AssertionError: assert 'MALFORMED_RESPONSE' == 'OUTPUT_BUDGET_EXHAUSTED'
+E         
+E         - OUTPUT_BUDGET_EXHAUSTED
+E         + MALFORMED_RESPONSE
+
+tests/test_phase11b.py:67: AssertionError</failure></testcase></testsuite></testsuites>

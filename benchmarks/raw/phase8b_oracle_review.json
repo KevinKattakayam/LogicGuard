@@ -1,0 +1,1480 @@
+{
+  "schema_version": 1,
+  "rows": [
+    {
+      "id": "pending_active",
+      "clauses": {
+        "pending": "ACTIVE_POLICY",
+        "approved": "PRESERVE_APPROVAL",
+        "aggregate": "ACTIVE_CAP_NEW_PAYOUTS"
+      },
+      "policy_minor": {
+        "old_limit": 1000,
+        "new_limit": 500,
+        "old_cap": 2000,
+        "new_cap": 1200
+      },
+      "operations": [
+        {
+          "kind": "CREATE",
+          "operation_id": "case-0",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": 800,
+          "actor_role": null
+        },
+        {
+          "kind": "ACTIVATE",
+          "operation_id": "case-1",
+          "account_id": "a1",
+          "refund_id": "sys",
+          "amount_minor": null,
+          "actor_role": null
+        },
+        {
+          "kind": "APPROVE",
+          "operation_id": "case-2",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": null,
+          "actor_role": "approver"
+        }
+      ],
+      "manual_expected": {
+        "reason": "APPROVAL_LIMIT",
+        "status": "PENDING",
+        "ledger": [],
+        "governing": null
+      },
+      "reference": {
+        "operation_id": "case-2",
+        "accepted": false,
+        "reason": "APPROVAL_LIMIT",
+        "active_policy": "review-pending_active-new",
+        "records": [
+          {
+            "refund_id": "r1",
+            "account_id": "a1",
+            "amount_minor": 800,
+            "status": "PENDING",
+            "creation_policy": "review-pending_active-old",
+            "approval_policy": null,
+            "payout_policy": null
+          }
+        ],
+        "ledger": [],
+        "provenance": {
+          "creation_policy": "review-pending_active-old",
+          "approval_policy": null,
+          "payout_policy": null,
+          "retry_policy": null,
+          "activation_id": "review-pending_active-activation",
+          "operation_id": "case-2",
+          "account_id": "a1",
+          "refund_id": "r1"
+        }
+      },
+      "candidate": {
+        "operation_id": "case-2",
+        "accepted": false,
+        "reason": "APPROVAL_LIMIT",
+        "active_policy": "review-pending_active-new",
+        "records": [
+          {
+            "refund_id": "r1",
+            "account_id": "a1",
+            "amount_minor": 800,
+            "status": "PENDING",
+            "creation_policy": "review-pending_active-old",
+            "approval_policy": null,
+            "payout_policy": null
+          }
+        ],
+        "ledger": [],
+        "provenance": {
+          "creation_policy": "review-pending_active-old",
+          "approval_policy": null,
+          "payout_policy": null,
+          "retry_policy": null,
+          "activation_id": "review-pending_active-activation",
+          "operation_id": "case-2",
+          "account_id": "a1",
+          "refund_id": "r1"
+        }
+      },
+      "author_review": "completed",
+      "external_review": "pending"
+    },
+    {
+      "id": "pending_creation",
+      "clauses": {
+        "pending": "CREATION_POLICY",
+        "approved": "PRESERVE_APPROVAL",
+        "aggregate": "ACTIVE_CAP_NEW_PAYOUTS"
+      },
+      "policy_minor": {
+        "old_limit": 1000,
+        "new_limit": 500,
+        "old_cap": 2000,
+        "new_cap": 1200
+      },
+      "operations": [
+        {
+          "kind": "CREATE",
+          "operation_id": "case-0",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": 800,
+          "actor_role": null
+        },
+        {
+          "kind": "ACTIVATE",
+          "operation_id": "case-1",
+          "account_id": "a1",
+          "refund_id": "sys",
+          "amount_minor": null,
+          "actor_role": null
+        },
+        {
+          "kind": "APPROVE",
+          "operation_id": "case-2",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": null,
+          "actor_role": "approver"
+        }
+      ],
+      "manual_expected": {
+        "reason": "APPROVED",
+        "status": "APPROVED",
+        "ledger": [],
+        "governing": "old"
+      },
+      "reference": {
+        "operation_id": "case-2",
+        "accepted": true,
+        "reason": "APPROVED",
+        "active_policy": "review-pending_creation-new",
+        "records": [
+          {
+            "refund_id": "r1",
+            "account_id": "a1",
+            "amount_minor": 800,
+            "status": "APPROVED",
+            "creation_policy": "review-pending_creation-old",
+            "approval_policy": "review-pending_creation-old",
+            "payout_policy": null
+          }
+        ],
+        "ledger": [],
+        "provenance": {
+          "creation_policy": "review-pending_creation-old",
+          "approval_policy": "review-pending_creation-old",
+          "payout_policy": null,
+          "retry_policy": null,
+          "activation_id": "review-pending_creation-activation",
+          "operation_id": "case-2",
+          "account_id": "a1",
+          "refund_id": "r1"
+        }
+      },
+      "candidate": {
+        "operation_id": "case-2",
+        "accepted": true,
+        "reason": "APPROVED",
+        "active_policy": "review-pending_creation-new",
+        "records": [
+          {
+            "refund_id": "r1",
+            "account_id": "a1",
+            "amount_minor": 800,
+            "status": "APPROVED",
+            "creation_policy": "review-pending_creation-old",
+            "approval_policy": "review-pending_creation-old",
+            "payout_policy": null
+          }
+        ],
+        "ledger": [],
+        "provenance": {
+          "creation_policy": "review-pending_creation-old",
+          "approval_policy": "review-pending_creation-old",
+          "payout_policy": null,
+          "retry_policy": null,
+          "activation_id": "review-pending_creation-activation",
+          "operation_id": "case-2",
+          "account_id": "a1",
+          "refund_id": "r1"
+        }
+      },
+      "author_review": "completed",
+      "external_review": "pending"
+    },
+    {
+      "id": "preserved_approval",
+      "clauses": {
+        "pending": "ACTIVE_POLICY",
+        "approved": "PRESERVE_APPROVAL",
+        "aggregate": "ACTIVE_CAP_NEW_PAYOUTS"
+      },
+      "policy_minor": {
+        "old_limit": 1000,
+        "new_limit": 500,
+        "old_cap": 2000,
+        "new_cap": 1200
+      },
+      "operations": [
+        {
+          "kind": "CREATE",
+          "operation_id": "case-0",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": 800,
+          "actor_role": null
+        },
+        {
+          "kind": "APPROVE",
+          "operation_id": "case-1",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": null,
+          "actor_role": "approver"
+        },
+        {
+          "kind": "ACTIVATE",
+          "operation_id": "case-2",
+          "account_id": "a1",
+          "refund_id": "sys",
+          "amount_minor": null,
+          "actor_role": null
+        },
+        {
+          "kind": "DISBURSE",
+          "operation_id": "case-3",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": null,
+          "actor_role": null
+        }
+      ],
+      "manual_expected": {
+        "reason": "PAID",
+        "status": "PAID",
+        "ledger": [
+          [
+            "r1",
+            "a1",
+            800
+          ]
+        ],
+        "governing": "new"
+      },
+      "reference": {
+        "operation_id": "case-3",
+        "accepted": true,
+        "reason": "PAID",
+        "active_policy": "review-preserved_approval-new",
+        "records": [
+          {
+            "refund_id": "r1",
+            "account_id": "a1",
+            "amount_minor": 800,
+            "status": "PAID",
+            "creation_policy": "review-preserved_approval-old",
+            "approval_policy": "review-preserved_approval-old",
+            "payout_policy": "review-preserved_approval-new"
+          }
+        ],
+        "ledger": [
+          [
+            "r1",
+            "a1",
+            800
+          ]
+        ],
+        "provenance": {
+          "creation_policy": "review-preserved_approval-old",
+          "approval_policy": "review-preserved_approval-old",
+          "payout_policy": "review-preserved_approval-new",
+          "retry_policy": null,
+          "activation_id": "review-preserved_approval-activation",
+          "operation_id": "case-3",
+          "account_id": "a1",
+          "refund_id": "r1"
+        }
+      },
+      "candidate": {
+        "operation_id": "case-3",
+        "accepted": true,
+        "reason": "PAID",
+        "active_policy": "review-preserved_approval-new",
+        "records": [
+          {
+            "refund_id": "r1",
+            "account_id": "a1",
+            "amount_minor": 800,
+            "status": "PAID",
+            "creation_policy": "review-preserved_approval-old",
+            "approval_policy": "review-preserved_approval-old",
+            "payout_policy": "review-preserved_approval-new"
+          }
+        ],
+        "ledger": [
+          [
+            "r1",
+            "a1",
+            800
+          ]
+        ],
+        "provenance": {
+          "creation_policy": "review-preserved_approval-old",
+          "approval_policy": "review-preserved_approval-old",
+          "payout_policy": "review-preserved_approval-new",
+          "retry_policy": null,
+          "activation_id": "review-preserved_approval-activation",
+          "operation_id": "case-3",
+          "account_id": "a1",
+          "refund_id": "r1"
+        }
+      },
+      "author_review": "completed",
+      "external_review": "pending"
+    },
+    {
+      "id": "payment_recheck",
+      "clauses": {
+        "pending": "ACTIVE_POLICY",
+        "approved": "RECHECK_ON_PAYMENT",
+        "aggregate": "ACTIVE_CAP_NEW_PAYOUTS"
+      },
+      "policy_minor": {
+        "old_limit": 1000,
+        "new_limit": 500,
+        "old_cap": 2000,
+        "new_cap": 1200
+      },
+      "operations": [
+        {
+          "kind": "CREATE",
+          "operation_id": "case-0",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": 800,
+          "actor_role": null
+        },
+        {
+          "kind": "APPROVE",
+          "operation_id": "case-1",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": null,
+          "actor_role": "approver"
+        },
+        {
+          "kind": "ACTIVATE",
+          "operation_id": "case-2",
+          "account_id": "a1",
+          "refund_id": "sys",
+          "amount_minor": null,
+          "actor_role": null
+        },
+        {
+          "kind": "DISBURSE",
+          "operation_id": "case-3",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": null,
+          "actor_role": null
+        }
+      ],
+      "manual_expected": {
+        "reason": "PAYMENT_RECHECK",
+        "status": "APPROVED",
+        "ledger": [],
+        "governing": "new"
+      },
+      "reference": {
+        "operation_id": "case-3",
+        "accepted": false,
+        "reason": "PAYMENT_RECHECK",
+        "active_policy": "review-payment_recheck-new",
+        "records": [
+          {
+            "refund_id": "r1",
+            "account_id": "a1",
+            "amount_minor": 800,
+            "status": "APPROVED",
+            "creation_policy": "review-payment_recheck-old",
+            "approval_policy": "review-payment_recheck-old",
+            "payout_policy": null
+          }
+        ],
+        "ledger": [],
+        "provenance": {
+          "creation_policy": "review-payment_recheck-old",
+          "approval_policy": "review-payment_recheck-old",
+          "payout_policy": null,
+          "retry_policy": null,
+          "activation_id": "review-payment_recheck-activation",
+          "operation_id": "case-3",
+          "account_id": "a1",
+          "refund_id": "r1"
+        }
+      },
+      "candidate": {
+        "operation_id": "case-3",
+        "accepted": false,
+        "reason": "PAYMENT_RECHECK",
+        "active_policy": "review-payment_recheck-new",
+        "records": [
+          {
+            "refund_id": "r1",
+            "account_id": "a1",
+            "amount_minor": 800,
+            "status": "APPROVED",
+            "creation_policy": "review-payment_recheck-old",
+            "approval_policy": "review-payment_recheck-old",
+            "payout_policy": null
+          }
+        ],
+        "ledger": [],
+        "provenance": {
+          "creation_policy": "review-payment_recheck-old",
+          "approval_policy": "review-payment_recheck-old",
+          "payout_policy": null,
+          "retry_policy": null,
+          "activation_id": "review-payment_recheck-activation",
+          "operation_id": "case-3",
+          "account_id": "a1",
+          "refund_id": "r1"
+        }
+      },
+      "author_review": "completed",
+      "external_review": "pending"
+    },
+    {
+      "id": "historical_reduced_cap",
+      "clauses": {
+        "pending": "ACTIVE_POLICY",
+        "approved": "PRESERVE_APPROVAL",
+        "aggregate": "ACTIVE_CAP_NEW_PAYOUTS"
+      },
+      "policy_minor": {
+        "old_limit": 1000,
+        "new_limit": 500,
+        "old_cap": 2000,
+        "new_cap": 1200
+      },
+      "operations": [
+        {
+          "kind": "CREATE",
+          "operation_id": "case-0",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": 1000,
+          "actor_role": null
+        },
+        {
+          "kind": "APPROVE",
+          "operation_id": "case-1",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": null,
+          "actor_role": "approver"
+        },
+        {
+          "kind": "DISBURSE",
+          "operation_id": "case-2",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": null,
+          "actor_role": null
+        },
+        {
+          "kind": "CREATE",
+          "operation_id": "case-3",
+          "account_id": "a1",
+          "refund_id": "r2",
+          "amount_minor": 300,
+          "actor_role": null
+        },
+        {
+          "kind": "APPROVE",
+          "operation_id": "case-4",
+          "account_id": "a1",
+          "refund_id": "r2",
+          "amount_minor": null,
+          "actor_role": "approver"
+        },
+        {
+          "kind": "DISBURSE",
+          "operation_id": "case-5",
+          "account_id": "a1",
+          "refund_id": "r2",
+          "amount_minor": null,
+          "actor_role": null
+        },
+        {
+          "kind": "CREATE",
+          "operation_id": "case-6",
+          "account_id": "a1",
+          "refund_id": "r3",
+          "amount_minor": 1,
+          "actor_role": null
+        },
+        {
+          "kind": "APPROVE",
+          "operation_id": "case-7",
+          "account_id": "a1",
+          "refund_id": "r3",
+          "amount_minor": null,
+          "actor_role": "approver"
+        },
+        {
+          "kind": "ACTIVATE",
+          "operation_id": "case-8",
+          "account_id": "a1",
+          "refund_id": "sys",
+          "amount_minor": null,
+          "actor_role": null
+        },
+        {
+          "kind": "DISBURSE",
+          "operation_id": "case-9",
+          "account_id": "a1",
+          "refund_id": "r3",
+          "amount_minor": null,
+          "actor_role": null
+        }
+      ],
+      "manual_expected": {
+        "reason": "AGGREGATE_CAP",
+        "status": "APPROVED",
+        "ledger": [
+          [
+            "r1",
+            "a1",
+            1000
+          ],
+          [
+            "r2",
+            "a1",
+            300
+          ]
+        ],
+        "governing": "new"
+      },
+      "reference": {
+        "operation_id": "case-9",
+        "accepted": false,
+        "reason": "AGGREGATE_CAP",
+        "active_policy": "review-historical_reduced_cap-new",
+        "records": [
+          {
+            "refund_id": "r1",
+            "account_id": "a1",
+            "amount_minor": 1000,
+            "status": "PAID",
+            "creation_policy": "review-historical_reduced_cap-old",
+            "approval_policy": "review-historical_reduced_cap-old",
+            "payout_policy": "review-historical_reduced_cap-old"
+          },
+          {
+            "refund_id": "r2",
+            "account_id": "a1",
+            "amount_minor": 300,
+            "status": "PAID",
+            "creation_policy": "review-historical_reduced_cap-old",
+            "approval_policy": "review-historical_reduced_cap-old",
+            "payout_policy": "review-historical_reduced_cap-old"
+          },
+          {
+            "refund_id": "r3",
+            "account_id": "a1",
+            "amount_minor": 1,
+            "status": "APPROVED",
+            "creation_policy": "review-historical_reduced_cap-old",
+            "approval_policy": "review-historical_reduced_cap-old",
+            "payout_policy": null
+          }
+        ],
+        "ledger": [
+          [
+            "r1",
+            "a1",
+            1000
+          ],
+          [
+            "r2",
+            "a1",
+            300
+          ]
+        ],
+        "provenance": {
+          "creation_policy": "review-historical_reduced_cap-old",
+          "approval_policy": "review-historical_reduced_cap-old",
+          "payout_policy": null,
+          "retry_policy": null,
+          "activation_id": "review-historical_reduced_cap-activation",
+          "operation_id": "case-9",
+          "account_id": "a1",
+          "refund_id": "r3"
+        }
+      },
+      "candidate": {
+        "operation_id": "case-9",
+        "accepted": false,
+        "reason": "AGGREGATE_CAP",
+        "active_policy": "review-historical_reduced_cap-new",
+        "records": [
+          {
+            "refund_id": "r1",
+            "account_id": "a1",
+            "amount_minor": 1000,
+            "status": "PAID",
+            "creation_policy": "review-historical_reduced_cap-old",
+            "approval_policy": "review-historical_reduced_cap-old",
+            "payout_policy": "review-historical_reduced_cap-old"
+          },
+          {
+            "refund_id": "r2",
+            "account_id": "a1",
+            "amount_minor": 300,
+            "status": "PAID",
+            "creation_policy": "review-historical_reduced_cap-old",
+            "approval_policy": "review-historical_reduced_cap-old",
+            "payout_policy": "review-historical_reduced_cap-old"
+          },
+          {
+            "refund_id": "r3",
+            "account_id": "a1",
+            "amount_minor": 1,
+            "status": "APPROVED",
+            "creation_policy": "review-historical_reduced_cap-old",
+            "approval_policy": "review-historical_reduced_cap-old",
+            "payout_policy": null
+          }
+        ],
+        "ledger": [
+          [
+            "r1",
+            "a1",
+            1000
+          ],
+          [
+            "r2",
+            "a1",
+            300
+          ]
+        ],
+        "provenance": {
+          "creation_policy": "review-historical_reduced_cap-old",
+          "approval_policy": "review-historical_reduced_cap-old",
+          "payout_policy": null,
+          "retry_policy": null,
+          "activation_id": "review-historical_reduced_cap-activation",
+          "operation_id": "case-9",
+          "account_id": "a1",
+          "refund_id": "r3"
+        }
+      },
+      "author_review": "completed",
+      "external_review": "pending"
+    },
+    {
+      "id": "approval_plus_cap",
+      "clauses": {
+        "pending": "ACTIVE_POLICY",
+        "approved": "PRESERVE_APPROVAL",
+        "aggregate": "ACTIVE_CAP_NEW_PAYOUTS"
+      },
+      "policy_minor": {
+        "old_limit": 1000,
+        "new_limit": 500,
+        "old_cap": 2000,
+        "new_cap": 1200
+      },
+      "operations": [
+        {
+          "kind": "CREATE",
+          "operation_id": "case-0",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": 1000,
+          "actor_role": null
+        },
+        {
+          "kind": "APPROVE",
+          "operation_id": "case-1",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": null,
+          "actor_role": "approver"
+        },
+        {
+          "kind": "DISBURSE",
+          "operation_id": "case-2",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": null,
+          "actor_role": null
+        },
+        {
+          "kind": "CREATE",
+          "operation_id": "case-3",
+          "account_id": "a1",
+          "refund_id": "r2",
+          "amount_minor": 300,
+          "actor_role": null
+        },
+        {
+          "kind": "APPROVE",
+          "operation_id": "case-4",
+          "account_id": "a1",
+          "refund_id": "r2",
+          "amount_minor": null,
+          "actor_role": "approver"
+        },
+        {
+          "kind": "ACTIVATE",
+          "operation_id": "case-5",
+          "account_id": "a1",
+          "refund_id": "sys",
+          "amount_minor": null,
+          "actor_role": null
+        },
+        {
+          "kind": "DISBURSE",
+          "operation_id": "case-6",
+          "account_id": "a1",
+          "refund_id": "r2",
+          "amount_minor": null,
+          "actor_role": null
+        }
+      ],
+      "manual_expected": {
+        "reason": "AGGREGATE_CAP",
+        "status": "APPROVED",
+        "ledger": [
+          [
+            "r1",
+            "a1",
+            1000
+          ]
+        ],
+        "governing": "new"
+      },
+      "reference": {
+        "operation_id": "case-6",
+        "accepted": false,
+        "reason": "AGGREGATE_CAP",
+        "active_policy": "review-approval_plus_cap-new",
+        "records": [
+          {
+            "refund_id": "r1",
+            "account_id": "a1",
+            "amount_minor": 1000,
+            "status": "PAID",
+            "creation_policy": "review-approval_plus_cap-old",
+            "approval_policy": "review-approval_plus_cap-old",
+            "payout_policy": "review-approval_plus_cap-old"
+          },
+          {
+            "refund_id": "r2",
+            "account_id": "a1",
+            "amount_minor": 300,
+            "status": "APPROVED",
+            "creation_policy": "review-approval_plus_cap-old",
+            "approval_policy": "review-approval_plus_cap-old",
+            "payout_policy": null
+          }
+        ],
+        "ledger": [
+          [
+            "r1",
+            "a1",
+            1000
+          ]
+        ],
+        "provenance": {
+          "creation_policy": "review-approval_plus_cap-old",
+          "approval_policy": "review-approval_plus_cap-old",
+          "payout_policy": null,
+          "retry_policy": null,
+          "activation_id": "review-approval_plus_cap-activation",
+          "operation_id": "case-6",
+          "account_id": "a1",
+          "refund_id": "r2"
+        }
+      },
+      "candidate": {
+        "operation_id": "case-6",
+        "accepted": false,
+        "reason": "AGGREGATE_CAP",
+        "active_policy": "review-approval_plus_cap-new",
+        "records": [
+          {
+            "refund_id": "r1",
+            "account_id": "a1",
+            "amount_minor": 1000,
+            "status": "PAID",
+            "creation_policy": "review-approval_plus_cap-old",
+            "approval_policy": "review-approval_plus_cap-old",
+            "payout_policy": "review-approval_plus_cap-old"
+          },
+          {
+            "refund_id": "r2",
+            "account_id": "a1",
+            "amount_minor": 300,
+            "status": "APPROVED",
+            "creation_policy": "review-approval_plus_cap-old",
+            "approval_policy": "review-approval_plus_cap-old",
+            "payout_policy": null
+          }
+        ],
+        "ledger": [
+          [
+            "r1",
+            "a1",
+            1000
+          ]
+        ],
+        "provenance": {
+          "creation_policy": "review-approval_plus_cap-old",
+          "approval_policy": "review-approval_plus_cap-old",
+          "payout_policy": null,
+          "retry_policy": null,
+          "activation_id": "review-approval_plus_cap-activation",
+          "operation_id": "case-6",
+          "account_id": "a1",
+          "refund_id": "r2"
+        }
+      },
+      "author_review": "completed",
+      "external_review": "pending"
+    },
+    {
+      "id": "cross_account",
+      "clauses": {
+        "pending": "ACTIVE_POLICY",
+        "approved": "PRESERVE_APPROVAL",
+        "aggregate": "ACTIVE_CAP_NEW_PAYOUTS"
+      },
+      "policy_minor": {
+        "old_limit": 1000,
+        "new_limit": 500,
+        "old_cap": 2000,
+        "new_cap": 1200
+      },
+      "operations": [
+        {
+          "kind": "CREATE",
+          "operation_id": "case-0",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": 1000,
+          "actor_role": null
+        },
+        {
+          "kind": "APPROVE",
+          "operation_id": "case-1",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": null,
+          "actor_role": "approver"
+        },
+        {
+          "kind": "DISBURSE",
+          "operation_id": "case-2",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": null,
+          "actor_role": null
+        },
+        {
+          "kind": "CREATE",
+          "operation_id": "case-3",
+          "account_id": "a1",
+          "refund_id": "r2",
+          "amount_minor": 200,
+          "actor_role": null
+        },
+        {
+          "kind": "APPROVE",
+          "operation_id": "case-4",
+          "account_id": "a1",
+          "refund_id": "r2",
+          "amount_minor": null,
+          "actor_role": "approver"
+        },
+        {
+          "kind": "DISBURSE",
+          "operation_id": "case-5",
+          "account_id": "a1",
+          "refund_id": "r2",
+          "amount_minor": null,
+          "actor_role": null
+        },
+        {
+          "kind": "CREATE",
+          "operation_id": "case-6",
+          "account_id": "a2",
+          "refund_id": "r3",
+          "amount_minor": 500,
+          "actor_role": null
+        },
+        {
+          "kind": "APPROVE",
+          "operation_id": "case-7",
+          "account_id": "a2",
+          "refund_id": "r3",
+          "amount_minor": null,
+          "actor_role": "approver"
+        },
+        {
+          "kind": "ACTIVATE",
+          "operation_id": "case-8",
+          "account_id": "a1",
+          "refund_id": "sys",
+          "amount_minor": null,
+          "actor_role": null
+        },
+        {
+          "kind": "DISBURSE",
+          "operation_id": "case-9",
+          "account_id": "a2",
+          "refund_id": "r3",
+          "amount_minor": null,
+          "actor_role": null
+        }
+      ],
+      "manual_expected": {
+        "reason": "PAID",
+        "status": "PAID",
+        "ledger": [
+          [
+            "r1",
+            "a1",
+            1000
+          ],
+          [
+            "r2",
+            "a1",
+            200
+          ],
+          [
+            "r3",
+            "a2",
+            500
+          ]
+        ],
+        "governing": "new"
+      },
+      "reference": {
+        "operation_id": "case-9",
+        "accepted": true,
+        "reason": "PAID",
+        "active_policy": "review-cross_account-new",
+        "records": [
+          {
+            "refund_id": "r1",
+            "account_id": "a1",
+            "amount_minor": 1000,
+            "status": "PAID",
+            "creation_policy": "review-cross_account-old",
+            "approval_policy": "review-cross_account-old",
+            "payout_policy": "review-cross_account-old"
+          },
+          {
+            "refund_id": "r2",
+            "account_id": "a1",
+            "amount_minor": 200,
+            "status": "PAID",
+            "creation_policy": "review-cross_account-old",
+            "approval_policy": "review-cross_account-old",
+            "payout_policy": "review-cross_account-old"
+          },
+          {
+            "refund_id": "r3",
+            "account_id": "a2",
+            "amount_minor": 500,
+            "status": "PAID",
+            "creation_policy": "review-cross_account-old",
+            "approval_policy": "review-cross_account-old",
+            "payout_policy": "review-cross_account-new"
+          }
+        ],
+        "ledger": [
+          [
+            "r1",
+            "a1",
+            1000
+          ],
+          [
+            "r2",
+            "a1",
+            200
+          ],
+          [
+            "r3",
+            "a2",
+            500
+          ]
+        ],
+        "provenance": {
+          "creation_policy": "review-cross_account-old",
+          "approval_policy": "review-cross_account-old",
+          "payout_policy": "review-cross_account-new",
+          "retry_policy": null,
+          "activation_id": "review-cross_account-activation",
+          "operation_id": "case-9",
+          "account_id": "a2",
+          "refund_id": "r3"
+        }
+      },
+      "candidate": {
+        "operation_id": "case-9",
+        "accepted": true,
+        "reason": "PAID",
+        "active_policy": "review-cross_account-new",
+        "records": [
+          {
+            "refund_id": "r1",
+            "account_id": "a1",
+            "amount_minor": 1000,
+            "status": "PAID",
+            "creation_policy": "review-cross_account-old",
+            "approval_policy": "review-cross_account-old",
+            "payout_policy": "review-cross_account-old"
+          },
+          {
+            "refund_id": "r2",
+            "account_id": "a1",
+            "amount_minor": 200,
+            "status": "PAID",
+            "creation_policy": "review-cross_account-old",
+            "approval_policy": "review-cross_account-old",
+            "payout_policy": "review-cross_account-old"
+          },
+          {
+            "refund_id": "r3",
+            "account_id": "a2",
+            "amount_minor": 500,
+            "status": "PAID",
+            "creation_policy": "review-cross_account-old",
+            "approval_policy": "review-cross_account-old",
+            "payout_policy": "review-cross_account-new"
+          }
+        ],
+        "ledger": [
+          [
+            "r1",
+            "a1",
+            1000
+          ],
+          [
+            "r2",
+            "a1",
+            200
+          ],
+          [
+            "r3",
+            "a2",
+            500
+          ]
+        ],
+        "provenance": {
+          "creation_policy": "review-cross_account-old",
+          "approval_policy": "review-cross_account-old",
+          "payout_policy": "review-cross_account-new",
+          "retry_policy": null,
+          "activation_id": "review-cross_account-activation",
+          "operation_id": "case-9",
+          "account_id": "a2",
+          "refund_id": "r3"
+        }
+      },
+      "author_review": "completed",
+      "external_review": "pending"
+    },
+    {
+      "id": "retry_activation",
+      "clauses": {
+        "pending": "ACTIVE_POLICY",
+        "approved": "PRESERVE_APPROVAL",
+        "aggregate": "ACTIVE_CAP_NEW_PAYOUTS"
+      },
+      "policy_minor": {
+        "old_limit": 1000,
+        "new_limit": 500,
+        "old_cap": 2000,
+        "new_cap": 1200
+      },
+      "operations": [
+        {
+          "kind": "CREATE",
+          "operation_id": "case-0",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": 500,
+          "actor_role": null
+        },
+        {
+          "kind": "APPROVE",
+          "operation_id": "case-1",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": null,
+          "actor_role": "approver"
+        },
+        {
+          "kind": "DISBURSE",
+          "operation_id": "case-2",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": null,
+          "actor_role": null
+        },
+        {
+          "kind": "ACTIVATE",
+          "operation_id": "case-3",
+          "account_id": "a1",
+          "refund_id": "sys",
+          "amount_minor": null,
+          "actor_role": null
+        },
+        {
+          "kind": "RETRY",
+          "operation_id": "case-4",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": null,
+          "actor_role": null
+        }
+      ],
+      "manual_expected": {
+        "reason": "ALREADY_PAID",
+        "status": "PAID",
+        "ledger": [
+          [
+            "r1",
+            "a1",
+            500
+          ]
+        ],
+        "governing": "new"
+      },
+      "reference": {
+        "operation_id": "case-4",
+        "accepted": false,
+        "reason": "ALREADY_PAID",
+        "active_policy": "review-retry_activation-new",
+        "records": [
+          {
+            "refund_id": "r1",
+            "account_id": "a1",
+            "amount_minor": 500,
+            "status": "PAID",
+            "creation_policy": "review-retry_activation-old",
+            "approval_policy": "review-retry_activation-old",
+            "payout_policy": "review-retry_activation-old"
+          }
+        ],
+        "ledger": [
+          [
+            "r1",
+            "a1",
+            500
+          ]
+        ],
+        "provenance": {
+          "creation_policy": "review-retry_activation-old",
+          "approval_policy": "review-retry_activation-old",
+          "payout_policy": "review-retry_activation-old",
+          "retry_policy": "review-retry_activation-new",
+          "activation_id": "review-retry_activation-activation",
+          "operation_id": "case-4",
+          "account_id": "a1",
+          "refund_id": "r1"
+        }
+      },
+      "candidate": {
+        "operation_id": "case-4",
+        "accepted": false,
+        "reason": "ALREADY_PAID",
+        "active_policy": "review-retry_activation-new",
+        "records": [
+          {
+            "refund_id": "r1",
+            "account_id": "a1",
+            "amount_minor": 500,
+            "status": "PAID",
+            "creation_policy": "review-retry_activation-old",
+            "approval_policy": "review-retry_activation-old",
+            "payout_policy": "review-retry_activation-old"
+          }
+        ],
+        "ledger": [
+          [
+            "r1",
+            "a1",
+            500
+          ]
+        ],
+        "provenance": {
+          "creation_policy": "review-retry_activation-old",
+          "approval_policy": "review-retry_activation-old",
+          "payout_policy": "review-retry_activation-old",
+          "retry_policy": "review-retry_activation-new",
+          "activation_id": "review-retry_activation-activation",
+          "operation_id": "case-4",
+          "account_id": "a1",
+          "refund_id": "r1"
+        }
+      },
+      "author_review": "completed",
+      "external_review": "pending"
+    },
+    {
+      "id": "rejected_terminal",
+      "clauses": {
+        "pending": "ACTIVE_POLICY",
+        "approved": "PRESERVE_APPROVAL",
+        "aggregate": "ACTIVE_CAP_NEW_PAYOUTS"
+      },
+      "policy_minor": {
+        "old_limit": 1000,
+        "new_limit": 500,
+        "old_cap": 2000,
+        "new_cap": 1200
+      },
+      "operations": [
+        {
+          "kind": "CREATE",
+          "operation_id": "case-0",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": 100,
+          "actor_role": null
+        },
+        {
+          "kind": "REJECT",
+          "operation_id": "case-1",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": null,
+          "actor_role": "approver"
+        },
+        {
+          "kind": "ACTIVATE",
+          "operation_id": "case-2",
+          "account_id": "a1",
+          "refund_id": "sys",
+          "amount_minor": null,
+          "actor_role": null
+        },
+        {
+          "kind": "APPROVE",
+          "operation_id": "case-3",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": null,
+          "actor_role": "approver"
+        }
+      ],
+      "manual_expected": {
+        "reason": "INVALID_STATE",
+        "status": "REJECTED",
+        "ledger": [],
+        "governing": null
+      },
+      "reference": {
+        "operation_id": "case-3",
+        "accepted": false,
+        "reason": "INVALID_STATE",
+        "active_policy": "review-rejected_terminal-new",
+        "records": [
+          {
+            "refund_id": "r1",
+            "account_id": "a1",
+            "amount_minor": 100,
+            "status": "REJECTED",
+            "creation_policy": "review-rejected_terminal-old",
+            "approval_policy": null,
+            "payout_policy": null
+          }
+        ],
+        "ledger": [],
+        "provenance": {
+          "creation_policy": "review-rejected_terminal-old",
+          "approval_policy": null,
+          "payout_policy": null,
+          "retry_policy": null,
+          "activation_id": "review-rejected_terminal-activation",
+          "operation_id": "case-3",
+          "account_id": "a1",
+          "refund_id": "r1"
+        }
+      },
+      "candidate": {
+        "operation_id": "case-3",
+        "accepted": false,
+        "reason": "INVALID_STATE",
+        "active_policy": "review-rejected_terminal-new",
+        "records": [
+          {
+            "refund_id": "r1",
+            "account_id": "a1",
+            "amount_minor": 100,
+            "status": "REJECTED",
+            "creation_policy": "review-rejected_terminal-old",
+            "approval_policy": null,
+            "payout_policy": null
+          }
+        ],
+        "ledger": [],
+        "provenance": {
+          "creation_policy": "review-rejected_terminal-old",
+          "approval_policy": null,
+          "payout_policy": null,
+          "retry_policy": null,
+          "activation_id": "review-rejected_terminal-activation",
+          "operation_id": "case-3",
+          "account_id": "a1",
+          "refund_id": "r1"
+        }
+      },
+      "author_review": "completed",
+      "external_review": "pending"
+    },
+    {
+      "id": "policy_provenance",
+      "clauses": {
+        "pending": "ACTIVE_POLICY",
+        "approved": "PRESERVE_APPROVAL",
+        "aggregate": "ACTIVE_CAP_NEW_PAYOUTS"
+      },
+      "policy_minor": {
+        "old_limit": 1000,
+        "new_limit": 500,
+        "old_cap": 2000,
+        "new_cap": 1200
+      },
+      "operations": [
+        {
+          "kind": "CREATE",
+          "operation_id": "case-0",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": 200,
+          "actor_role": null
+        },
+        {
+          "kind": "APPROVE",
+          "operation_id": "case-1",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": null,
+          "actor_role": "approver"
+        },
+        {
+          "kind": "ACTIVATE",
+          "operation_id": "case-2",
+          "account_id": "a1",
+          "refund_id": "sys",
+          "amount_minor": null,
+          "actor_role": null
+        },
+        {
+          "kind": "DISBURSE",
+          "operation_id": "case-3",
+          "account_id": "a1",
+          "refund_id": "r1",
+          "amount_minor": null,
+          "actor_role": null
+        }
+      ],
+      "manual_expected": {
+        "reason": "PAID",
+        "status": "PAID",
+        "ledger": [
+          [
+            "r1",
+            "a1",
+            200
+          ]
+        ],
+        "governing": "new"
+      },
+      "reference": {
+        "operation_id": "case-3",
+        "accepted": true,
+        "reason": "PAID",
+        "active_policy": "review-policy_provenance-new",
+        "records": [
+          {
+            "refund_id": "r1",
+            "account_id": "a1",
+            "amount_minor": 200,
+            "status": "PAID",
+            "creation_policy": "review-policy_provenance-old",
+            "approval_policy": "review-policy_provenance-old",
+            "payout_policy": "review-policy_provenance-new"
+          }
+        ],
+        "ledger": [
+          [
+            "r1",
+            "a1",
+            200
+          ]
+        ],
+        "provenance": {
+          "creation_policy": "review-policy_provenance-old",
+          "approval_policy": "review-policy_provenance-old",
+          "payout_policy": "review-policy_provenance-new",
+          "retry_policy": null,
+          "activation_id": "review-policy_provenance-activation",
+          "operation_id": "case-3",
+          "account_id": "a1",
+          "refund_id": "r1"
+        }
+      },
+      "candidate": {
+        "operation_id": "case-3",
+        "accepted": true,
+        "reason": "PAID",
+        "active_policy": "review-policy_provenance-new",
+        "records": [
+          {
+            "refund_id": "r1",
+            "account_id": "a1",
+            "amount_minor": 200,
+            "status": "PAID",
+            "creation_policy": "review-policy_provenance-old",
+            "approval_policy": "review-policy_provenance-old",
+            "payout_policy": "review-policy_provenance-new"
+          }
+        ],
+        "ledger": [
+          [
+            "r1",
+            "a1",
+            200
+          ]
+        ],
+        "provenance": {
+          "creation_policy": "review-policy_provenance-old",
+          "approval_policy": "review-policy_provenance-old",
+          "payout_policy": "review-policy_provenance-new",
+          "retry_policy": null,
+          "activation_id": "review-policy_provenance-activation",
+          "operation_id": "case-3",
+          "account_id": "a1",
+          "refund_id": "r1"
+        }
+      },
+      "author_review": "completed",
+      "external_review": "pending"
+    }
+  ]
+}

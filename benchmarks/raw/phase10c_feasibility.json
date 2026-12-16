@@ -1,0 +1,1022 @@
+{
+  "environment": {
+    "maxrss_kib": 300604,
+    "platform": "Linux-6.8.0-64-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "limitations": "three author-selected configurations, two injected mechanisms; no matched-budget strategy comparison",
+  "phase": "10C development feasibility",
+  "rows": [
+    {
+      "actual_overlap": true,
+      "applicability": "READY",
+      "candidate_operations": 14,
+      "candidate_seconds": 0.06520875700005035,
+      "checker_states": 3,
+      "checking_seconds": 0.0008962040000142224,
+      "configuration": "checked_in",
+      "conflict_stage": "EXECUTED",
+      "constraint": "R=500000; settled=1500000",
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "correct_control": "VALID_EXPLANATION_FOUND",
+      "correct_events": [
+        [
+          "pay-c0",
+          1,
+          5,
+          "PAID"
+        ],
+        [
+          "pay-c1",
+          3,
+          6,
+          "AGGREGATE_CAP"
+        ]
+      ],
+      "dependency_scopes": [
+        "ledger"
+      ],
+      "derived_obligation_status": "READY",
+      "mutant_candidate_operations": 14,
+      "mutant_candidate_seconds": 0.07434462600008374,
+      "mutant_conflict_stage": "OBSERVED_VIOLATION",
+      "mutant_events": [
+        [
+          "pay-c0",
+          1,
+          5,
+          "PAID"
+        ],
+        [
+          "pay-c1",
+          2,
+          6,
+          "PAID"
+        ]
+      ],
+      "mutant_final_ledger": [
+        [
+          "compete-0",
+          "account-a",
+          500000
+        ],
+        [
+          "compete-1",
+          "account-a",
+          1
+        ],
+        [
+          "historical-0",
+          "account-a",
+          1000000
+        ],
+        [
+          "historical-1",
+          "account-a",
+          500000
+        ]
+      ],
+      "mutant_serial_status": "VALID_EXPLANATION_FOUND",
+      "mutant_status": "NO_VALID_EXPLANATION_WITHIN_COMPLETE_DECLARED_SEARCH",
+      "obligation": "capacity_competition",
+      "planning_seconds_amortized": 0.0004583101666639777,
+      "potential_conflicts": 3,
+      "reason": "reference-validated old settlement and two individually eligible active-policy payouts",
+      "replay_candidate_operations": 28,
+      "replay_seconds": 0.12268630199992003,
+      "replay_status": "CONFIRMED",
+      "serial_candidate_operations": 14,
+      "serial_candidate_seconds": 0.05503450300000168
+    },
+    {
+      "actual_overlap": true,
+      "applicability": "READY",
+      "candidate_operations": 6,
+      "candidate_seconds": 0.042168024000034166,
+      "checker_states": 3,
+      "checking_seconds": 0.00045349399999849993,
+      "configuration": "checked_in",
+      "conflict_stage": "EXECUTED",
+      "constraint": "0<amount=500000<=old/new approval limits and caps; same refund",
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "correct_control": "VALID_EXPLANATION_FOUND",
+      "correct_events": [
+        [
+          "retry-pay",
+          1,
+          5,
+          "PAID"
+        ],
+        [
+          "retry-retry",
+          3,
+          6,
+          "ALREADY_PAID"
+        ]
+      ],
+      "dependency_scopes": [
+        "ledger",
+        "refund"
+      ],
+      "derived_obligation_status": "READY",
+      "mutant_candidate_operations": 6,
+      "mutant_candidate_seconds": 0.038177625999992415,
+      "mutant_conflict_stage": "OBSERVED_VIOLATION",
+      "mutant_events": [
+        [
+          "retry-pay",
+          1,
+          6,
+          "PAID"
+        ],
+        [
+          "retry-retry",
+          2,
+          5,
+          "PAID"
+        ]
+      ],
+      "mutant_final_ledger": [
+        [
+          "r",
+          "a",
+          1000000
+        ]
+      ],
+      "mutant_serial_status": "VALID_EXPLANATION_FOUND",
+      "mutant_status": "NO_VALID_EXPLANATION_WITHIN_COMPLETE_DECLARED_SEARCH",
+      "obligation": "same_refund_retry",
+      "planning_seconds_amortized": 0.0004583101666639777,
+      "potential_conflicts": 8,
+      "reason": "all sequential setup effects accepted by approved reference",
+      "replay_candidate_operations": 12,
+      "replay_seconds": 0.08038431800002854,
+      "replay_status": "CONFIRMED",
+      "serial_candidate_operations": 6,
+      "serial_candidate_seconds": 0.04357186200002161
+    },
+    {
+      "actual_overlap": true,
+      "applicability": "READY",
+      "candidate_operations": 4,
+      "candidate_seconds": 0.039178484999979446,
+      "checker_states": 3,
+      "checking_seconds": 0.0003425900000593174,
+      "configuration": "checked_in",
+      "conflict_stage": "EXECUTED",
+      "constraint": "pending=ACTIVE_POLICY; amount=500001; old/new limits=1000000/500000",
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "correct_control": "VALID_EXPLANATION_FOUND",
+      "correct_events": [
+        [
+          "approval-probe",
+          1,
+          6,
+          "APPROVAL_LIMIT"
+        ],
+        [
+          "approval-activate",
+          3,
+          5,
+          "ACTIVATED"
+        ]
+      ],
+      "dependency_scopes": [
+        "policy"
+      ],
+      "derived_obligation_status": "READY",
+      "obligation": "approval_activation",
+      "planning_seconds_amortized": 0.0004583101666639777,
+      "potential_conflicts": 1,
+      "reason": "all sequential setup effects accepted by approved reference"
+    },
+    {
+      "applicability": "UNRESOLVED",
+      "configuration": "checked_in",
+      "constraint": "old-approved amount distinguishes payment policy or cap",
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "dependency_scopes": [],
+      "derived_obligation_status": "UNRESOLVED",
+      "obligation": "payment_activation",
+      "planning_seconds_amortized": 0.0004583101666639777,
+      "potential_conflicts": null,
+      "reason": "no bounded simple threshold witness found"
+    },
+    {
+      "applicability": "INAPPLICABLE",
+      "configuration": "checked_in",
+      "constraint": "same account ledger read/write pair",
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "dependency_scopes": [],
+      "derived_obligation_status": "INAPPLICABLE",
+      "obligation": "payment_ledger_mutation",
+      "planning_seconds_amortized": 0.0004583101666639777,
+      "potential_conflicts": null,
+      "reason": "current grammar reduces to capacity_competition; shared coverage identity"
+    },
+    {
+      "actual_overlap": true,
+      "applicability": "READY",
+      "candidate_operations": 8,
+      "candidate_seconds": 0.04361124900003688,
+      "checker_states": 4,
+      "checking_seconds": 0.0007069299999784562,
+      "configuration": "checked_in",
+      "conflict_stage": "EXECUTED",
+      "constraint": "distinct accounts each amount=500000 within active cap=2000000",
+      "contract_hash": "3d48862ba3aba9aa980cc136033634bcaa264d6c9a21a967758d6b13abafe009",
+      "correct_control": "VALID_EXPLANATION_FOUND",
+      "correct_events": [
+        [
+          "accounts-pay-a",
+          1,
+          6,
+          "PAID"
+        ],
+        [
+          "accounts-pay-b",
+          3,
+          5,
+          "PAID"
+        ]
+      ],
+      "dependency_scopes": [],
+      "derived_obligation_status": "READY",
+      "obligation": "independent_accounts",
+      "planning_seconds_amortized": 0.0004583101666639777,
+      "potential_conflicts": 0,
+      "reason": "all sequential setup effects accepted by approved reference"
+    },
+    {
+      "actual_overlap": true,
+      "applicability": "READY",
+      "candidate_operations": 11,
+      "candidate_seconds": 0.051638714999967306,
+      "checker_states": 4,
+      "checking_seconds": 0.0008749569999508822,
+      "configuration": "decreased_preserve",
+      "conflict_stage": "EXECUTED",
+      "constraint": "R=70; settled=80",
+      "contract_hash": "535375912e9624ae26dbe6897d38bafcb3938326c2b407109886dac12547eae0",
+      "correct_control": "VALID_EXPLANATION_FOUND",
+      "correct_events": [
+        [
+          "pay-c0",
+          1,
+          6,
+          "AGGREGATE_CAP"
+        ],
+        [
+          "pay-c1",
+          3,
+          5,
+          "PAID"
+        ]
+      ],
+      "dependency_scopes": [
+        "ledger"
+      ],
+      "derived_obligation_status": "READY",
+      "mutant_candidate_operations": 11,
+      "mutant_candidate_seconds": 0.05108551500006797,
+      "mutant_conflict_stage": "OBSERVED_VIOLATION",
+      "mutant_events": [
+        [
+          "pay-c0",
+          1,
+          5,
+          "PAID"
+        ],
+        [
+          "pay-c1",
+          2,
+          6,
+          "PAID"
+        ]
+      ],
+      "mutant_final_ledger": [
+        [
+          "compete-0",
+          "account-a",
+          70
+        ],
+        [
+          "compete-1",
+          "account-a",
+          1
+        ],
+        [
+          "historical-0",
+          "account-a",
+          80
+        ]
+      ],
+      "mutant_serial_status": "VALID_EXPLANATION_FOUND",
+      "mutant_status": "NO_VALID_EXPLANATION_WITHIN_COMPLETE_DECLARED_SEARCH",
+      "obligation": "capacity_competition",
+      "planning_seconds_amortized": 0.0004623768333355353,
+      "potential_conflicts": 3,
+      "reason": "reference-validated old settlement and two individually eligible active-policy payouts",
+      "replay_candidate_operations": 22,
+      "replay_seconds": 0.10470641400002023,
+      "replay_status": "CONFIRMED",
+      "serial_candidate_operations": 11,
+      "serial_candidate_seconds": 0.048652601999947365
+    },
+    {
+      "actual_overlap": true,
+      "applicability": "READY",
+      "candidate_operations": 6,
+      "candidate_seconds": 0.04288961899999322,
+      "checker_states": 4,
+      "checking_seconds": 0.0005064550000497547,
+      "configuration": "decreased_preserve",
+      "conflict_stage": "EXECUTED",
+      "constraint": "0<amount=70<=old/new approval limits and caps; same refund",
+      "contract_hash": "535375912e9624ae26dbe6897d38bafcb3938326c2b407109886dac12547eae0",
+      "correct_control": "VALID_EXPLANATION_FOUND",
+      "correct_events": [
+        [
+          "retry-pay",
+          1,
+          6,
+          "ALREADY_PAID"
+        ],
+        [
+          "retry-retry",
+          3,
+          5,
+          "PAID"
+        ]
+      ],
+      "dependency_scopes": [
+        "ledger",
+        "refund"
+      ],
+      "derived_obligation_status": "READY",
+      "mutant_candidate_operations": 6,
+      "mutant_candidate_seconds": 0.03920442499997989,
+      "mutant_conflict_stage": "OBSERVED_VIOLATION",
+      "mutant_events": [
+        [
+          "retry-pay",
+          1,
+          6,
+          "PAID"
+        ],
+        [
+          "retry-retry",
+          2,
+          5,
+          "PAID"
+        ]
+      ],
+      "mutant_final_ledger": [
+        [
+          "r",
+          "a",
+          140
+        ]
+      ],
+      "mutant_serial_status": "VALID_EXPLANATION_FOUND",
+      "mutant_status": "NO_VALID_EXPLANATION_WITHIN_COMPLETE_DECLARED_SEARCH",
+      "obligation": "same_refund_retry",
+      "planning_seconds_amortized": 0.0004623768333355353,
+      "potential_conflicts": 8,
+      "reason": "all sequential setup effects accepted by approved reference",
+      "replay_candidate_operations": 12,
+      "replay_seconds": 0.080628375999936,
+      "replay_status": "CONFIRMED",
+      "serial_candidate_operations": 6,
+      "serial_candidate_seconds": 0.04044443999998748
+    },
+    {
+      "actual_overlap": true,
+      "applicability": "READY",
+      "candidate_operations": 4,
+      "candidate_seconds": 0.03460617900009311,
+      "checker_states": 4,
+      "checking_seconds": 0.00046767499998168205,
+      "configuration": "decreased_preserve",
+      "conflict_stage": "EXECUTED",
+      "constraint": "pending=ACTIVE_POLICY; amount=71; old/new limits=200/70",
+      "contract_hash": "535375912e9624ae26dbe6897d38bafcb3938326c2b407109886dac12547eae0",
+      "correct_control": "VALID_EXPLANATION_FOUND",
+      "correct_events": [
+        [
+          "approval-probe",
+          1,
+          5,
+          "APPROVED"
+        ],
+        [
+          "approval-activate",
+          3,
+          6,
+          "ACTIVATED"
+        ]
+      ],
+      "dependency_scopes": [
+        "policy"
+      ],
+      "derived_obligation_status": "READY",
+      "obligation": "approval_activation",
+      "planning_seconds_amortized": 0.0004623768333355353,
+      "potential_conflicts": 1,
+      "reason": "all sequential setup effects accepted by approved reference"
+    },
+    {
+      "actual_overlap": true,
+      "applicability": "READY",
+      "candidate_operations": 5,
+      "candidate_seconds": 0.0387703279999414,
+      "checker_states": 4,
+      "checking_seconds": 0.00045342600003550615,
+      "configuration": "decreased_preserve",
+      "conflict_stage": "EXECUTED",
+      "constraint": "approved=PRESERVE_APPROVAL; amount=151; old/new caps=200/150",
+      "contract_hash": "535375912e9624ae26dbe6897d38bafcb3938326c2b407109886dac12547eae0",
+      "correct_control": "VALID_EXPLANATION_FOUND",
+      "correct_events": [
+        [
+          "payment-probe",
+          1,
+          5,
+          "PAID"
+        ],
+        [
+          "payment-activate",
+          3,
+          6,
+          "ACTIVATED"
+        ]
+      ],
+      "dependency_scopes": [
+        "policy"
+      ],
+      "derived_obligation_status": "READY",
+      "obligation": "payment_activation",
+      "planning_seconds_amortized": 0.0004623768333355353,
+      "potential_conflicts": 1,
+      "reason": "all sequential setup effects accepted by approved reference"
+    },
+    {
+      "applicability": "INAPPLICABLE",
+      "configuration": "decreased_preserve",
+      "constraint": "same account ledger read/write pair",
+      "contract_hash": "535375912e9624ae26dbe6897d38bafcb3938326c2b407109886dac12547eae0",
+      "dependency_scopes": [],
+      "derived_obligation_status": "INAPPLICABLE",
+      "obligation": "payment_ledger_mutation",
+      "planning_seconds_amortized": 0.0004623768333355353,
+      "potential_conflicts": null,
+      "reason": "current grammar reduces to capacity_competition; shared coverage identity"
+    },
+    {
+      "actual_overlap": true,
+      "applicability": "READY",
+      "candidate_operations": 8,
+      "candidate_seconds": 0.04586477600003036,
+      "checker_states": 4,
+      "checking_seconds": 0.0006367720000071131,
+      "configuration": "decreased_preserve",
+      "conflict_stage": "EXECUTED",
+      "constraint": "distinct accounts each amount=70 within active cap=150",
+      "contract_hash": "535375912e9624ae26dbe6897d38bafcb3938326c2b407109886dac12547eae0",
+      "correct_control": "VALID_EXPLANATION_FOUND",
+      "correct_events": [
+        [
+          "accounts-pay-a",
+          1,
+          6,
+          "PAID"
+        ],
+        [
+          "accounts-pay-b",
+          3,
+          5,
+          "PAID"
+        ]
+      ],
+      "dependency_scopes": [],
+      "derived_obligation_status": "READY",
+      "obligation": "independent_accounts",
+      "planning_seconds_amortized": 0.0004623768333355353,
+      "potential_conflicts": 0,
+      "reason": "all sequential setup effects accepted by approved reference"
+    },
+    {
+      "actual_overlap": true,
+      "applicability": "READY",
+      "candidate_operations": 8,
+      "candidate_seconds": 0.043178532000069936,
+      "checker_states": 4,
+      "checking_seconds": 0.0006424770000421631,
+      "configuration": "increased_preserve",
+      "conflict_stage": "EXECUTED",
+      "constraint": "R=200; settled=0",
+      "contract_hash": "5865c4053354f46a687f998cee8d50e47d323ffea7b0446621467d9082e63a18",
+      "correct_control": "VALID_EXPLANATION_FOUND",
+      "correct_events": [
+        [
+          "pay-c0",
+          1,
+          6,
+          "AGGREGATE_CAP"
+        ],
+        [
+          "pay-c1",
+          3,
+          5,
+          "PAID"
+        ]
+      ],
+      "dependency_scopes": [
+        "ledger"
+      ],
+      "derived_obligation_status": "READY",
+      "mutant_candidate_operations": 8,
+      "mutant_candidate_seconds": 0.04208146600001328,
+      "mutant_conflict_stage": "OBSERVED_VIOLATION",
+      "mutant_events": [
+        [
+          "pay-c0",
+          1,
+          5,
+          "PAID"
+        ],
+        [
+          "pay-c1",
+          2,
+          6,
+          "PAID"
+        ]
+      ],
+      "mutant_final_ledger": [
+        [
+          "compete-0",
+          "account-a",
+          200
+        ],
+        [
+          "compete-1",
+          "account-a",
+          1
+        ]
+      ],
+      "mutant_serial_status": "VALID_EXPLANATION_FOUND",
+      "mutant_status": "NO_VALID_EXPLANATION_WITHIN_COMPLETE_DECLARED_SEARCH",
+      "obligation": "capacity_competition",
+      "planning_seconds_amortized": 0.0004071719999956258,
+      "potential_conflicts": 3,
+      "reason": "reference-validated old settlement and two individually eligible active-policy payouts",
+      "replay_candidate_operations": 16,
+      "replay_seconds": 0.08879574700006287,
+      "replay_status": "CONFIRMED",
+      "serial_candidate_operations": 8,
+      "serial_candidate_seconds": 0.041116974000033224
+    },
+    {
+      "actual_overlap": true,
+      "applicability": "READY",
+      "candidate_operations": 6,
+      "candidate_seconds": 0.03802075499993407,
+      "checker_states": 4,
+      "checking_seconds": 0.0005066500000339147,
+      "configuration": "increased_preserve",
+      "conflict_stage": "EXECUTED",
+      "constraint": "0<amount=150<=old/new approval limits and caps; same refund",
+      "contract_hash": "5865c4053354f46a687f998cee8d50e47d323ffea7b0446621467d9082e63a18",
+      "correct_control": "VALID_EXPLANATION_FOUND",
+      "correct_events": [
+        [
+          "retry-pay",
+          1,
+          6,
+          "ALREADY_PAID"
+        ],
+        [
+          "retry-retry",
+          3,
+          5,
+          "PAID"
+        ]
+      ],
+      "dependency_scopes": [
+        "ledger",
+        "refund"
+      ],
+      "derived_obligation_status": "READY",
+      "mutant_candidate_operations": 6,
+      "mutant_candidate_seconds": 0.03960117999997692,
+      "mutant_conflict_stage": "OBSERVED_VIOLATION",
+      "mutant_events": [
+        [
+          "retry-pay",
+          1,
+          5,
+          "PAID"
+        ],
+        [
+          "retry-retry",
+          2,
+          6,
+          "PAID"
+        ]
+      ],
+      "mutant_final_ledger": [
+        [
+          "r",
+          "a",
+          300
+        ]
+      ],
+      "mutant_serial_status": "VALID_EXPLANATION_FOUND",
+      "mutant_status": "NO_VALID_EXPLANATION_WITHIN_COMPLETE_DECLARED_SEARCH",
+      "obligation": "same_refund_retry",
+      "planning_seconds_amortized": 0.0004071719999956258,
+      "potential_conflicts": 8,
+      "reason": "all sequential setup effects accepted by approved reference",
+      "replay_candidate_operations": 12,
+      "replay_seconds": 0.07890580399998726,
+      "replay_status": "CONFIRMED",
+      "serial_candidate_operations": 6,
+      "serial_candidate_seconds": 0.03715368500002114
+    },
+    {
+      "actual_overlap": true,
+      "applicability": "READY",
+      "candidate_operations": 4,
+      "candidate_seconds": 0.03551582399995823,
+      "checker_states": 5,
+      "checking_seconds": 0.0004508050000140429,
+      "configuration": "increased_preserve",
+      "conflict_stage": "EXECUTED",
+      "constraint": "pending=ACTIVE_POLICY; amount=201; old/new limits=200/250",
+      "contract_hash": "5865c4053354f46a687f998cee8d50e47d323ffea7b0446621467d9082e63a18",
+      "correct_control": "VALID_EXPLANATION_FOUND",
+      "correct_events": [
+        [
+          "approval-probe",
+          1,
+          5,
+          "APPROVAL_LIMIT"
+        ],
+        [
+          "approval-activate",
+          3,
+          6,
+          "ACTIVATED"
+        ]
+      ],
+      "dependency_scopes": [
+        "policy"
+      ],
+      "derived_obligation_status": "READY",
+      "obligation": "approval_activation",
+      "planning_seconds_amortized": 0.0004071719999956258,
+      "potential_conflicts": 1,
+      "reason": "all sequential setup effects accepted by approved reference"
+    },
+    {
+      "actual_overlap": true,
+      "applicability": "READY",
+      "candidate_operations": 5,
+      "candidate_seconds": 0.038951907000068786,
+      "checker_states": 3,
+      "checking_seconds": 0.00040190899994740903,
+      "configuration": "increased_preserve",
+      "conflict_stage": "EXECUTED",
+      "constraint": "approved=PRESERVE_APPROVAL; amount=151; old/new caps=150/200",
+      "contract_hash": "5865c4053354f46a687f998cee8d50e47d323ffea7b0446621467d9082e63a18",
+      "correct_control": "VALID_EXPLANATION_FOUND",
+      "correct_events": [
+        [
+          "payment-probe",
+          1,
+          6,
+          "PAID"
+        ],
+        [
+          "payment-activate",
+          3,
+          5,
+          "ACTIVATED"
+        ]
+      ],
+      "dependency_scopes": [
+        "policy"
+      ],
+      "derived_obligation_status": "READY",
+      "obligation": "payment_activation",
+      "planning_seconds_amortized": 0.0004071719999956258,
+      "potential_conflicts": 1,
+      "reason": "all sequential setup effects accepted by approved reference"
+    },
+    {
+      "applicability": "INAPPLICABLE",
+      "configuration": "increased_preserve",
+      "constraint": "same account ledger read/write pair",
+      "contract_hash": "5865c4053354f46a687f998cee8d50e47d323ffea7b0446621467d9082e63a18",
+      "dependency_scopes": [],
+      "derived_obligation_status": "INAPPLICABLE",
+      "obligation": "payment_ledger_mutation",
+      "planning_seconds_amortized": 0.0004071719999956258,
+      "potential_conflicts": null,
+      "reason": "current grammar reduces to capacity_competition; shared coverage identity"
+    },
+    {
+      "actual_overlap": true,
+      "applicability": "READY",
+      "candidate_operations": 8,
+      "candidate_seconds": 0.044398920999924485,
+      "checker_states": 4,
+      "checking_seconds": 0.0006098640000118394,
+      "configuration": "increased_preserve",
+      "conflict_stage": "EXECUTED",
+      "constraint": "distinct accounts each amount=200 within active cap=200",
+      "contract_hash": "5865c4053354f46a687f998cee8d50e47d323ffea7b0446621467d9082e63a18",
+      "correct_control": "VALID_EXPLANATION_FOUND",
+      "correct_events": [
+        [
+          "accounts-pay-a",
+          1,
+          6,
+          "PAID"
+        ],
+        [
+          "accounts-pay-b",
+          3,
+          5,
+          "PAID"
+        ]
+      ],
+      "dependency_scopes": [],
+      "derived_obligation_status": "READY",
+      "obligation": "independent_accounts",
+      "planning_seconds_amortized": 0.0004071719999956258,
+      "potential_conflicts": 0,
+      "reason": "all sequential setup effects accepted by approved reference"
+    },
+    {
+      "actual_overlap": true,
+      "applicability": "READY",
+      "candidate_operations": 11,
+      "candidate_seconds": 0.05331576200001109,
+      "checker_states": 3,
+      "checking_seconds": 0.0006856039999547647,
+      "configuration": "creation_recheck",
+      "conflict_stage": "EXECUTED",
+      "constraint": "R=70; settled=80",
+      "contract_hash": "f37b507c30aed49c4d21073c5371dd881d30d9c0784a00f4cb23a457e1e85f85",
+      "correct_control": "VALID_EXPLANATION_FOUND",
+      "correct_events": [
+        [
+          "pay-c0",
+          1,
+          5,
+          "PAID"
+        ],
+        [
+          "pay-c1",
+          3,
+          6,
+          "AGGREGATE_CAP"
+        ]
+      ],
+      "dependency_scopes": [
+        "ledger"
+      ],
+      "derived_obligation_status": "READY",
+      "mutant_candidate_operations": 11,
+      "mutant_candidate_seconds": 0.054271832999916114,
+      "mutant_conflict_stage": "OBSERVED_VIOLATION",
+      "mutant_events": [
+        [
+          "pay-c0",
+          1,
+          6,
+          "PAID"
+        ],
+        [
+          "pay-c1",
+          2,
+          5,
+          "PAID"
+        ]
+      ],
+      "mutant_final_ledger": [
+        [
+          "compete-0",
+          "account-a",
+          70
+        ],
+        [
+          "compete-1",
+          "account-a",
+          1
+        ],
+        [
+          "historical-0",
+          "account-a",
+          80
+        ]
+      ],
+      "mutant_serial_status": "VALID_EXPLANATION_FOUND",
+      "mutant_status": "NO_VALID_EXPLANATION_WITHIN_COMPLETE_DECLARED_SEARCH",
+      "obligation": "capacity_competition",
+      "planning_seconds_amortized": 0.0004613274999959079,
+      "potential_conflicts": 3,
+      "reason": "reference-validated old settlement and two individually eligible active-policy payouts",
+      "replay_candidate_operations": 22,
+      "replay_seconds": 0.122986845000014,
+      "replay_status": "CONFIRMED",
+      "serial_candidate_operations": 11,
+      "serial_candidate_seconds": 0.04674391800006106
+    },
+    {
+      "actual_overlap": true,
+      "applicability": "READY",
+      "candidate_operations": 6,
+      "candidate_seconds": 0.03888686699997379,
+      "checker_states": 4,
+      "checking_seconds": 0.000513448999981847,
+      "configuration": "creation_recheck",
+      "conflict_stage": "EXECUTED",
+      "constraint": "0<amount=70<=old/new approval limits and caps; same refund",
+      "contract_hash": "f37b507c30aed49c4d21073c5371dd881d30d9c0784a00f4cb23a457e1e85f85",
+      "correct_control": "VALID_EXPLANATION_FOUND",
+      "correct_events": [
+        [
+          "retry-pay",
+          1,
+          6,
+          "ALREADY_PAID"
+        ],
+        [
+          "retry-retry",
+          3,
+          5,
+          "PAID"
+        ]
+      ],
+      "dependency_scopes": [
+        "ledger",
+        "refund"
+      ],
+      "derived_obligation_status": "READY",
+      "mutant_candidate_operations": 6,
+      "mutant_candidate_seconds": 0.040019722000010916,
+      "mutant_conflict_stage": "OBSERVED_VIOLATION",
+      "mutant_events": [
+        [
+          "retry-pay",
+          1,
+          5,
+          "PAID"
+        ],
+        [
+          "retry-retry",
+          2,
+          6,
+          "PAID"
+        ]
+      ],
+      "mutant_final_ledger": [
+        [
+          "r",
+          "a",
+          140
+        ]
+      ],
+      "mutant_serial_status": "VALID_EXPLANATION_FOUND",
+      "mutant_status": "NO_VALID_EXPLANATION_WITHIN_COMPLETE_DECLARED_SEARCH",
+      "obligation": "same_refund_retry",
+      "planning_seconds_amortized": 0.0004613274999959079,
+      "potential_conflicts": 8,
+      "reason": "all sequential setup effects accepted by approved reference",
+      "replay_candidate_operations": 12,
+      "replay_seconds": 0.08004668000000947,
+      "replay_status": "CONFIRMED",
+      "serial_candidate_operations": 6,
+      "serial_candidate_seconds": 0.03661966799995753
+    },
+    {
+      "actual_overlap": true,
+      "applicability": "READY",
+      "candidate_operations": 4,
+      "candidate_seconds": 0.03420853000000079,
+      "checker_states": 4,
+      "checking_seconds": 0.0004149339999912627,
+      "configuration": "creation_recheck",
+      "conflict_stage": "EXECUTED",
+      "constraint": "pending=CREATION_POLICY; amount=200; old/new limits=200/70",
+      "contract_hash": "f37b507c30aed49c4d21073c5371dd881d30d9c0784a00f4cb23a457e1e85f85",
+      "correct_control": "VALID_EXPLANATION_FOUND",
+      "correct_events": [
+        [
+          "approval-probe",
+          1,
+          5,
+          "APPROVED"
+        ],
+        [
+          "approval-activate",
+          3,
+          6,
+          "ACTIVATED"
+        ]
+      ],
+      "dependency_scopes": [
+        "policy"
+      ],
+      "derived_obligation_status": "READY",
+      "obligation": "approval_activation",
+      "planning_seconds_amortized": 0.0004613274999959079,
+      "potential_conflicts": 1,
+      "reason": "all sequential setup effects accepted by approved reference"
+    },
+    {
+      "actual_overlap": true,
+      "applicability": "READY",
+      "candidate_operations": 5,
+      "candidate_seconds": 0.03775094400009493,
+      "checker_states": 3,
+      "checking_seconds": 0.00046658600001592276,
+      "configuration": "creation_recheck",
+      "conflict_stage": "EXECUTED",
+      "constraint": "approved=RECHECK_ON_PAYMENT; amount=71; old/new caps=200/150",
+      "contract_hash": "f37b507c30aed49c4d21073c5371dd881d30d9c0784a00f4cb23a457e1e85f85",
+      "correct_control": "VALID_EXPLANATION_FOUND",
+      "correct_events": [
+        [
+          "payment-probe",
+          1,
+          6,
+          "PAYMENT_RECHECK"
+        ],
+        [
+          "payment-activate",
+          3,
+          5,
+          "ACTIVATED"
+        ]
+      ],
+      "dependency_scopes": [
+        "policy"
+      ],
+      "derived_obligation_status": "READY",
+      "obligation": "payment_activation",
+      "planning_seconds_amortized": 0.0004613274999959079,
+      "potential_conflicts": 1,
+      "reason": "all sequential setup effects accepted by approved reference"
+    },
+    {
+      "applicability": "INAPPLICABLE",
+      "configuration": "creation_recheck",
+      "constraint": "same account ledger read/write pair",
+      "contract_hash": "f37b507c30aed49c4d21073c5371dd881d30d9c0784a00f4cb23a457e1e85f85",
+      "dependency_scopes": [],
+      "derived_obligation_status": "INAPPLICABLE",
+      "obligation": "payment_ledger_mutation",
+      "planning_seconds_amortized": 0.0004613274999959079,
+      "potential_conflicts": null,
+      "reason": "current grammar reduces to capacity_competition; shared coverage identity"
+    },
+    {
+      "actual_overlap": true,
+      "applicability": "READY",
+      "candidate_operations": 8,
+      "candidate_seconds": 0.04326759100001709,
+      "checker_states": 4,
+      "checking_seconds": 0.0006199059999971723,
+      "configuration": "creation_recheck",
+      "conflict_stage": "EXECUTED",
+      "constraint": "distinct accounts each amount=70 within active cap=150",
+      "contract_hash": "f37b507c30aed49c4d21073c5371dd881d30d9c0784a00f4cb23a457e1e85f85",
+      "correct_control": "VALID_EXPLANATION_FOUND",
+      "correct_events": [
+        [
+          "accounts-pay-a",
+          1,
+          6,
+          "PAID"
+        ],
+        [
+          "accounts-pay-b",
+          3,
+          5,
+          "PAID"
+        ]
+      ],
+      "dependency_scopes": [],
+      "derived_obligation_status": "READY",
+      "obligation": "independent_accounts",
+      "planning_seconds_amortized": 0.0004613274999959079,
+      "potential_conflicts": 0,
+      "reason": "all sequential setup effects accepted by approved reference"
+    }
+  ],
+  "schema_version": 1,
+  "total_seconds": 2.3476118920000317
+}
