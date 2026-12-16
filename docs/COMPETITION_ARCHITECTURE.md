@@ -88,4 +88,4 @@ flowchart LR
   Worker --> Gate[Authoritative scoped gate]
 ```
 
-The public container copies only hosted API and reference dependencies. Its session state is temporary; it has no mutable verification database, worker, signing key, candidate execution endpoint or release gate. Live hosted calculations are reference expectations. Stored PASS, BLOCK and HOLD summaries and four-world observations retain their historical provenance. The currently deployed Render service must be checked after an owner-triggered redeploy before the V11 guest branch is described as live.
+The public container copies only hosted API and reference dependencies. Its session state is temporary; it has no mutable verification database, worker, signing key, candidate execution endpoint or release gate. Live hosted calculations are reference expectations. Stored PASS, BLOCK and HOLD summaries and four-world observations retain their historical provenance. After the owner-triggered redeploy, the V11 guest interface and supported workflows were checked at the live Render HTTPS URL; see [live acceptance](../submission/TESTING_AND_BENCHMARK_EVIDENCE.md#live-render-acceptance).
