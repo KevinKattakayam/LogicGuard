@@ -2,7 +2,8 @@
 import asyncio
 import httpx
 
-from backend.app.hosted.api import create_hosted_app
+from backend.app.hosted.api import FOUR_WORLD_PUBLIC, create_hosted_app
+from backend.app.orchestration.platform_catalog import public_four_world_examples
 
 
 def app(tmp_path):
@@ -41,6 +42,13 @@ def test_reference_workflow_is_bounded_and_not_authoritative(tmp_path):
         assert boundary["boundary_amount_count"] <= 6
         assert boundary["reference_world_executions"] <= 24
         assert (await browser.get("/api/hosted/evidence")).json()["candidate_executed_now"] is False
+        four_world = (await browser.get("/api/hosted/four-world")).json()
+        assert four_world["release_authority"] is False
+        assert four_world["candidate_executed_now"] is False
+        assert len(four_world["cases"]) == 4
+        assert {case["case_id"] for case in four_world["cases"]} == {
+            "refund_expected", "refund_reference_output", "refund_shared", "refund_observation"}
+        assert "account_id" not in str(four_world) and "operation_id" not in str(four_world)
         assert (await browser.get("/api/runs/retained-block/trust-graph")).json()["stored_gate_decision"] == "BLOCK"
         assert (await browser.post("/api/runs", headers=headers, json={})).status_code == 404
         assert (await browser.post("/api/changes/judge/approval", headers=headers, json={})).status_code == 404
@@ -81,6 +89,23 @@ def test_no_session_and_invalid_host_are_denied(tmp_path):
       hosted = app(tmp_path)
       async with httpx.AsyncClient(transport=httpx.ASGITransport(app=hosted),base_url="http://testserver") as browser:
         assert (await browser.get("/api/hosted/state")).status_code == 401
+        assert (await browser.get("/api/hosted/four-world")).status_code == 401
         assert (await browser.get("/api/hosted/session", headers={"Host": "attacker.invalid"})).status_code == 403
         assert (await browser.get("/api/runs")).status_code == 404
     asyncio.run(run())
+
+
+def test_four_world_public_projection_matches_retained_source():
+    source = public_four_world_examples()
+    assert FOUR_WORLD_PUBLIC["source_sha256"] == source["source_sha256"]
+    assert FOUR_WORLD_PUBLIC["source_artifact"] == source["source_artifact"]
+    for case in FOUR_WORLD_PUBLIC["cases"]:
+        original = next(item for item in source["cases"] if item["case_id"] == case["case_id"])
+        assert case["findings"] == original["findings"]
+        assert [item["kind"] for item in case["operations"]] == [item["kind"] for item in original["operations"]]
+        for name, world in case["worlds"].items():
+            retained = original["worlds"][name]
+            assert world["accepted"] == retained["final_observation"]["accepted"]
+            assert world["reason"] == retained["final_observation"]["reason"]
+            assert world["property_status"] == retained["property"]["status"]
+            assert world["property_violations"] == retained["property"]["violations"]

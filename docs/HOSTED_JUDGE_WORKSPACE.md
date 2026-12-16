@@ -1,6 +1,6 @@
-# Hosted judge workspace candidate
+# Hosted judge workspace
 
-This separate V10.1 branch prepares a public, guest, reference-only FastAPI and React workspace. It does not alter the authenticated local application or the published v10.1.0 release. The existing [GitHub Pages demonstration](https://kevinkattakayam.github.io/LogicGuard/) remains the public fallback. No Render URL exists yet.
+The public [Render Free guest workspace](https://logicguard-judge-workspace.onrender.com/) runs the reviewed V10.1 snapshot at merge commit `cdcc3449dd5f131a861dc4d524f8037aa4ecec4d`. The owner reported successful browser loading; this review independently checked HTTPS 200, hashed assets, health, readiness, a temporary guest session, one bounded reference calculation and sampled privileged-route 404 responses. The [GitHub Pages demonstration](https://kevinkattakayam.github.io/LogicGuard/) remains the independent fallback. Proposed V11 judge-facing changes are documented separately and are not live yet.
 
 ## Capability boundary
 
@@ -38,12 +38,12 @@ Open <http://127.0.0.1:8012/>. `GET /healthz` reports process health; `GET /read
 
 For a source run after building `frontend/hosted-dist`, set `LOGICGUARD_HOSTED_ORIGIN` to the exact loopback origin, then run `uvicorn backend.app.hosted.api:app --host 127.0.0.1 --port 8012 --workers 1`. Do not bind this source run publicly.
 
-## Proposed Render Free deployment
+## Render Free deployment and recovery
 
-`render.yaml` defines one Docker web service on the free plan, one worker, health check `/readyz` and automatic deployment disabled. Render supplies `RENDER_EXTERNAL_URL`, which the API uses as its exact HTTPS origin unless an owner-set `LOGICGUARD_HOSTED_ORIGIN` overrides it. No paid database, persistent disk, token or signing key is required. The deployment source is the reviewed branch after CI and owner approval; do not point the service at the local worker startup command. After authorized deployment, check the actual HTTPS URL, `/healthz`, `/readyz`, all six screens, live reference calculations, retained labels, session isolation, mobile layout and absence of privileged routes. Record the verified URL in the README only then. If the service sleeps, allow its normal cold start; if a draft disappears, create a fresh guest session. If readiness fails, inspect Render logs and redeploy the last reviewed commit; the Pages fallback remains independent.
+`render.yaml` defines one Docker web service on the free plan, one worker, health check `/readyz` and automatic deployment disabled. Render supplies `RENDER_EXTERNAL_URL`, which the API uses as its exact HTTPS origin unless an owner-set `LOGICGUARD_HOSTED_ORIGIN` overrides it. No paid database, persistent disk, token or signing key is required. After an owner-approved update, manually trigger deployment of the merged commit in the **existing** Render service. Check the actual HTTPS URL, `/healthz`, `/readyz`, all six screens, live reference calculations, retained labels, session isolation, mobile layout and absence of privileged routes. If the service sleeps, allow its normal cold start; if a draft disappears, create a fresh guest session. If readiness fails, inspect Render logs and redeploy the last reviewed commit; the Pages fallback remains independent. Do not create a second service or point this service at the local worker startup command.
 
 ## Acceptance and evidence
 
 The local final-source backend run passed 263 tests and skipped one sandbox-dependent loopback HTTP test; that exact test passed separately on the authorized host. The frontend run passed 39 tests. Strict TypeScript, the local application build, the existing static judge build, the hosted build and the hosted asset allowlist check passed. Chromium exercised all six hosted screens and key interactions in the final container, captured 18 screenshots at 1440, 900 and 390 px, and found no document overflow, page errors or reachable privileged routes. With the container constrained to 512 MiB and 0.1 CPU, its observed memory peak after browser acceptance was 46,600,192 bytes (44.4 MiB). This is a local serving measurement, not a Render performance guarantee.
 
-The logs, screenshot checksums and images are stored outside this repository in durable owner-controlled validation storage. They do not establish a deployed Render URL. The authenticated V10.1.0 application, accepted V10 fallback, original research evidence, and GitHub Pages demonstration remain separate and unchanged.
+The logs, screenshot checksums and images are stored outside this repository in durable owner-controlled validation storage. These are local V10.1 acceptance results, distinct from the later owner-triggered Render deployment. The authenticated V10.1.0 application, accepted V10 fallback, original research evidence, and GitHub Pages demonstration remain separate and unchanged.

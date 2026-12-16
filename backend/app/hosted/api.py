@@ -26,6 +26,7 @@ from backend.app.orchestration.subscription_experiment import compare_membership
 
 ROOT = Path(__file__).resolve().parents[3]
 BASE_CONTRACT = json.loads((ROOT / "examples/approved_contract.json").read_text())
+FOUR_WORLD_PUBLIC = json.loads((Path(__file__).parent / "four_world_public.json").read_text())
 RETAINED_SOURCE_SHA256 = "5e9cc8609e74e816a9c137104b59206cf2ae499d9053f3fc3767e3421efbbc79"
 SESSION_SECONDS = 30 * 60
 MAX_SESSIONS = 48
@@ -316,6 +317,11 @@ def create_hosted_app(*, origin: str | None = None, dist: Path | None = None) ->
                      "limitation": "No independent semantic approval; supporting private evidence is unavailable here.",
                      "source": "docs/V2E1_R1_PUBLICATION_SUMMARY.md"}],
                 "limitation": "Retained reports are advisory and cannot authorize release."}
+
+    @app.get("/api/hosted/four-world")
+    async def four_world(request: Request):
+        current(request)
+        return FOUR_WORLD_PUBLIC
 
     @app.get("/api/runs/retained-block/trust-graph")
     async def graph(request: Request):
